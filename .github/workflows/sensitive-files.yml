@@ -6,18 +6,60 @@ on:
 
 permissions:
   contents: read
+  pull-requests: read
 
 jobs:
   sensitive-paths:
     name: sensitive-paths
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      # This repository currently has a "frontend" gitlink without a matching
+      # .gitmodules entry. actions/checkout fails while cleaning submodule auth,
+      # even with submodules disabled. Inspect the PR files via GitHub's API
+      # instead; the guard needs file paths, not checked-out source.
+      - name: Reject new sensitive file paths
+        uses: actions/github-script@v7
         with:
-          fetch-depth: 0
-          persist-credentials: false
-      - name: Reject new sensitive files
-        env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
-          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-        run: python3 scripts/check-sensitive-paths.py "$BASE_SHA" "$HEAD_SHA"
+          script: |
+            const files = await github.paginate(github.rest.pulls.listFiles, {
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              pull_number: context.issue.number,
+              per_page: 100,
+            });
+
+            const blockedNames = new Set([
+              "master.key", "vault-payloads.json", ".env",
+            ]);
+            const blockedDirs = new Set([".data", ".backup", "mongodump", "dump"]);
+            const blockedSuffixes = [
+              ".pem", ".p12", ".pfx", ".jks", ".keystore",
+              ".sqlite", ".sqlite3", ".dump",
+            ];
+
+            function forbidden(path) {
+              const parts = path.toLowerCase().split("/");
+              const name = parts[parts.length - 1];
+              return (
+                blockedNames.has(name) ||
+                (name.startsWith(".env.") && name !== ".env.example") ||
+                blockedSuffixes.some(ext => name.endsWith(ext)) ||
+                parts.slice(0, -1).some(
+                  dir => blockedDirs.has(dir) || dir.startsWith(".data.backup-")
+                )
+              );
+            }
+
+            const blocked = files.filter(
+              file => file.status !== "removed" && forbidden(file.filename)
+            ).map(file => file.filename);
+
+            if (blocked.length > 0) {
+              core.setFailed(
+                "PR adds or changes prohibited sensitive paths:\n" +
+                blocked.map(path => "  - " + path).join("\n") +
+                "\nStore secrets and backups outside Git. Rotate exposed credentials."
+              );
+            } else {
+              core.info("Sensitive path guard passed (" + files.length + " changed paths inspected).");
+            }
