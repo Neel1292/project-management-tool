@@ -43,8 +43,8 @@ after(async () => {
   await server.close();
 });
 
-beforeEach(() => {
-  server.reset();
+beforeEach(async () => {
+  await server.reset();
 });
 
 describe("vault payloads are encrypted at rest", () => {
