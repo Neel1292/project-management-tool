@@ -6,7 +6,7 @@ import { startServer, type TestServer } from "../test/harness";
 import { config } from "../config";
 import { generateVerificationToken } from "../domain/emailVerification";
 import { resetRateLimits, RULES, setRateLimitsEnabled } from "./rateLimit";
-import { getDb } from "../store/store";
+import { testSnapshot } from "../test/mongoAssertions";
 import * as auth from "../services/auth";
 
 /**
@@ -35,10 +35,10 @@ after(async () => {
   await server.close();
 });
 
-beforeEach(() => {
+beforeEach(async () => {
   setRateLimitsEnabled(false);
   resetRateLimits();
-  server.reset();
+  await server.reset();
 });
 
 const STRONG = "Str0ng!Passw0rd";
@@ -166,7 +166,7 @@ describe("POST /auth/verify-email", () => {
   });
 
   it("rejects a malformed or missing token without touching the store", async () => {
-    const rowsBefore = getDb().emailVerificationTokens.length;
+    const rowsBefore = (await testSnapshot()).emailVerificationTokens.length;
     const anonymous = server.anonymous();
 
     const missing = await anonymous.raw("POST", "/auth/verify-email", {});
@@ -182,7 +182,7 @@ describe("POST /auth/verify-email", () => {
     assert.equal(injected.status, 400);
     assert.match(injected.data.error, /token/);
 
-    assert.equal(getDb().emailVerificationTokens.length, rowsBefore);
+    assert.equal((await testSnapshot()).emailVerificationTokens.length, rowsBefore);
   });
 
   it("bounds guessing at 10 attempts per 5 minutes per IP", async () => {
@@ -230,7 +230,7 @@ describe("POST /auth/resend-verification", () => {
   it("answers identically whether the account is pending, verified or absent", async () => {
     const pending = await signUpWithLink();
     const about = await signUpWithLink();
-    auth.verifyEmail(about.token); // setup: this one is already verified
+    await auth.verifyEmail(about.token); // setup: this one is already verified
 
     const anonymous = server.anonymous();
     const toPending = await anonymous.raw("POST", "/auth/resend-verification", {
@@ -261,8 +261,8 @@ describe("POST /auth/resend-verification", () => {
     assert.notEqual(freshToken, staleToken);
 
     // Exactly one live row for the account — the old link was superseded.
-    const user = getDb().users.find((entry) => entry.email === body.email)!;
-    const rows = getDb().emailVerificationTokens.filter(
+    const user = (await testSnapshot()).users.find((entry) => entry.email === body.email)!;
+    const rows = (await testSnapshot()).emailVerificationTokens.filter(
       (entry) => entry.userId === user.id,
     );
     assert.equal(rows.length, 1);
@@ -281,24 +281,24 @@ describe("POST /auth/resend-verification", () => {
   });
 
   it("does no work for an unknown or already-verified address", async () => {
-    const rowsBefore = getDb().emailVerificationTokens.length;
+    const rowsBefore = (await testSnapshot()).emailVerificationTokens.length;
 
     const unknown = await resendCapturing("no-such-user@example.com");
     assert.equal(unknown.token, undefined, "no link may be minted");
     assert.equal(unknown.printedText, "", "the mailer must not fire at all");
-    assert.equal(getDb().emailVerificationTokens.length, rowsBefore);
+    assert.equal((await testSnapshot()).emailVerificationTokens.length, rowsBefore);
 
     // Setup: a real account, activated. Its spent token row is expected to
     // exist — what must not change is the count *around the resend*.
     const verifiedSignup = await signUpWithLink();
-    auth.verifyEmail(verifiedSignup.token);
-    const rowsAfterSetup = getDb().emailVerificationTokens.length;
+    await auth.verifyEmail(verifiedSignup.token);
+    const rowsAfterSetup = (await testSnapshot()).emailVerificationTokens.length;
     assert.ok(rowsAfterSetup > rowsBefore, "setup: the signup minted a row");
 
     const verified = await resendCapturing(verifiedSignup.body.email);
     assert.equal(verified.token, undefined, "a verified account gets no link");
     assert.equal(verified.printedText, "", "the mailer must not fire at all");
-    assert.equal(getDb().emailVerificationTokens.length, rowsAfterSetup);
+    assert.equal((await testSnapshot()).emailVerificationTokens.length, rowsAfterSetup);
   });
 
   it("rejects a non-string email before any lookup happens", async () => {

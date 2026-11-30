@@ -264,7 +264,10 @@ export async function removeFromSet(
   value: unknown,
   session?: ClientSession,
 ): Promise<void> {
-  const update: UpdateFilter<AnyDoc> = { $pull: { [field]: value } };
+  // MongoDB types $pull against statically known array-element types. This
+  // generic repository receives the array field name and element dynamically;
+  // the caller is responsible for providing a valid array membership field.
+  const update = { $pull: { [field]: value } } as unknown as UpdateFilter<AnyDoc>;
   await col(name).updateMany(filter, update, { session });
 }
 

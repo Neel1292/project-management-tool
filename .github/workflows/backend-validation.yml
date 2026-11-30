@@ -1,0 +1,93 @@
+name: Backend validation
+
+on:
+  pull_request:
+    branches: [development, staging, production]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  backend-validation:
+    name: backend-validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      MONGODB_URI: mongodb://127.0.0.1:27017
+      NODE_ENV: test
+    steps:
+      # Temporary checkout workaround: the tracked frontend gitlink is missing
+      # a .gitmodules URL, which breaks actions/checkout cleanup.
+      - name: Checkout without submodule recursion
+        shell: bash
+        env:
+          REPOSITORY: ${{ github.repository }}
+          REF_NAME: ${{ github.ref }}
+          REF_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          git init -q
+          git remote add origin "https://github.com/${REPOSITORY}.git"
+          git -c protocol.version=2 fetch --no-tags --depth=1 origin "${REF_NAME}"
+          test "$(git rev-parse FETCH_HEAD)" = "${REF_SHA}"
+          git -c submodule.recurse=false checkout --force --detach FETCH_HEAD
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install backend dependencies
+        working-directory: backend
+        run: npm ci --ignore-scripts
+
+      - name: Verify required shared frontend source exists
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ ! -f frontend/src/lib/types/index.ts || ! -f frontend/src/lib/mock/data.ts ]]; then
+            echo "::error title=Missing frontend source::Required shared frontend files are missing. Backend imports @frontend/lib/types and @frontend/lib/mock/* and cannot compile until these source files are present."
+            echo "### Backend validation blocked" >> "$GITHUB_STEP_SUMMARY"
+            echo "Required frontend shared modules are missing from this checkout." >> "$GITHUB_STEP_SUMMARY"
+            echo "Ensure the shared frontend files exist before proceeding. Do not add placeholder types or skip typecheck to force a green result." >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+
+      - name: Start isolated MongoDB replica set
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker run -d --rm --name worksphere-ci-mongo \
+            --network host mongo:7 --replSet rs0 --bind_ip_all
+          for attempt in $(seq 1 45); do
+            if docker exec worksphere-ci-mongo mongosh --quiet --eval 'db.adminCommand({ ping: 1 }).ok' 2>/dev/null | grep -q '^1$'; then
+              break
+            fi
+            sleep 2
+          done
+          docker exec worksphere-ci-mongo mongosh --quiet --eval \
+            'rs.initiate({ _id: "rs0", members: [{ _id: 0, host: "127.0.0.1:27017" }] })'
+          for attempt in $(seq 1 45); do
+            if docker exec worksphere-ci-mongo mongosh --quiet --eval 'db.hello().isWritablePrimary' 2>/dev/null | grep -q '^true$'; then
+              exit 0
+            fi
+            sleep 2
+          done
+          docker logs worksphere-ci-mongo --tail 100
+          echo "MongoDB replica set did not become primary" >&2
+          exit 1
+
+      - name: TypeScript type check
+        working-directory: backend
+        run: npm run typecheck
+
+      - name: Full backend test suite
+        working-directory: backend
+        run: npm test
+
+      - name: Stop MongoDB
+        if: always()
+        run: |
+          docker logs worksphere-ci-mongo --tail 30 || true
+          docker rm -f worksphere-ci-mongo || true

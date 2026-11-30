@@ -11,7 +11,7 @@ dashboardRouter.use(requireAuth);
 
 dashboardRouter.get(
   "/",
-  asyncHandler((req, res) => {
-    res.json(dashboard.get(userOf(req)));
+  asyncHandler(async (req, res) => {
+    res.json(await dashboard.get(userOf(req)));
   }),
 );

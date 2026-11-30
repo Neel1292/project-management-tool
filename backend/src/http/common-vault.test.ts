@@ -36,10 +36,10 @@ after(async () => {
   await server.close();
 });
 
-beforeEach(() => {
+beforeEach(async () => {
   // One test enrols MFA-free state and another deletes items; resetting keeps
   // each test independent of the ones before it.
-  server.reset();
+  await server.reset();
 });
 
 describe("common vault — listing", () => {

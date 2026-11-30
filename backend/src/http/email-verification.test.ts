@@ -12,7 +12,9 @@ import {
   VERIFICATION_TOKEN_TTL_MS,
 } from "../domain/emailVerification";
 import { ApiError } from "../http/errors";
-import { mutate, getDb } from "../store/store";
+import { testSnapshot, expireTestVerificationToken, insertTestVerificationToken } from "../test/mongoAssertions";
+import { requireMongoDb } from "../config/mongo";
+import { COLLECTIONS } from "../database/collections";
 import * as auth from "../services/auth";
 
 /**
@@ -39,8 +41,8 @@ after(async () => {
   await server.close();
 });
 
-beforeEach(() => {
-  server.reset();
+beforeEach(async () => {
+  await server.reset();
 });
 
 /** Passphrase that satisfies the default policy (12+, upper, number, symbol). */
@@ -108,9 +110,9 @@ async function withRequireVerification(
 }
 
 /** Call `fn` and return the `ApiError` it must throw; fail if it does not. */
-function refusal(fn: () => unknown): ApiError {
+async function refusal(fn: () => Promise<unknown>): Promise<ApiError> {
   try {
-    fn();
+    await fn();
   } catch (err) {
     assert.ok(err instanceof ApiError, `expected an ApiError, got ${String(err)}`);
     return err;
@@ -119,9 +121,9 @@ function refusal(fn: () => unknown): ApiError {
 }
 
 /** The stored row for a raw token, or `undefined`. */
-function tokenRow(rawToken: string) {
+async function tokenRow(rawToken: string) {
   const hash = createHash("sha256").update(rawToken).digest("hex");
-  return getDb().emailVerificationTokens.find((entry) => entry.tokenHash === hash);
+  return (await testSnapshot()).emailVerificationTokens.find((entry) => entry.tokenHash === hash);
 }
 
 /* ------------------------------------------------- the activation link -- */
@@ -154,8 +156,8 @@ describe("the activation link", () => {
     // domain module), attached to the right account.
     const expectedHash = createHash("sha256").update(token).digest("hex");
     assert.ok(raw.includes(expectedHash), "the token's hash must be stored");
-    const row = tokenRow(token)!;
-    const storedUser = getDb().users.find((entry) => entry.id === row.userId);
+    const row = (await tokenRow(token))!;
+    const storedUser = (await testSnapshot()).users.find((entry) => entry.id === row.userId);
     assert.ok(storedUser, "the token must belong to the new account");
     assert.equal(row.usedAt, undefined, "a fresh token is unspent");
   });
@@ -165,7 +167,7 @@ describe("the activation link", () => {
     const second = await signUpAndGetLink();
 
     assert.notEqual(first.token, second.token, "each signup gets its own link");
-    const row = tokenRow(first.token)!;
+    const row = (await tokenRow(first.token))!;
     const lifetimeMs =
       new Date(row.expiresAt).getTime() - new Date(row.createdAt).getTime();
     assert.equal(lifetimeMs, VERIFICATION_TOKEN_TTL_MS);
@@ -189,7 +191,7 @@ describe("the activation policy gates login", () => {
       // The dev default: usable with no SMTP. The account stays *pending* —
       // the flag only moves login, it never marks anyone verified.
       assert.equal(response.status, 200);
-      const user = getDb().users.find((entry) => entry.email === body.email)!;
+      const user = (await testSnapshot()).users.find((entry) => entry.email === body.email)!;
       assert.equal(user.emailVerifiedAt, undefined);
     });
   });
@@ -242,7 +244,7 @@ describe("the activation policy gates login", () => {
 
       // The HTTP route ships in Phase 7; the service is the enforcement point
       // it will call, so spending the token here proves the whole chain.
-      assert.deepEqual(auth.verifyEmail(token), { status: "verified" });
+      assert.deepEqual(await auth.verifyEmail(token), { status: "verified" });
 
       const allowed = await server.anonymous().raw("POST", "/auth/login", {
         email: body.email,
@@ -260,22 +262,22 @@ describe("spending a token", () => {
   it("marks the account verified with a timestamp and spends the token", async () => {
     const { body, token } = await signUpAndGetLink();
 
-    assert.deepEqual(auth.verifyEmail(token), { status: "verified" });
+    assert.deepEqual(await auth.verifyEmail(token), { status: "verified" });
 
-    const user = getDb().users.find((entry) => entry.email === body.email)!;
+    const user = (await testSnapshot()).users.find((entry) => entry.email === body.email)!;
     assert.ok(user.emailVerifiedAt, "verification must be recorded on the user");
     // Parses as a real timestamp — not a boolean in a trench coat.
     assert.ok(Number.isFinite(new Date(user.emailVerifiedAt).getTime()));
 
-    const row = tokenRow(token)!;
+    const row = (await tokenRow(token))!;
     assert.ok(row.usedAt, "the token must be spent");
   });
 
   it("rejects a replay of the same link with the generic failure", async () => {
     const { token } = await signUpAndGetLink();
 
-    auth.verifyEmail(token);
-    const replay = refusal(() => auth.verifyEmail(token));
+    await auth.verifyEmail(token);
+    const replay = await refusal(() => auth.verifyEmail(token));
 
     assert.equal(replay.status, 400);
     assert.match(replay.message, /invalid or has expired/i);
@@ -285,24 +287,17 @@ describe("spending a token", () => {
     const { token } = await signUpAndGetLink();
 
     // Expire the real row in place — no clock-waiting in tests.
-    mutate((db) => {
-      const row = db.emailVerificationTokens.find(
-        (entry) => entry.tokenHash === hashVerificationToken(token),
-      )!;
-      row.expiresAt = new Date(Date.now() - 1000).toISOString();
-    });
-    const expired = refusal(() => auth.verifyEmail(token));
+    await expireTestVerificationToken(hashVerificationToken(token));
+    const expired = await refusal(() => auth.verifyEmail(token));
 
     // Never issued: a syntactically valid token nothing ever minted.
-    const unknown = refusal(() => auth.verifyEmail(generateVerificationToken()));
+    const unknown = await refusal(() => auth.verifyEmail(generateVerificationToken()));
 
     // Issued, then the account behind it was deleted.
     const { token: orphanToken } = await signUpAndGetLink();
-    const orphanRow = tokenRow(orphanToken)!;
-    mutate((db) => {
-      db.users = db.users.filter((entry) => entry.id !== orphanRow.userId);
-    });
-    const orphan = refusal(() => auth.verifyEmail(orphanToken));
+    const orphanRow = (await tokenRow(orphanToken))!;
+    await requireMongoDb().collection<{ _id: string }>(COLLECTIONS.users).deleteOne({ _id: orphanRow.userId });
+    const orphan = await refusal(() => auth.verifyEmail(orphanToken));
 
     // One message for all three — the response cannot be used as an oracle
     // for which addresses exist or which links are close to expiring.
@@ -316,30 +311,28 @@ describe("spending a token", () => {
 
   it("never lets a later token regress an already-verified account", async () => {
     const { token: first } = await signUpAndGetLink();
-    auth.verifyEmail(first);
-    const row = tokenRow(first)!;
-    const verifiedAt = getDb().users.find(
+    await auth.verifyEmail(first);
+    const row = (await tokenRow(first))!;
+    const verifiedAt = (await testSnapshot()).users.find(
       (entry) => entry.id === row.userId,
     )!.emailVerifiedAt!;
 
     // What Phase 7's resend will mint: a second, fresh token for the same
     // (now verified) user.
     const second = generateVerificationToken();
-    mutate((db) => {
-      db.emailVerificationTokens.push({
-        tokenHash: hashVerificationToken(second),
-        userId: row.userId,
-        expiresAt: new Date(Date.now() + VERIFICATION_TOKEN_TTL_MS).toISOString(),
-        createdAt: new Date().toISOString(),
-      });
+    await insertTestVerificationToken({
+      tokenHash: hashVerificationToken(second),
+      userId: row.userId,
+      expiresAt: new Date(Date.now() + VERIFICATION_TOKEN_TTL_MS).toISOString(),
+      createdAt: new Date().toISOString(),
     });
 
     // Spending it succeeds (a fresh link is a valid link) but the account's
     // verification timestamp keeps its first value — it never moves backwards.
-    assert.deepEqual(auth.verifyEmail(second), { status: "verified" });
-    const user = getDb().users.find((entry) => entry.id === row.userId)!;
+    assert.deepEqual(await auth.verifyEmail(second), { status: "verified" });
+    const user = (await testSnapshot()).users.find((entry) => entry.id === row.userId)!;
     assert.equal(user.emailVerifiedAt, verifiedAt);
-    assert.notEqual(tokenRow(second)!.usedAt, undefined, "the fresh token was spent");
+    assert.notEqual((await tokenRow(second))!.usedAt, undefined, "the fresh token was spent");
   });
 });
 

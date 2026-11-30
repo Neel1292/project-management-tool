@@ -11,7 +11,8 @@ import {
   startServer,
   type TestServer,
 } from "../test/harness";
-import { mutate } from "../store/store";
+import { requireMongoDb } from "../config/mongo";
+import { COLLECTIONS } from "../database/collections";
 
 /**
  * API contract, exercised through the real Express app.
@@ -57,11 +58,12 @@ describe("authentication", () => {
   });
 
   it("uses an active admin when the configured dev account no longer exists", async () => {
-    server.reset();
-    mutate((db) => {
-      const owner = db.users.find((user) => user.id === ADMIN.userId)!;
-      db.users = [{ ...owner, id: "owner-1" }];
-    });
+    await server.reset();
+    const collection = requireMongoDb().collection<{ _id: string; [field: string]: any }>(COLLECTIONS.users);
+    const owner = await collection.findOne({ _id: ADMIN.userId });
+    assert.ok(owner, "seed admin must exist");
+    await collection.deleteMany({});
+    await collection.insertOne({ ...owner, _id: "owner-1", id: "owner-1" });
 
     try {
       const response = await server
@@ -72,7 +74,7 @@ describe("authentication", () => {
       assert.equal(response.data.user.id, "owner-1");
       assert.equal(response.data.dev, true);
     } finally {
-      server.reset();
+      await server.reset();
     }
   });
 
@@ -301,7 +303,7 @@ describe("projects", () => {
   before(async () => {
     // Reset first, then sign in: reset drops all sessions, so a session taken
     // beforehand would no longer exist.
-    server.reset();
+    await server.reset();
     admin = await server.clientFor(ADMIN.email);
   });
 
@@ -395,7 +397,7 @@ describe("tasks", () => {
 
   before(async () => {
     // Reset first, then sign in: reset drops all sessions.
-    server.reset();
+    await server.reset();
     admin = await server.clientFor(ADMIN.email);
     projectId = (await admin.post("/projects", { name: "Board" })).id;
   });

@@ -2,7 +2,9 @@ import "../test/isolate";
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 
-import { rawStorageText } from "../test/isolate";
+import fs from "node:fs";
+import path from "node:path";
+import { config } from "../config";
 import {
   getVaultPayload,
   SCHEMA_VERSION,
@@ -20,13 +22,13 @@ import {
  * payload keying, encryption on the way in, decryption on the way out, and the
  * storage staying free of plaintext.
  *
- * Raw-storage reads go through `rawStorageText()` so the same assertion holds
- * whether the active backend is the JSON file or MongoDB.
+ * These legacy file-store tests exercise the migration/import compatibility
+ * layer. Production MongoDB at-rest tests live in HTTP/security tests.
  */
 
 /** The live payload store's raw bytes, read fresh from the active backend. */
 async function payloadFile(): Promise<string> {
-  return rawStorageText("vault-payloads.json");
+  return fs.readFileSync(path.join(config.dataDir, "vault-payloads.json"), "utf8");
 }
 
 describe("vault payload storage", () => {
