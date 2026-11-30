@@ -156,7 +156,7 @@ describe("the activation link", () => {
     // domain module), attached to the right account.
     const expectedHash = createHash("sha256").update(token).digest("hex");
     assert.ok(raw.includes(expectedHash), "the token's hash must be stored");
-    const row = await tokenRow(token)!;
+    const row = (await tokenRow(token))!;
     const storedUser = (await testSnapshot()).users.find((entry) => entry.id === row.userId);
     assert.ok(storedUser, "the token must belong to the new account");
     assert.equal(row.usedAt, undefined, "a fresh token is unspent");
@@ -167,7 +167,7 @@ describe("the activation link", () => {
     const second = await signUpAndGetLink();
 
     assert.notEqual(first.token, second.token, "each signup gets its own link");
-    const row = await tokenRow(first.token)!;
+    const row = (await tokenRow(first.token))!;
     const lifetimeMs =
       new Date(row.expiresAt).getTime() - new Date(row.createdAt).getTime();
     assert.equal(lifetimeMs, VERIFICATION_TOKEN_TTL_MS);
@@ -269,7 +269,7 @@ describe("spending a token", () => {
     // Parses as a real timestamp — not a boolean in a trench coat.
     assert.ok(Number.isFinite(new Date(user.emailVerifiedAt).getTime()));
 
-    const row = await tokenRow(token)!;
+    const row = (await tokenRow(token))!;
     assert.ok(row.usedAt, "the token must be spent");
   });
 
@@ -295,8 +295,8 @@ describe("spending a token", () => {
 
     // Issued, then the account behind it was deleted.
     const { token: orphanToken } = await signUpAndGetLink();
-    const orphanRow = await tokenRow(orphanToken)!;
-    await requireMongoDb().collection(COLLECTIONS.users).deleteOne({ _id: orphanRow.userId });
+    const orphanRow = (await tokenRow(orphanToken))!;
+    await requireMongoDb().collection<{ _id: string }>(COLLECTIONS.users).deleteOne({ _id: orphanRow.userId });
     const orphan = await refusal(() => auth.verifyEmail(orphanToken));
 
     // One message for all three — the response cannot be used as an oracle
@@ -312,7 +312,7 @@ describe("spending a token", () => {
   it("never lets a later token regress an already-verified account", async () => {
     const { token: first } = await signUpAndGetLink();
     await auth.verifyEmail(first);
-    const row = await tokenRow(first)!;
+    const row = (await tokenRow(first))!;
     const verifiedAt = (await testSnapshot()).users.find(
       (entry) => entry.id === row.userId,
     )!.emailVerifiedAt!;
