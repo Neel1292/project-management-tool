@@ -33,13 +33,13 @@ after(async () => {
   await server.close();
 });
 
-beforeEach(() => {
+beforeEach(async () => {
   // Off by default (test/isolate.ts); the rate-limit test opts back in.
   setRateLimitsEnabled(false);
   resetRateLimits();
   // Fresh fixtures: each test creates accounts, and later tests assert on
   // what the store does and does not contain.
-  server.reset();
+  await server.reset();
 });
 
 /** Passphrase that satisfies the default policy (12+, upper, number, symbol). */
