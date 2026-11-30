@@ -57,7 +57,7 @@ describe("authentication", () => {
   });
 
   it("uses an active admin when the configured dev account no longer exists", async () => {
-    server.reset();
+    await server.reset();
     mutate((db) => {
       const owner = db.users.find((user) => user.id === ADMIN.userId)!;
       db.users = [{ ...owner, id: "owner-1" }];
@@ -72,7 +72,7 @@ describe("authentication", () => {
       assert.equal(response.data.user.id, "owner-1");
       assert.equal(response.data.dev, true);
     } finally {
-      server.reset();
+      await server.reset();
     }
   });
 
@@ -301,7 +301,7 @@ describe("projects", () => {
   before(async () => {
     // Reset first, then sign in: reset drops all sessions, so a session taken
     // beforehand would no longer exist.
-    server.reset();
+    await server.reset();
     admin = await server.clientFor(ADMIN.email);
   });
 
@@ -395,7 +395,7 @@ describe("tasks", () => {
 
   before(async () => {
     // Reset first, then sign in: reset drops all sessions.
-    server.reset();
+    await server.reset();
     admin = await server.clientFor(ADMIN.email);
     projectId = (await admin.post("/projects", { name: "Board" })).id;
   });
