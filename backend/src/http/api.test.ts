@@ -59,7 +59,7 @@ describe("authentication", () => {
 
   it("uses an active admin when the configured dev account no longer exists", async () => {
     await server.reset();
-    const collection = requireMongoDb().collection(COLLECTIONS.users);
+    const collection = requireMongoDb().collection<{ _id: string; [field: string]: any }>(COLLECTIONS.users);
     const owner = await collection.findOne({ _id: ADMIN.userId });
     assert.ok(owner, "seed admin must exist");
     await collection.deleteMany({});
