@@ -1,6 +1,5 @@
 import { rolePermissionMatrix } from "@frontend/lib/mock/roles";
 import { orgSecuritySettings } from "@frontend/lib/mock/security";
-import { dailySummary } from "@frontend/lib/mock/data";
 
 import { requireMongoDb } from "../../config/mongo";
 import { ALL_COLLECTION_NAMES, COLLECTIONS } from "../collections";
@@ -50,10 +49,14 @@ export async function bootstrapEmptyProductionDatabase(): Promise<boolean> {
     }
     await db.collection(COLLECTIONS.appConfig).insertMany([
       { _id: "meta", schemaVersion: SCHEMA_VERSION, seededAt: "" },
-      { _id: "orgSecuritySettings", ...structuredClone(orgSecuritySettings) },
+      { _id: "orgSecuritySettings", ...structuredClone(orgSecuritySettings),
+        ssoProvider: "", ssoStatus: "available", ipAllowlist: [],
+        updatedById: "system", updatedAt: new Date().toISOString() },
       { _id: "permissionMatrix", ...structuredClone(rolePermissionMatrix) },
       { _id: "enums", documentAccess: [...DOCUMENT_ACCESS_VALUES], documentTypes: [...DOCUMENT_TYPE_VALUES] },
-      { _id: "dailySummaryPreview", ...structuredClone(dailySummary) },
+      { _id: "dailySummaryPreview", completed: 0, inProgress: 0,
+        blocked: 0, projectsWorkedOn: [], items: [], draftSummary: "",
+        syncedLabel: "Not synced yet" },
     ], { session });
   });
   console.info("[bootstrap] Production configuration initialized; no demo identities or credentials created.");
