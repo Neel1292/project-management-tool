@@ -43,14 +43,14 @@ after(async () => {
   await server.close();
 });
 
-beforeEach(() => {
+beforeEach(async () => {
   // Off by default: most tests in this file are about something else.
   setRateLimitsEnabled(false);
   resetRateLimits();
   // Fresh fixtures before every test. One test enrols MFA for the admin, and
   // without this that enrolment would silently change the sign-in flow for
   // every test running after it.
-  server.reset();
+  await server.reset();
 });
 
 /* ------------------------------------------------------------ rate limits -- */
