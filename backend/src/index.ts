@@ -5,6 +5,7 @@ import { COLLECTIONS } from "./database/collections";
 import { ensureIndexes } from "./database/bootstrap";
 import { countWhere } from "./database/repositories/repo";
 import { seedIfEmpty } from "./database/seeds/mongo-seed";
+import { configureMailerForEnvironment } from "./email/mailer";
 
 /**
  * Server entrypoint.
@@ -37,6 +38,12 @@ if (!config.mongo.uri) {
   );
   process.exit(1);
 }
+
+// Validate email delivery before connecting or exposing the API.
+configureMailerForEnvironment(config.nodeEnv, {
+  apiKey: config.resendApiKey,
+  from: config.resendFromEmail,
+});
 
 await connectMongo();
 const bootstrap = await ensureIndexes();
