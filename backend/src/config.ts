@@ -135,6 +135,9 @@ export const config = {
   ),
   /** Password given to every seeded demo account. Empty disables password login. */
   seedPassword: process.env.SEED_PASSWORD?.trim() || "",
+  /** Production requires both values; activation links must never go to logs. */
+  resendApiKey: process.env.RESEND_API_KEY?.trim() || "",
+  resendFromEmail: process.env.RESEND_FROM_EMAIL?.trim() || "",
   /** Hard cap so a long-running demo cannot grow the audit log without bound. */
   auditLogLimit: positiveInt(process.env.AUDIT_LOG_LIMIT, 2000),
   /**
