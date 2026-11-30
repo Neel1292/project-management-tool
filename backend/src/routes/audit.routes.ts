@@ -20,10 +20,10 @@ auditRouter.use(requireAuth, requirePermission("audit.view"));
 
 auditRouter.get(
   "/",
-  asyncHandler((req, res) => {
+  asyncHandler(async (req, res) => {
     const { limit } = listOptions(req);
     res.json(
-      audit.list({
+      await audit.list({
         query: queryString(req.query.query),
         userId: queryString(req.query.userId),
         projectId: queryString(req.query.projectId),
