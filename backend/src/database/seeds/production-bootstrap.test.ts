@@ -45,19 +45,19 @@ describe("empty production database bootstrap", () => {
     ]) {
       assert.equal(await db.collection(name).countDocuments(), 0, `${name} must remain empty`);
     }
-    const preview = await db.collection(COLLECTIONS.appConfig).findOne({ _id: "dailySummaryPreview" });
+    const preview = await db.collection<{ _id: string; [field: string]: unknown }>(COLLECTIONS.appConfig).findOne({ _id: "dailySummaryPreview" });
     assert.deepEqual(preview?.projectsWorkedOn, []);
     assert.deepEqual(preview?.items, []);
 
     // Reboot must not modify or duplicate configuration rows.
     assert.equal(await bootstrapEmptyProductionDatabase(), false);
-    assert.equal(await db.collection(COLLECTIONS.appConfig).countDocuments(), 5);
+    assert.equal(await db.collection<{ _id: string; [field: string]: unknown }>(COLLECTIONS.appConfig).countDocuments(), 5);
   });
 
   it("refuses to initialize a partially populated database with no schema marker", async () => {
     const db = requireMongoDb();
-    await db.collection(COLLECTIONS.appConfig).deleteOne({ _id: "meta" });
+    await db.collection<{ _id: string; [field: string]: unknown }>(COLLECTIONS.appConfig).deleteOne({ _id: "meta" });
     await assert.rejects(() => bootstrapEmptyProductionDatabase(), /contains records without a schema marker/);
-    assert.equal(await db.collection(COLLECTIONS.appConfig).countDocuments(), 4);
+    assert.equal(await db.collection<{ _id: string; [field: string]: unknown }>(COLLECTIONS.appConfig).countDocuments(), 4);
   });
 });
