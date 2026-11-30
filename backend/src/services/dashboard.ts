@@ -1,7 +1,9 @@
 import type { ActivityItem, DashboardData, Project, Task, User } from "@frontend/lib/types";
 import { today } from "../domain/ids";
 import { visibleProjects } from "../domain/scope";
-import { getDb } from "../store/store";
+import { COLLECTIONS } from "../database/collections";
+import { findAll } from "../database/repositories/repo";
+import * as tasksRepo from "../database/repositories/tasks";
 import { previewFor } from "./dailySummary";
 
 /**
@@ -15,13 +17,12 @@ import { previewFor } from "./dailySummary";
 
 const PRIORITY_RANK = { critical: 0, high: 1, medium: 2, low: 3 } as const;
 
-export function get(actor: User): DashboardData {
-  const db = getDb();
-  const projects = visibleProjects(db, actor);
+export async function get(actor: User): Promise<DashboardData> {
+  const projects = await visibleProjects(actor);
   const projectIds = new Set(projects.map((project) => project.id));
 
   // Only tasks inside projects the actor can see are ever counted.
-  const projectTasks = db.tasks.filter((task) => projectIds.has(task.projectId));
+  const projectTasks = await tasksRepo.listTasks({ projectId: { $in: [...projectIds] } });
   const currentDate = today();
 
   const myOpen = projectTasks.filter(
@@ -46,8 +47,8 @@ export function get(actor: User): DashboardData {
     },
     projects: projects.filter((project) => project.status !== "archived"),
     myTasks: focusTasks(myOpen),
-    activity: recentActivity(projectIds),
-    dailySummary: previewFor(actor, projects),
+    activity: await recentActivity(projectIds),
+    dailySummary: await previewFor(actor, projects),
   };
 }
 
@@ -98,9 +99,10 @@ function utilizationLabel(projectTasks: Task[]): string {
   return "Underassigned";
 }
 
-function recentActivity(projectIds: ReadonlySet<string>, limit = 12): ActivityItem[] {
-  return getDb()
-    .activity.filter((item) => !item.projectId || projectIds.has(item.projectId))
+async function recentActivity(projectIds: ReadonlySet<string>, limit = 12): Promise<ActivityItem[]> {
+  const activity = await findAll<ActivityItem>(COLLECTIONS.activity);
+  return activity
+    .filter((item) => !item.projectId || projectIds.has(item.projectId))
     .sort(
       (a, b) =>
         new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
