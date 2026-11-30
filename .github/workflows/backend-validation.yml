@@ -42,6 +42,18 @@ jobs:
         working-directory: backend
         run: npm ci --ignore-scripts
 
+      - name: Verify required shared frontend source exists
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ ! -f frontend/src/lib/types.ts || ! -f frontend/src/lib/mock/data.ts ]]; then
+            echo "::error title=Missing frontend source::The repository stores frontend as a gitlink without a .gitmodules URL; its TypeScript source is absent. Backend imports @frontend/lib/types and @frontend/lib/mock/* and cannot compile or run the full test suite until the real frontend source is committed or a valid accessible submodule is configured."
+            echo "### Backend validation blocked" >> "$GITHUB_STEP_SUMMARY"
+            echo "The frontend is a gitlink with no configured submodule URL; required shared modules are missing." >> "$GITHUB_STEP_SUMMARY"
+            echo "Restore the actual frontend source (or fix the submodule and checkout), then rerun CI. Do not add placeholder types or skip typecheck to force a green result." >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+
       - name: Start isolated MongoDB replica set
         shell: bash
         run: |
