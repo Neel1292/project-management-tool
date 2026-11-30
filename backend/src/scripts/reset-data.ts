@@ -46,7 +46,7 @@ async function main(): Promise<void> {
       );
     }
     if (
-      !/^(worksphere_test_|worksphere_dev|worksphere_local|worksphere_staging_test)/.test(actualName)
+      !(/^(worksphere_test_[a-zA-Z0-9_-]+)$/.test(actualName) || ["worksphere_dev", "worksphere_local", "worksphere_staging_test"].includes(actualName))
     ) {
       throw new Error(
         "Reset refused: database name must be explicitly designated for test or development.",
