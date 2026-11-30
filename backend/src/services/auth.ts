@@ -456,8 +456,15 @@ export async function signup(input: SignupInput): Promise<SignupResult> {
   const rawToken = generateVerificationToken();
   const tokenHash = hashVerificationToken(rawToken);
 
-  try {
-    await withTransaction(async (session) => {
+  // Distinct accounts can race for the same slug. The unique index is the
+  // authority; retry the complete transaction with a fresh candidate when it
+  // rejects a concurrent reservation. Never retry a duplicate email.
+  let slugAttemptOffset = 0;
+  const maxSlugRetries = 8;
+  let committed = false;
+  for (let slugRetry = 0; slugRetry <= maxSlugRetries && !committed; slugRetry += 1) {
+    try {
+      await withTransaction(async (session) => {
       // Re-check at the write. The fast path above can be stale in principle;
       // this one narrows the race to the window between this read and the
       // insert — and the unique index closes it for good (plan §5.6): a loss
@@ -472,7 +479,7 @@ export async function signup(input: SignupInput): Promise<SignupResult> {
         // `slugCandidate` walks `acme`, `acme-2`, `acme-3`, … until one is free.
         const base = slugifyOrganization(organizationName);
         for (
-          let attempt = 0;
+          let attempt = slugAttemptOffset;
           attempt < SLUG_ATTEMPTS && !organization;
           attempt += 1
         ) {
@@ -515,22 +522,27 @@ export async function signup(input: SignupInput): Promise<SignupResult> {
         },
         session,
       );
-    });
-  } catch (error) {
-    // A lost uniqueness race (email or slug) surfaces from the driver as
+      });
+      committed = true;
+    } catch (error) {
+      // A lost uniqueness race (email or slug) surfaces from the driver as
     // E11000 rather than through our pre-check. Answer with the same 409 the
     // friendly path gives — the message names the index so the right one is
     // chosen when both are unique.
     if ((error as { code?: number }).code === 11000) {
       const message = (error as Error).message;
       if (message.includes("slug")) {
-        throw conflict(
-          "Could not reserve a unique organization handle. Try a different name.",
-        );
+        slugAttemptOffset += 1;
+        if (slugRetry < maxSlugRetries) continue;
+        throw conflict("Could not reserve a unique organization handle. Try a different name.");
       }
       throw conflict(DUPLICATE_EMAIL);
     }
-    throw error;
+      throw error;
+    }
+  }
+  if (!committed) {
+    throw conflict("Could not reserve a unique organization handle. Try a different name.");
   }
 
   // Deliver *after* the durable write: an email for an account that failed to
