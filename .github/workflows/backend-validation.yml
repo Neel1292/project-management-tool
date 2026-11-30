@@ -17,21 +17,11 @@ jobs:
       MONGODB_URI: mongodb://127.0.0.1:27017
       NODE_ENV: test
     steps:
-      # Temporary checkout workaround: the tracked frontend gitlink is missing
-      # a .gitmodules URL, which breaks actions/checkout cleanup.
-      - name: Checkout without submodule recursion
-        shell: bash
-        env:
-          REPOSITORY: ${{ github.repository }}
-          REF_NAME: ${{ github.ref }}
-          REF_SHA: ${{ github.sha }}
-        run: |
-          set -euo pipefail
-          git init -q
-          git remote add origin "https://github.com/${REPOSITORY}.git"
-          git -c protocol.version=2 fetch --no-tags --depth=1 origin "${REF_NAME}"
-          test "$(git rev-parse FETCH_HEAD)" = "${REF_SHA}"
-          git -c submodule.recurse=false checkout --force --detach FETCH_HEAD
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          submodules: false
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
