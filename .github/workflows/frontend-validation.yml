@@ -5,6 +5,9 @@ on:
     branches: [development, staging, production]
     paths:
       - "frontend/**"
+      # The backend imports shared frontend models. Conversely changes to API
+      # contracts can break the Next.js client without touching frontend files.
+      - "backend/**"
       - ".github/workflows/frontend-validation.yml"
   workflow_dispatch:
 
