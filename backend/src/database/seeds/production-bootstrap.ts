@@ -41,13 +41,13 @@ export async function bootstrapEmptyProductionDatabase(): Promise<boolean> {
   const db = requireMongoDb();
   await withTransaction(async (session) => {
     // Recheck inside the transaction to guard against an interrupted boot.
-    const existing = await db.collection(COLLECTIONS.appConfig).findOne(
+    const existing = await db.collection<{ _id: string; [field: string]: unknown }>(COLLECTIONS.appConfig).findOne(
       { _id: "meta" }, { session },
     );
     if (existing) {
       throw new Error("Production bootstrap refused: schema marker appeared concurrently.");
     }
-    await db.collection(COLLECTIONS.appConfig).insertMany([
+    await db.collection<{ _id: string; [field: string]: unknown }>(COLLECTIONS.appConfig).insertMany([
       { _id: "meta", schemaVersion: SCHEMA_VERSION, seededAt: "" },
       { _id: "orgSecuritySettings", ...structuredClone(orgSecuritySettings),
         ssoProvider: "", ssoStatus: "available", ipAllowlist: [],
