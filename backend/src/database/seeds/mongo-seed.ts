@@ -7,6 +7,8 @@ import { disassemble } from "../persist";
 import { countWhere, withTransaction } from "../repositories/repo";
 import { getMeta } from "../repositories/appConfig";
 import { buildSeed } from "./fixtures";
+import { config } from "../../config";
+import { assertAutoSeedAllowed, assertManualResetAllowed } from "./seed-policy";
 
 /**
  * Writing the fixtures into MongoDB.
@@ -71,6 +73,8 @@ export async function seedIfEmpty(): Promise<boolean> {
   const users = await countWhere(COLLECTIONS.users);
   if (meta.schemaVersion !== 0 || users > 0) return false;
 
+  // Never create demo identities on a fresh production database.
+  assertAutoSeedAllowed(config.nodeEnv);
   await resetDatabase();
   return true;
 }
@@ -81,6 +85,7 @@ export async function seedIfEmpty(): Promise<boolean> {
  * the test harness before each test file.
  */
 export async function resetDatabase(): Promise<void> {
+  assertManualResetAllowed(config.nodeEnv);
   const { database, vaultPayloads, commonVaultPayloads } = buildSeed();
   const docsByCollection = disassemble(database);
   const payloadDocs = buildPayloadDocs(database, vaultPayloads, commonVaultPayloads);
