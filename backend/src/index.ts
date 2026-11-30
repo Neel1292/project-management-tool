@@ -5,6 +5,7 @@ import { COLLECTIONS } from "./database/collections";
 import { ensureIndexes } from "./database/bootstrap";
 import { countWhere } from "./database/repositories/repo";
 import { seedIfEmpty } from "./database/seeds/mongo-seed";
+import { bootstrapEmptyProductionDatabase } from "./database/seeds/production-bootstrap";
 import { configureMailerForEnvironment } from "./email/mailer";
 import { validateProductionOrigins } from "./config/origin-policy";
 import { validateProductionFixtureCredentials } from "./config/production-secrets-policy";
@@ -57,7 +58,9 @@ configureMailerForEnvironment(config.nodeEnv, {
 
 await connectMongo();
 const bootstrap = await ensureIndexes();
-const seeded = await seedIfEmpty();
+const seeded = config.isProduction
+  ? await bootstrapEmptyProductionDatabase()
+  : await seedIfEmpty();
 
 const [users, projects, tasks] = await Promise.all([
   countWhere(COLLECTIONS.users),
@@ -67,7 +70,7 @@ const [users, projects, tasks] = await Promise.all([
 
 console.info(
   `[api] MongoDB connected — db "${mongoDbName()}" · ${bootstrap?.indexesDeclared ?? 0} indexes declared` +
-    (seeded ? " · seeded fixtures (empty database)" : ""),
+    (seeded ? (config.isProduction ? " · initialized configuration (no demo users)" : " · seeded fixtures (empty database)") : ""),
 );
 
 const app = createApp();
