@@ -5,8 +5,6 @@ import assert from "node:assert/strict";
 import { rawStorageText } from "../test/isolate";
 import { startServer, type TestServer } from "../test/harness";
 import { testSnapshot, setTestOrgSecurity, disableTestUserByEmail } from "../test/mongoAssertions";
-import { requireMongoDb } from "../config/mongo";
-import { COLLECTIONS } from "../database/collections";
 import { resetRateLimits, RULES, setRateLimitsEnabled } from "./rateLimit";
 
 /**
