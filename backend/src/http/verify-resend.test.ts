@@ -35,10 +35,10 @@ after(async () => {
   await server.close();
 });
 
-beforeEach(() => {
+beforeEach(async () => {
   setRateLimitsEnabled(false);
   resetRateLimits();
-  server.reset();
+  await server.reset();
 });
 
 const STRONG = "Str0ng!Passw0rd";
