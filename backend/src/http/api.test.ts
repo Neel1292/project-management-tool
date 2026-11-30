@@ -11,7 +11,8 @@ import {
   startServer,
   type TestServer,
 } from "../test/harness";
-import { mutate } from "../store/store";
+import { requireMongoDb } from "../config/mongo";
+import { COLLECTIONS } from "../database/collections";
 
 /**
  * API contract, exercised through the real Express app.
@@ -58,10 +59,11 @@ describe("authentication", () => {
 
   it("uses an active admin when the configured dev account no longer exists", async () => {
     await server.reset();
-    mutate((db) => {
-      const owner = db.users.find((user) => user.id === ADMIN.userId)!;
-      db.users = [{ ...owner, id: "owner-1" }];
-    });
+    const collection = requireMongoDb().collection(COLLECTIONS.users);
+    const owner = await collection.findOne({ _id: ADMIN.userId });
+    assert.ok(owner, "seed admin must exist");
+    await collection.deleteMany({});
+    await collection.insertOne({ ...owner, _id: "owner-1", id: "owner-1" });
 
     try {
       const response = await server
