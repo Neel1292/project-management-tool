@@ -1,7 +1,7 @@
 import type { ProjectRoleAssignment } from "@frontend/lib/types";
 
 import { COLLECTIONS } from "../collections";
-import { deleteWhere, findAll, insertRecord, updateRecord, addToSet } from "./repo";
+import { deleteWhere, findAll, insertRecord, updateWhere, addToSet } from "./repo";
 
 /**
  * `project_role_assignments` — one row per (project, member).
@@ -59,11 +59,12 @@ export async function setAssignmentRole(
   userId: string,
   roleId: string,
 ): Promise<void> {
-  await updateRecord(
+  const result = await updateWhere(
     COLLECTIONS.projectRoleAssignments,
-    assignmentId(projectId, userId),
+    { projectId, userId },
     { roleId },
   );
+  if (result.matchedCount !== 1) throw new Error("Project role assignment not found.");
 }
 
 /**
@@ -78,11 +79,12 @@ export async function setAssignmentOverrides(
   userId: string,
   overrides: Record<string, string> | undefined,
 ): Promise<void> {
-  await updateRecord(
+  const result = await updateWhere(
     COLLECTIONS.projectRoleAssignments,
-    assignmentId(projectId, userId),
+    { projectId, userId },
     { overrides },
   );
+  if (result.matchedCount !== 1) throw new Error("Project role assignment not found.");
 }
 
 /** Deletes every assignment for a project (project teardown). */
