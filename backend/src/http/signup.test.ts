@@ -4,7 +4,9 @@ import assert from "node:assert/strict";
 
 import { rawStorageText } from "../test/isolate";
 import { startServer, type TestServer } from "../test/harness";
-import { getDb, mutate } from "../store/store";
+import { testSnapshot, setTestOrgSecurity, disableTestUserByEmail } from "../test/mongoAssertions";
+import { requireMongoDb } from "../config/mongo";
+import { COLLECTIONS } from "../database/collections";
 import { resetRateLimits, RULES, setRateLimitsEnabled } from "./rateLimit";
 
 /**
@@ -74,8 +76,8 @@ function organization(overrides: Record<string, unknown> = {}) {
 }
 
 /** The stored user for an email, or `undefined`. */
-function storedUser(email: string) {
-  return getDb().users.find((entry) => entry.email === email);
+async function storedUser(email: string) {
+  return (await testSnapshot()).users.find((entry) => entry.email === email);
 }
 
 /* ------------------------------------------------------- creating an account -- */
@@ -96,7 +98,7 @@ describe("creating an account", () => {
     const response = await server.anonymous().raw("POST", "/auth/signup", body);
     assert.equal(response.status, 201);
 
-    const user = storedUser("mixed.case@example.com");
+    const user = await storedUser("mixed.case@example.com");
     assert.ok(user, "the account must be stored under its normalized email");
     // Absent `emailVerifiedAt` *is* the pending state (plan §5.2). Nothing in
     // signup may mark an account verified.
@@ -108,8 +110,8 @@ describe("creating an account", () => {
     const body = individual();
     await server.anonymous().raw("POST", "/auth/signup", body);
 
-    const user = storedUser(String(body.email))!;
-    const credential = getDb().credentials[user.id];
+    const user = await storedUser(String(body.email))!;
+    const credential = (await testSnapshot()).credentials[user.id];
     assert.ok(credential, "a credential row must exist for login to work");
     assert.ok(credential.passwordHash.startsWith("scrypt$"));
 
@@ -144,10 +146,10 @@ describe("the role is derived, never read", () => {
     const body = individual();
     await server.anonymous().raw("POST", "/auth/signup", body);
 
-    const user = storedUser(String(body.email))!;
+    const user = await storedUser(String(body.email))!;
     assert.equal(user.orgRole, "member");
     assert.equal(user.organizationId, undefined);
-    assert.equal(getDb().organizations.length, 0);
+    assert.equal((await testSnapshot()).organizations.length, 0);
   });
 
   it("ignores injected privilege fields on the payload", async () => {
@@ -163,7 +165,7 @@ describe("the role is derived, never read", () => {
     const response = await server.anonymous().raw("POST", "/auth/signup", body);
     assert.equal(response.status, 201);
 
-    const user = storedUser(String(body.email))!;
+    const user = await storedUser(String(body.email))!;
     // The stored value is the derived one; the injected `super_admin` never
     // made it past the route's explicit-key reads. (`orgRole` itself is a
     // real User field — what must not stick is the *value* the payload sent.)
@@ -176,13 +178,13 @@ describe("the role is derived, never read", () => {
     const response = await server.anonymous().raw("POST", "/auth/signup", body);
     assert.equal(response.status, 201);
 
-    const db = getDb();
+    const db = (await testSnapshot());
     const created = db.organizations.at(-1)!;
     assert.equal(created.name, "Acme Corp");
     // Derived server-side from the name — never taken from the client.
     assert.equal(created.slug, "acme-corp");
 
-    const user = storedUser(String(body.email))!;
+    const user = await storedUser(String(body.email))!;
     assert.equal(user.orgRole, "admin");
     assert.equal(user.organizationId, created.id);
     assert.equal(created.createdBy, user.id);
@@ -193,7 +195,7 @@ describe("the role is derived, never read", () => {
     const response = await server.anonymous().raw("POST", "/auth/signup", body);
     assert.equal(response.status, 201);
 
-    const user = storedUser(String(body.email))!;
+    const user = await storedUser(String(body.email))!;
     assert.equal(user.orgRole, "project_manager");
   });
 
@@ -210,7 +212,7 @@ describe("the role is derived, never read", () => {
     await server.anonymous().raw("POST", "/auth/signup", first);
     await server.anonymous().raw("POST", "/auth/signup", second);
 
-    const slugs = getDb().organizations.map((entry) => entry.slug);
+    const slugs = (await testSnapshot()).organizations.map((entry) => entry.slug);
     assert.deepEqual(slugs, ["acme", "acme-2"]);
   });
 });
@@ -242,7 +244,7 @@ describe("validation is server-side and authoritative", () => {
 
     assert.equal(response.status, 400);
     assert.match(response.data.error, /only valid for an organization/);
-    assert.equal(getDb().organizations.length, 0);
+    assert.equal((await testSnapshot()).organizations.length, 0);
   });
 
   it("requires an organization name for an organization signup", async () => {
@@ -267,7 +269,7 @@ describe("validation is server-side and authoritative", () => {
       // The message names the only two roles that exist for signup.
       assert.match(response.data.error, /admin, project_manager/);
     }
-    assert.equal(getDb().organizations.length, 0);
+    assert.equal((await testSnapshot()).organizations.length, 0);
   });
 
   it("requires the terms to be accepted", async () => {
@@ -347,7 +349,7 @@ describe("duplicate safety", () => {
     assert.match(second.data.error, /already exists/);
     // Exactly one account exists for the address.
     assert.equal(
-      getDb().users.filter((entry) => entry.email === "taken@example.com").length,
+      (await testSnapshot()).users.filter((entry) => entry.email === "taken@example.com").length,
       1,
     );
   });
@@ -394,7 +396,7 @@ describe("atomic creation", () => {
     // never two accounts, never a 500.
     assert.deepEqual([first.status, second.status].sort(), [201, 409]);
     assert.equal(
-      getDb().users.filter((entry) => entry.email === email).length,
+      (await testSnapshot()).users.filter((entry) => entry.email === email).length,
       1,
       "a race must not be able to create two accounts for one email",
     );
@@ -417,7 +419,7 @@ describe("atomic creation", () => {
     assert.equal(first.status, 201);
     assert.equal(second.status, 201);
     assert.deepEqual(
-      getDb().organizations.map((entry) => entry.slug).sort(),
+      (await testSnapshot()).organizations.map((entry) => entry.slug).sort(),
       ["race-corp", "race-corp-2"],
     );
   });
@@ -429,7 +431,7 @@ describe("atomic creation", () => {
       organization({ email: "founder@example.com" }),
     );
 
-    const db = getDb();
+    const db = (await testSnapshot());
     assert.equal(db.organizations.length, 1);
     for (const org of db.organizations) {
       const creator = db.users.find((entry) => entry.id === org.createdBy);
@@ -501,24 +503,21 @@ describe("rate limiting", () => {
  */
 describe("session integration", () => {
   it("creates no session state at all", async () => {
-    const before = getDb().authSessions.length;
+    const before = (await testSnapshot()).authSessions.length;
 
     const response = await server.anonymous().raw("POST", "/auth/signup", individual());
 
     assert.equal(response.status, 201);
     assert.equal(response.data.token, undefined, "signup issues no token");
     assert.equal(
-      getDb().authSessions.length,
+      (await testSnapshot()).authSessions.length,
       before,
       "signup must not mint a session for anybody",
     );
   });
 
   it("still meets the organization's enforced SSO refusal", async () => {
-    mutate((db) => {
-      db.orgSecuritySettings.ssoStatus = "enforced";
-      db.orgSecuritySettings.ssoProvider = "okta";
-    });
+    await setTestOrgSecurity({ ssoStatus: "enforced", ssoProvider: "okta" });
     const body = individual();
     await server.anonymous().raw("POST", "/auth/signup", body);
 
@@ -534,9 +533,7 @@ describe("session integration", () => {
   });
 
   it("still faces the MFA-required policy — a challenge, never a session", async () => {
-    mutate((db) => {
-      db.orgSecuritySettings.mfaPolicy = "required";
-    });
+    await setTestOrgSecurity({ mfaPolicy: "required" });
     const body = individual();
     await server.anonymous().raw("POST", "/auth/signup", body);
 
@@ -555,9 +552,7 @@ describe("session integration", () => {
   it("is still refused once an admin disables the account", async () => {
     const body = individual();
     await server.anonymous().raw("POST", "/auth/signup", body);
-    mutate((db) => {
-      db.users.find((entry) => entry.email === body.email)!.status = "disabled";
-    });
+    await disableTestUserByEmail(String(body.email));
 
     const response = await server.anonymous().raw("POST", "/auth/login", {
       email: body.email,
@@ -570,9 +565,7 @@ describe("session integration", () => {
   });
 
   it("obeys the concurrent-session cap like every other account", async () => {
-    mutate((db) => {
-      db.orgSecuritySettings.maxSessionsPerUser = 1;
-    });
+    await setTestOrgSecurity({ maxSessionsPerUser: 1 });
     const body = individual();
     await server.anonymous().raw("POST", "/auth/signup", body);
 
@@ -589,8 +582,8 @@ describe("session integration", () => {
 
     // The cap evicts the least recently active session rather than refusing
     // the sign-in — either way, never more than the policy allows.
-    const created = getDb().users.find((entry) => entry.email === body.email)!;
-    const active = getDb().authSessions.filter(
+    const created = (await testSnapshot()).users.find((entry) => entry.email === body.email)!;
+    const active = (await testSnapshot()).authSessions.filter(
       (entry) => entry.userId === created.id,
     );
     assert.equal(active.length, 1);
