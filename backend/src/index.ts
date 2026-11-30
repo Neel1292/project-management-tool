@@ -7,6 +7,7 @@ import { countWhere } from "./database/repositories/repo";
 import { seedIfEmpty } from "./database/seeds/mongo-seed";
 import { configureMailerForEnvironment } from "./email/mailer";
 import { validateProductionOrigins } from "./config/origin-policy";
+import { validateProductionFixtureCredentials } from "./config/production-secrets-policy";
 
 /**
  * Server entrypoint.
@@ -40,7 +41,10 @@ if (!config.mongo.uri) {
   process.exit(1);
 }
 
-// Fail closed on invalid browser origins and email delivery before startup.
+// Fail closed on insecure production configuration before startup.
+validateProductionFixtureCredentials(config.nodeEnv, config.seedPassword);
+
+// Validate browser origins before making the API available.
 validateProductionOrigins(config.nodeEnv, config.appUrl, config.corsOrigins);
 
 // Validate email delivery before connecting or exposing the API.
