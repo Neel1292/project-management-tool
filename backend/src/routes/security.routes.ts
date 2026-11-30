@@ -40,25 +40,25 @@ securityRouter.use(requireAuth);
 
 securityRouter.get(
   "/settings",
-  asyncHandler((_req, res) => {
-    res.json(security.getOrgSettings());
+  asyncHandler(async (_req, res) => {
+    res.json(await security.getOrgSettings());
   }),
 );
 
 securityRouter.get(
   "/posture",
-  asyncHandler((_req, res) => {
-    res.json(security.getPosture());
+  asyncHandler(async (_req, res) => {
+    res.json(await security.getPosture());
   }),
 );
 
 securityRouter.patch(
   "/settings",
   requirePermission("security.manage"),
-  asyncHandler((req, res) => {
+  asyncHandler(async (req, res) => {
     const payload = body(req.body);
     res.json(
-      security.updateOrgSettings(userOf(req), {
+      await security.updateOrgSettings(userOf(req), {
         passwordMinLength: optionalNumber(payload, "passwordMinLength", {
           min: 8,
           max: 128,
@@ -103,16 +103,16 @@ securityRouter.patch(
 
 securityRouter.get(
   "/sessions",
-  asyncHandler((req, res) => {
+  asyncHandler(async (req, res) => {
     res.json(
-      security.listSessions(actorOf(req).user.id, actorOf(req).session.id),
+      await security.listSessions(actorOf(req).user.id, actorOf(req).session.id),
     );
   }),
 );
 
 securityRouter.delete(
   "/sessions/:sessionId",
-  asyncHandler((req, res) => {
+  asyncHandler(async (req, res) => {
     const actor = actorOf(req);
     const sessionId = pathParam(req.params.sessionId, "sessionId");
 
@@ -121,38 +121,38 @@ securityRouter.delete(
       throw badRequest("Use sign out to end the session you are currently using.");
     }
 
-    security.revokeSession(actor.user.id, sessionId);
+    await security.revokeSession(actor.user.id, sessionId);
     res.status(204).end();
   }),
 );
 
 securityRouter.post(
   "/sessions/revoke-others",
-  asyncHandler((req, res) => {
+  asyncHandler(async (req, res) => {
     const actor = actorOf(req);
-    res.json(security.revokeOtherSessions(actor.user.id, actor.session.id));
+    res.json(await security.revokeOtherSessions(actor.user.id, actor.session.id));
   }),
 );
 
 securityRouter.get(
   "/accounts",
-  asyncHandler((req, res) => {
-    res.json(security.listConnectedAccounts(actorOf(req).user.id));
+  asyncHandler(async (req, res) => {
+    res.json(await security.listConnectedAccounts(actorOf(req).user.id));
   }),
 );
 
 securityRouter.delete(
   "/accounts/:accountId",
-  asyncHandler((req, res) => {
-    security.disconnectAccount(userOf(req), pathParam(req.params.accountId, "accountId"));
+  asyncHandler(async (req, res) => {
+    await security.disconnectAccount(userOf(req), pathParam(req.params.accountId, "accountId"));
     res.status(204).end();
   }),
 );
 
 securityRouter.get(
   "/profile",
-  asyncHandler((req, res) => {
-    res.json(security.getUserSecurity(userOf(req)));
+  asyncHandler(async (req, res) => {
+    res.json(await security.getUserSecurity(userOf(req)));
   }),
 );
 
@@ -174,40 +174,40 @@ securityRouter.get(
 
 securityRouter.get(
   "/mfa",
-  asyncHandler((req, res) => {
-    res.json(security.mfaStatus(userOf(req)));
+  asyncHandler(async (req, res) => {
+    res.json(await security.mfaStatus(userOf(req)));
   }),
 );
 
 securityRouter.post(
   "/mfa/enroll",
-  asyncHandler((req, res) => {
-    res.json(mfa.beginEnrollment(userOf(req)));
+  asyncHandler(async (req, res) => {
+    res.json(await mfa.beginEnrollment(userOf(req)));
   }),
 );
 
 securityRouter.post(
   "/mfa/confirm",
   rateLimit("mfa-confirm", RULES.mfaConfirm, keyBy.userOrIp),
-  asyncHandler((req, res) => {
+  asyncHandler(async (req, res) => {
     const code = requireString(body(req.body), "code", { max: LIMITS.short });
-    res.json(mfa.confirmEnrollment(userOf(req), code));
+    res.json(await mfa.confirmEnrollment(userOf(req), code));
   }),
 );
 
 securityRouter.post(
   "/mfa/disable",
   rateLimit("mfa-disable", RULES.mfaConfirm, keyBy.userOrIp),
-  asyncHandler((req, res) => {
-    mfa.disable(userOf(req), requireString(body(req.body), "code", { max: LIMITS.short }));
+  asyncHandler(async (req, res) => {
+    await mfa.disable(userOf(req), requireString(body(req.body), "code", { max: LIMITS.short }));
     res.json({ ok: true });
   }),
 );
 
 securityRouter.post(
   "/mfa/recovery-codes",
-  asyncHandler((req, res) => {
+  asyncHandler(async (req, res) => {
     const code = requireString(body(req.body), "code", { max: LIMITS.short });
-    res.json(mfa.regenerateRecoveryCodes(userOf(req), code));
+    res.json(await mfa.regenerateRecoveryCodes(userOf(req), code));
   }),
 );
