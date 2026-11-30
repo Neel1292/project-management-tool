@@ -39,8 +39,8 @@ after(async () => {
   await server.close();
 });
 
-beforeEach(() => {
-  server.reset();
+beforeEach(async () => {
+  await server.reset();
 });
 
 /** Passphrase that satisfies the default policy (12+, upper, number, symbol). */
