@@ -37,7 +37,7 @@ export async function expireTestVerificationToken(tokenHash: string): Promise<vo
 }
 
 export async function insertTestVerificationToken(row: Record<string, unknown>): Promise<void> {
-  await requireMongoDb().collection(COLLECTIONS.emailVerificationTokens).insertOne({
+  await requireMongoDb().collection<StringIdDoc>(COLLECTIONS.emailVerificationTokens).insertOne({
     _id: String(row.tokenHash),
     ...row,
     expiresAt: new Date(String(row.expiresAt)),
