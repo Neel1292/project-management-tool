@@ -537,7 +537,13 @@ export async function signup(input: SignupInput): Promise<SignupResult> {
   // be created would be worse than no email at all. Delivery failure itself
   // (a real SMTP provider being down) leaves the account pending with no link
   // — recoverable through resend (Phase 7), never by silently verifying.
-  mailer.sendVerification(email, verificationLink(rawToken));
+  try {
+    await mailer.sendVerification(email, verificationLink(rawToken));
+  } catch {
+    // The account and hashed token already exist. The resend endpoint is the
+    // recovery path; never log the raw verification token or email link.
+    console.error("[mailer] Verification delivery failed; retry via resend.");
+  }
 
   return { status: "verification_pending" };
 }
@@ -660,7 +666,11 @@ export async function resendVerification(
 
     // After the durable write (same discipline as signup): the link goes to
     // the console only once the row exists to honour it.
-    mailer.sendVerification(user.email, verificationLink(rawToken));
+    try {
+      await mailer.sendVerification(user.email, verificationLink(rawToken));
+    } catch {
+      console.error("[mailer] Verification resend delivery failed.");
+    }
   }
 
   return { status: "accepted" };
