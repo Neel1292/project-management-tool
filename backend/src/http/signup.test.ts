@@ -108,7 +108,7 @@ describe("creating an account", () => {
     const body = individual();
     await server.anonymous().raw("POST", "/auth/signup", body);
 
-    const user = await storedUser(String(body.email))!;
+    const user = (await storedUser(String(body.email)))!;
     const credential = (await testSnapshot()).credentials[user.id];
     assert.ok(credential, "a credential row must exist for login to work");
     assert.ok(credential.passwordHash.startsWith("scrypt$"));
@@ -144,7 +144,7 @@ describe("the role is derived, never read", () => {
     const body = individual();
     await server.anonymous().raw("POST", "/auth/signup", body);
 
-    const user = await storedUser(String(body.email))!;
+    const user = (await storedUser(String(body.email)))!;
     assert.equal(user.orgRole, "member");
     assert.equal(user.organizationId, undefined);
     assert.equal((await testSnapshot()).organizations.length, 0);
@@ -163,7 +163,7 @@ describe("the role is derived, never read", () => {
     const response = await server.anonymous().raw("POST", "/auth/signup", body);
     assert.equal(response.status, 201);
 
-    const user = await storedUser(String(body.email))!;
+    const user = (await storedUser(String(body.email)))!;
     // The stored value is the derived one; the injected `super_admin` never
     // made it past the route's explicit-key reads. (`orgRole` itself is a
     // real User field — what must not stick is the *value* the payload sent.)
@@ -182,7 +182,7 @@ describe("the role is derived, never read", () => {
     // Derived server-side from the name — never taken from the client.
     assert.equal(created.slug, "acme-corp");
 
-    const user = await storedUser(String(body.email))!;
+    const user = (await storedUser(String(body.email)))!;
     assert.equal(user.orgRole, "admin");
     assert.equal(user.organizationId, created.id);
     assert.equal(created.createdBy, user.id);
@@ -193,7 +193,7 @@ describe("the role is derived, never read", () => {
     const response = await server.anonymous().raw("POST", "/auth/signup", body);
     assert.equal(response.status, 201);
 
-    const user = await storedUser(String(body.email))!;
+    const user = (await storedUser(String(body.email)))!;
     assert.equal(user.orgRole, "project_manager");
   });
 
