@@ -6,6 +6,7 @@ import { ensureIndexes } from "./database/bootstrap";
 import { countWhere } from "./database/repositories/repo";
 import { seedIfEmpty } from "./database/seeds/mongo-seed";
 import { configureMailerForEnvironment } from "./email/mailer";
+import { validateProductionOrigins } from "./config/origin-policy";
 
 /**
  * Server entrypoint.
@@ -38,6 +39,9 @@ if (!config.mongo.uri) {
   );
   process.exit(1);
 }
+
+// Fail closed on invalid browser origins and email delivery before startup.
+validateProductionOrigins(config.nodeEnv, config.appUrl, config.corsOrigins);
 
 // Validate email delivery before connecting or exposing the API.
 configureMailerForEnvironment(config.nodeEnv, {
