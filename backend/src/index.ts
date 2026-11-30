@@ -8,6 +8,7 @@ import { seedIfEmpty } from "./database/seeds/mongo-seed";
 import { configureMailerForEnvironment } from "./email/mailer";
 import { validateProductionOrigins } from "./config/origin-policy";
 import { validateProductionFixtureCredentials } from "./config/production-secrets-policy";
+import { validateProductionVaultKey } from "./config/vault-key-policy";
 
 /**
  * Server entrypoint.
@@ -43,6 +44,7 @@ if (!config.mongo.uri) {
 
 // Fail closed on insecure production configuration before startup.
 validateProductionFixtureCredentials(config.nodeEnv, config.seedPassword);
+validateProductionVaultKey(config.nodeEnv, config.vaultMasterKey);
 
 // Validate browser origins before making the API available.
 validateProductionOrigins(config.nodeEnv, config.appUrl, config.corsOrigins);
