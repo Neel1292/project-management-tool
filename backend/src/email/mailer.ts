@@ -1,59 +1,104 @@
 /**
- * Email delivery (signup plan §7).
+ * Verification mail delivery. The development console adapter intentionally
+ * prints activation URLs, so it must never be selected in production.
  *
- * The verification *flow* is complete — tokens, expiry, single use, the login
- * refusal — but **no email is sent yet**: this application ships with no SMTP
- * credentials and inventing one would be a lie dressed as a feature. So
- * delivery sits behind a one-method interface, and the default implementation
- * prints the activation link to the backend console. In development that is
- * genuinely useful (open the link from the terminal); in production it is a
- * visible reminder that a real provider must be wired before
- * `REQUIRE_EMAIL_VERIFICATION=1` can be honored end to end.
- *
- * Swapping implementations is a call to `setMailer()` at startup — the seam an
- * SMTP/Nodemailer implementation drops into later, without touching signup.
+ * Production uses Resend's transactional Email API with Node's native fetch.
+ * No third-party SDK or new runtime dependency is required.
  */
 export interface Mailer {
-  /**
-   * Deliver an activation link. `link` already contains the raw token — this
-   * is the one place outside the recipient's inbox that it ever exists, which
-   * is exactly why the default implementation prints it where an operator can
-   * see it and nobody else can.
-   */
-  sendVerification(email: string, link: string): void;
+  sendVerification(email: string, link: string): Promise<void> | void;
 }
 
-/** The default "provider": write the link to the backend console. */
 export const consoleMailer: Mailer = {
   sendVerification(email, link) {
     console.info(
-      `[mailer] Email verification for ${email}\n` +
-        `         open: ${link}\n` +
-        `         (no SMTP configured — link printed to console only)`,
+      `[mailer] Development verification for ${email}\n` +
+      `         open: ${link}\n` +
+      "         (development-only console delivery)",
     );
   },
 };
 
-/**
- * The active mailer behind the exported `mailer` façade.
- *
- * Services import `mailer`, never this variable, so a test or a future boot
- * hook can call `setMailer()` and every caller switches at once.
- */
+export interface ResendSettings {
+  apiKey: string;
+  from: string;
+  fetchImpl?: typeof fetch;
+}
+
+export function createResendMailer(settings: ResendSettings): Mailer {
+  const { apiKey, from, fetchImpl = fetch } = settings;
+  if (!apiKey.trim() || !from.trim()) {
+    throw new Error("Resend email delivery requires RESEND_API_KEY and RESEND_FROM_EMAIL.");
+  }
+  return {
+    async sendVerification(email, link) {
+      // Email and URLs are untrusted strings; JSON encoding and HTML escaping
+      // ensure they are not interpreted as markup by the email recipient.
+      const safeLink = link.replace(/&/g, "&amp;").replace(/"/g, "&quot;")
+        .replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      let response: Response;
+      try {
+        response = await fetchImpl("https://api.resend.com/emails", {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${apiKey}`,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            from,
+            to: [email],
+            subject: "Verify your WorkSphere email address",
+            html: `<p>Confirm your WorkSphere email address to activate your account.</p><p><a href="${safeLink}">Verify email address</a></p><p>This link expires in 24 hours. If you did not request it, ignore this message.</p>`,
+          }),
+          signal: AbortSignal.timeout(8_000),
+        });
+      } catch {
+        // Never print API keys or activation links into production logs.
+        throw new Error("Verification email service is temporarily unavailable.");
+      }
+      if (!response.ok) {
+        throw new Error(`Verification email service rejected the delivery (HTTP ${response.status}).`);
+      }
+    },
+  };
+}
+
 let active: Mailer = consoleMailer;
 
 export function setMailer(next: Mailer): void {
   active = next;
 }
 
-/** Restore the console default — for tests and for a deliberate rollback. */
 export function resetMailer(): void {
   active = consoleMailer;
 }
 
-/** What services use. Forwards to whichever mailer is currently active. */
+/**
+ * Called at process startup, before accepting requests. Production fails
+ * closed rather than logging working activation links or trapping new users
+ * in a permanently unverified state.
+ */
+export function configureMailerForEnvironment(
+  nodeEnv: string,
+  settings: Pick<ResendSettings, "apiKey" | "from">,
+): void {
+  const apiKey = settings.apiKey.trim();
+  const from = settings.from.trim();
+  if (apiKey && from) {
+    setMailer(createResendMailer({ apiKey, from }));
+    return;
+  }
+  if (nodeEnv === "production") {
+    throw new Error(
+      "Production email delivery is not configured. Set RESEND_API_KEY and RESEND_FROM_EMAIL.",
+    );
+  }
+  setMailer(consoleMailer);
+}
+
+/** Services use one façade; tests may install a synchronous spy. */
 export const mailer: Mailer = {
-  sendVerification(email, link) {
-    active.sendVerification(email, link);
+  async sendVerification(email, link) {
+    await active.sendVerification(email, link);
   },
 };
