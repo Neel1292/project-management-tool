@@ -1,0 +1,32 @@
+---
+description: Keep docs/ in sync with every code fix or update — docs are the source of truth
+alwaysApply: true
+---
+
+# Docs are the source of truth
+
+Whenever you fix, update, add, or change behavior in the codebase, **also update the relevant files under `docs/` in the same turn**. Do not leave docs stale.
+
+## Which file to update
+
+| Change type | Update |
+|-------------|--------|
+| Feature / phase progress, completed work, next task | `docs/MEMORY.md`, `docs/PHASES.md` |
+| Architecture, folders, routing, layers, services | `docs/ARCHITECTURE.md` |
+| Design tokens, UI patterns, visual rules | `docs/DESIGN.md` |
+| Product requirements, UX areas, capabilities | `docs/PR.md` |
+| Engineering / security / branding conventions | `docs/RULES.md` |
+
+## How to update
+
+- Read the relevant doc(s) before editing code when the change is non-trivial
+- After the code change, update docs to match **what is true now** (not aspirational)
+- Keep entries concise; prefer amending existing sections over duplicating
+- If a fix changes behavior users or agents rely on, document it (decisions, known issues, constraints)
+- Never claim live integrations or backend behavior that is still mocked
+
+## Checklist (every fix/update turn)
+
+1. Code change done
+2. Matching `docs/` file(s) updated
+3. `MEMORY.md` / `PHASES.md` reflect current phase and next task when progress changed

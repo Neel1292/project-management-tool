@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WorkSphere — Create your account</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Geist', 'sans-serif'],
+          },
+          colors: {
+            indigo: {
+              600: '#4F46E5',
+              700: '#4338CA',
+            },
+            slate: {
+              900: '#0F172A',
+              800: '#1E293B',
+              700: '#334155',
+              600: '#475569',
+              500: '#64748B',
+              400: '#94A3B8',
+              300: '#CBD5E1',
+              200: '#E2E8F0',
+              100: '#F1F5F9',
+              50: '#F8FAFC',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Geist', sans-serif;
+      overflow: hidden;
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      width: 100vw;
+    }
+    input:focus {
+      outline: none;
+      border-color: #4F46E5;
+      box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.2);
+    }
+  </style>
+</head>
+<body class="h-full w-full flex bg-[#F8FAFC] text-[#0F172A] antialiased select-none">
+
+  <!-- LEFT COLUMN (46%): solid #0F172A, padding 56px, flex column justify-between -->
+  <aside class="w-[46%] h-full bg-[#0F172A] p-[56px] flex flex-col justify-between shrink-0">
+    <!-- 1. Top: WorkSphere Azure Logo asset (~140px wide) -->
+    <div>
+      <img
+        src="https://lh3.googleusercontent.com/aida/AEtjO1XMECc_IvQbhOsI8LFqVPP5grZKrMvFDf0lz5cc3vOvO0ocDw06NMk7MDxvXLNl1we28hIh3H-L3ZRjkjNbpnMRuIOIUPUihyptduikjHV9Nb_i2UMJISUgvrjUhgTJqTUkHs3GyYTSgqLI1szeqM7BNsxJjJcoRC3llI4pMInaRuXtVEwzZBmH2WS9DkU8UulsAUAqqoAvy4V9gLP94U_qUQmQbCdxcw4BQKDEuAhS1tzbmf4DGg4yphq"
+        alt="WorkSphere Logo"
+        class="w-[140px] h-auto object-contain block"
+      />
+    </div>
+
+    <!-- 2. Bottom block, stacked with 16px gaps -->
+    <div class="flex flex-col gap-4">
+      <h1 class="text-[34px] font-semibold text-white leading-[1.15] tracking-[-0.02em] max-w-[22ch]">
+        Start running every project from one workspace.
+      </h1>
+      <p class="text-[14px] font-normal text-white/70 leading-relaxed max-w-[44ch]">
+        Create your WorkSphere workspace and bring your projects, team, and delivery process together from day one.
+      </p>
+      <div class="pt-1">
+        <span class="text-[12px] font-normal text-white/50 tracking-normal">
+          Enterprise-ready · Permission-aware · Integration-ready
+        </span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- RIGHT COLUMN (54%): background #F8FAFC, form centered vertically, max-width 400px -->
+  <main class="w-[54%] h-full bg-[#F8FAFC] flex flex-col justify-center items-center px-12 py-8 overflow-hidden">
+    <div class="w-full max-w-[400px] flex flex-col">
+
+      <!-- Logo asset again, raw, ~120px wide, centered horizontally, margin-bottom 40px -->
+      <div class="w-full flex justify-center mb-10">
+        <img
+          src="https://lh3.googleusercontent.com/aida/AEtjO1XMECc_IvQbhOsI8LFqVPP5grZKrMvFDf0lz5cc3vOvO0ocDw06NMk7MDxvXLNl1we28hIh3H-L3ZRjkjNbpnMRuIOIUPUihyptduikjHV9Nb_i2UMJISUgvrjUhgTJqTUkHs3GyYTSgqLI1szeqM7BNsxJjJcoRC3llI4pMInaRuXtVEwzZBmH2WS9DkU8UulsAUAqqoAvy4V9gLP94U_qUQmQbCdxcw4BQKDEuAhS1tzbmf4DGg4yphq"
+          alt="WorkSphere Logo"
+          class="w-[120px] h-auto object-contain block"
+        />
+      </div>
+
+      <!-- Heading & Subheading -->
+      <div class="text-left mb-6">
+        <h2 class="text-[24px] font-semibold text-[#0F172A] tracking-[-0.015em] mb-1">
+          Create your account
+        </h2>
+        <p class="text-[14px] font-normal text-[#64748B]">
+          Start your 14-day trial. No credit card required.
+        </p>
+      </div>
+
+      <!-- Registration Form: fields stacked with 16px gaps -->
+      <form class="flex flex-col gap-4" onsubmit="event.preventDefault();">
+
+        <!-- 1. Full name -->
+        <div class="flex flex-col gap-1.5">
+          <label for="full-name" class="text-[13px] font-medium text-[#334155]">
+            Full name
+          </label>
+          <input
+            id="full-name"
+            name="name"
+            type="text"
+            autocomplete="name"
+            placeholder="Alex Morgan"
+            class="h-[36px] w-full px-3 text-[14px] text-[#0F172A] placeholder-[#94A3B8] bg-white border border-[#CBD5E1] rounded-[6px] transition-colors"
+          />
+        </div>
+
+        <!-- 2. Work email -->
+        <div class="flex flex-col gap-1.5">
+          <label for="work-email" class="text-[13px] font-medium text-[#334155]">
+            Work email
+          </label>
+          <input
+            id="work-email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            placeholder="you@company.com"
+            class="h-[36px] w-full px-3 text-[14px] text-[#0F172A] placeholder-[#94A3B8] bg-white border border-[#CBD5E1] rounded-[6px] transition-colors"
+          />
+        </div>
+
+        <!-- 3 & 4. Password and Password Strength Meter -->
+        <div class="flex flex-col gap-1.5">
+          <label for="password" class="text-[13px] font-medium text-[#334155]">
+            Password
+          </label>
+          <input
+            id="password"
+            name="password"
+            type="password"
+            autocomplete="new-password"
+            placeholder="8–16 characters"
+            class="h-[36px] w-full px-3 text-[14px] text-[#0F172A] placeholder-[#94A3B8] bg-white border border-[#CBD5E1] rounded-[6px] transition-colors"
+          />
+
+          <!-- 4. Password Strength Meter immediately below -->
+          <div class="mt-1 flex flex-col gap-1.5">
+            <div class="flex items-center gap-[2px]">
+              <div class="w-[48px] h-[4px] rounded-[3px] bg-[#E2E8F0]"></div>
+              <div class="w-[48px] h-[4px] rounded-[3px] bg-[#E2E8F0]"></div>
+              <div class="w-[48px] h-[4px] rounded-[3px] bg-[#E2E8F0]"></div>
+              <div class="w-[48px] h-[4px] rounded-[3px] bg-[#E2E8F0]"></div>
+            </div>
+            <span class="text-[12px] font-normal text-[#64748B]">
+              Use 8–16 characters. Include a number or symbol.
+            </span>
+          </div>
+        </div>
+
+        <!-- 5. Confirm password -->
+        <div class="flex flex-col gap-1.5">
+          <label for="confirm-password" class="text-[13px] font-medium text-[#334155]">
+            Confirm password
+          </label>
+          <input
+            id="confirm-password"
+            name="confirm-password"
+            type="password"
+            autocomplete="new-password"
+            placeholder="Re-enter your password"
+            class="h-[36px] w-full px-3 text-[14px] text-[#0F172A] placeholder-[#94A3B8] bg-white border border-[#CBD5E1] rounded-[6px] transition-colors"
+          />
+        </div>
+
+        <!-- 6. Checkbox: UNCHECKED, 16px, 1.5px #CBD5E1 border, 4px radius, no fill -->
+        <div class="flex items-start gap-2.5 pt-0.5">
+          <input
+            id="terms"
+            type="checkbox"
+            class="w-4 h-4 mt-0.5 rounded-[4px] border-[1.5px] border-[#CBD5E1] bg-transparent text-[#4F46E5] focus:ring-1 focus:ring-[#4F46E5] focus:ring-offset-0 cursor-pointer transition-colors accent-[#4F46E5]"
+          />
+          <label for="terms" class="text-[13px] font-normal text-[#334155] leading-snug cursor-pointer select-none">
+            I agree to the Terms of Service and Privacy Policy
+          </label>
+        </div>
+
+        <!-- 7. Full-width primary button -->
+        <button
+          type="submit"
+          class="w-full h-[40px] mt-1 bg-[#4F46E5] hover:bg-[#4338CA] text-white text-[14px] font-medium rounded-[6px] transition-colors duration-150 flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-[#4F46E5] focus:ring-offset-2"
+        >
+          Create account
+        </button>
+
+      </form>
+
+      <!-- Final line, centered, 14px, margin-top 24px -->
+      <div class="text-center text-[14px] mt-6">
+        <span class="text-[#64748B]">Already have an account?</span>
+        <a href="#" class="text-[#4F46E5] hover:underline font-medium ml-1 transition-colors">
+          Sign in
+        </a>
+      </div>
+
+    </div>
+  </main>
+
+</body>
+</html>

@@ -1,0 +1,804 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_dashboard" name="shell-type"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;family=JetBrains+Mono:wght@100..900&amp;display=swap" rel="stylesheet"><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"outline-variant":"#c7c4d8","error-container":"#ffdad6","primary-fixed-dim":"#c3c0ff","tertiary":"#5c00ca","surface-dim":"#cbdbf5","on-tertiary-fixed":"#25005a","inverse-surface":"#213145","secondary-fixed-dim":"#bec6e0","error":"#ba1a1a","on-surface-variant":"#464555","inverse-on-surface":"#eaf1ff","inverse-primary":"#c3c0ff","surface-variant":"#d3e4fe","tertiary-container":"#7531e6","surface-container-highest":"#d3e4fe","primary-fixed":"#e2dfff","background":"#f8f9ff","on-secondary-fixed-variant":"#3f465c","on-secondary-container":"#5c647a","on-error-container":"#93000a","on-tertiary":"#ffffff","surface-bright":"#f8f9ff","on-tertiary-fixed-variant":"#5a00c6","secondary-container":"#dae2fd","on-surface":"#0b1c30","on-tertiary-container":"#e4d4ff","surface-tint":"#4d44e3","primary":"#3525cd","surface-container-low":"#eff4ff","on-background":"#0b1c30","tertiary-fixed":"#eaddff","surface-container":"#e5eeff","on-secondary":"#ffffff","surface":"#f8f9ff","tertiary-fixed-dim":"#d2bbff","secondary":"#565e74","on-primary-fixed":"#0f0069","surface-container-lowest":"#ffffff","on-primary-container":"#dad7ff","on-error":"#ffffff","secondary-fixed":"#dae2fd","on-primary":"#ffffff","primary-container":"#4f46e5","on-primary-fixed-variant":"#3323cc","outline":"#777587","on-secondary-fixed":"#131b2e","surface-container-high":"#dce9ff"},"borderRadius":{"DEFAULT":"0.125rem","lg":"0.25rem","xl":"0.5rem","full":"0.75rem"},"spacing":{"space-xl":"1.5rem","space-sm":"0.5rem","space-xs":"0.25rem","margin-md":"1.5rem","margin":"1rem","gutter":"1rem","space-2xs":"0.125rem","space-2xl":"2rem","space-md":"0.75rem","gutter-lg":"1.5rem","margin-lg":"2rem","space-lg":"1rem"},"fontFamily":{"caption":["Geist"],"headline-lg":["Geist"],"label-code":["JetBrains Mono"],"body-md":["Geist"],"body-md-medium":["Geist"],"body-sm-medium":["Geist"],"headline-xl-mobile":["Geist"],"label-badge":["Geist"],"headline-xl":["Geist"],"body-sm":["Geist"],"headline-sm":["Geist"]},"fontSize":{"caption":["12px",{"lineHeight":"16px","letterSpacing":"0.01em","fontWeight":"400"}],"headline-lg":["22px",{"lineHeight":"28px","letterSpacing":"-0.015em","fontWeight":"600"}],"label-code":["12px",{"lineHeight":"16px","letterSpacing":"-0.01em","fontWeight":"500"}],"body-md":["14px",{"lineHeight":"20px","letterSpacing":"-0.005em","fontWeight":"400"}],"body-md-medium":["14px",{"lineHeight":"20px","letterSpacing":"-0.005em","fontWeight":"500"}],"body-sm-medium":["13px",{"lineHeight":"18px","letterSpacing":"0em","fontWeight":"500"}],"headline-xl-mobile":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"600"}],"label-badge":["11px",{"lineHeight":"14px","letterSpacing":"0.02em","fontWeight":"600"}],"headline-xl":["30px",{"lineHeight":"38px","letterSpacing":"-0.02em","fontWeight":"600"}],"body-sm":["13px",{"lineHeight":"18px","letterSpacing":"0em","fontWeight":"400"}],"headline-sm":["16px",{"lineHeight":"22px","letterSpacing":"-0.01em","fontWeight":"600"}]}}}}</script></head><body class="bg-surface font-body-md text-on-surface antialiased min-h-screen"><aside class="fixed left-0 top-0 h-screen w-64 bg-surface-container-low z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex flex-col flex-1 overflow-y-auto"><div class="h-16 px-space-lg flex items-center gap-space-sm bg-surface-container-low shrink-0"><img alt="OpsPulse brand logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1WXnDVqderXcbf3KtBWAOUKQiKdPB569sQoOIPjGle-jbLCnBzP2kHOoWK6QKCDUB8KS_4-YICoqj8W01uW8AalA86GNUsViB9VqV-5Z4-10C1uwoQqahcMLlNHsdVCXOBoAesCnr7P0fepZUgToeIB-4zX-4R-_-3ZbA5p-okxnbITklpKziAK4LT2yNmvGLM0ldQYScIxxvwm1qC5flPe6mDJAmt0Gh_s4H_zToQRm1QadTkJaSLSd_o"><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-on-surface tracking-tight leading-none">OpsPulse</span><span class="font-label-badge text-label-badge text-on-surface-variant uppercase tracking-wider mt-space-2xs">Enterprise Ops</span></div></div><div class="px-space-md py-space-xs shrink-0"><div class="relative group"><button class="w-full flex items-center justify-between p-space-sm bg-surface-container-lowest rounded-xl shadow-[0_1px_2px_rgba(15,23,42,0.04)] hover:bg-surface-container transition-colors text-left" type="button"><div class="flex items-center gap-space-sm min-w-0"><div class="w-7 h-7 rounded-lg bg-secondary-container flex items-center justify-center text-primary shrink-0"><span class="material-symbols-outlined text-[16px]">person</span></div><div class="flex flex-col truncate"><span class="font-body-sm-medium text-body-sm-medium text-on-surface truncate leading-tight">Personal Workspace</span><span class="font-caption text-caption text-on-surface-variant truncate leading-none mt-space-2xs">Neel Patel (Personal)</span></div></div><span class="material-symbols-outlined text-on-surface-variant text-[18px] shrink-0">unfold_more</span></button><div class="absolute left-0 right-0 top-full mt-space-xs hidden group-hover:block group-focus-within:block bg-surface-container-lowest rounded-xl shadow-[0_10px_15px_-3px_rgba(15,23,42,0.08)] z-50 p-space-xs"><div class="px-space-sm py-space-xs font-label-badge text-label-badge text-on-surface-variant uppercase">Personal</div><button class="w-full flex items-center gap-space-sm px-space-sm py-space-xs rounded-lg bg-surface-container-low text-on-surface font-body-sm-medium text-body-sm-medium" type="button"><span class="material-symbols-outlined text-[16px] text-primary">account_circle</span><span class="truncate">Neel's Personal Workspace</span><span class="material-symbols-outlined text-[16px] text-primary ml-auto">check</span></button><div class="px-space-sm py-space-xs mt-space-2xs font-label-badge text-label-badge text-on-surface-variant uppercase">Organizations</div><button class="w-full flex items-center gap-space-sm px-space-sm py-space-xs rounded-lg hover:bg-surface-container text-on-surface-variant hover:text-on-surface font-body-sm text-body-sm" type="button"><span class="material-symbols-outlined text-[16px]">domain</span><span class="truncate">Acme Corp Engineering</span></button><button class="w-full flex items-center gap-space-sm px-space-sm py-space-xs rounded-lg hover:bg-surface-container text-on-surface-variant hover:text-on-surface font-body-sm text-body-sm" type="button"><span class="material-symbols-outlined text-[16px]">domain</span><span class="truncate">Apex Cloud Labs</span></button><div class="h-px bg-surface-container my-space-xs"></div><button class="w-full flex items-center gap-space-sm px-space-sm py-space-xs rounded-lg hover:bg-primary-fixed hover:text-on-primary-fixed font-body-sm-medium text-body-sm-medium text-primary" type="button"><span class="material-symbols-outlined text-[16px]">add_circle</span><span class="truncate">Create Organization</span></button></div></div></div><nav class="flex-1 px-space-md py-space-sm space-y-space-2xs" data-active-classes="bg-primary-container text-on-primary font-body-md-medium shadow-sm"><a aria-current="page" class="flex items-center gap-space-sm px-space-md py-space-xs rounded-xl transition-colors bg-primary-container text-on-primary font-body-md-medium shadow-sm" data-path="dashboard" href="#"><span class="material-symbols-outlined text-[20px]">grid_view</span><span>Dashboard</span></a><a class="flex items-center gap-space-sm px-space-md py-space-xs rounded-xl font-body-md text-body-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="my-projects" href="#"><span class="material-symbols-outlined text-[20px]">folder_managed</span><span>My Projects</span></a><a class="flex items-center gap-space-sm px-space-md py-space-xs rounded-xl font-body-md text-body-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="my-tasks" href="#"><span class="material-symbols-outlined text-[20px]">check_circle</span><span>My Tasks</span></a><a class="flex items-center gap-space-sm px-space-md py-space-xs rounded-xl font-body-md text-body-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="progress-analytics" href="#"><span class="material-symbols-outlined text-[20px]">insights</span><span>Progress &amp; Analytics</span></a><a class="flex items-center gap-space-sm px-space-md py-space-xs rounded-xl font-body-md text-body-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="calendar-milestones" href="#"><span class="material-symbols-outlined text-[20px]">calendar_month</span><span>Calendar &amp; Milestones</span></a><a class="flex items-center gap-space-sm px-space-md py-space-xs rounded-xl font-body-md text-body-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="goals-achievements" href="#"><span class="material-symbols-outlined text-[20px]">military_tech</span><span>Goals &amp; Achievements</span></a><a class="flex items-center gap-space-sm px-space-md py-space-xs rounded-xl font-body-md text-body-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="work-history" href="#"><span class="material-symbols-outlined text-[20px]">history</span><span>Work History</span></a><a class="flex items-center gap-space-sm px-space-md py-space-xs rounded-xl font-body-md text-body-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="documents-notes" href="#"><span class="material-symbols-outlined text-[20px]">description</span><span>Documents &amp; Notes</span></a><a class="flex items-center gap-space-sm px-space-md py-space-xs rounded-xl font-body-md text-body-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="daily-weekly-summary" href="#"><span class="material-symbols-outlined text-[20px]">summarize</span><span>Daily &amp; Weekly Summary</span></a><a class="flex items-center gap-space-sm px-space-md py-space-xs rounded-xl font-body-md text-body-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="personal-settings" href="#"><span class="material-symbols-outlined text-[20px]">tune</span><span>Personal Settings</span></a></nav></div><div class="p-space-md bg-surface-container-low shrink-0 space-y-space-xs"><a class="flex items-center gap-space-sm px-space-md py-space-xs rounded-xl font-body-md text-body-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="help-docs" href="#"><span class="material-symbols-outlined text-[20px]">help_center</span><span>Help &amp; Docs</span></a><div class="p-space-sm rounded-xl bg-surface-container-lowest shadow-[0_1px_2px_rgba(15,23,42,0.04)] flex items-center justify-between"><div class="flex items-center gap-space-sm min-w-0"><div class="relative shrink-0"><img alt="Neel Patel" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida/AEtjO1UWE85wJZOdA_Wi18lXWony9HVPdMUDC0ipliu-HrGoX-OlP8cjTxzkpKNCvhD9kAM9WJ-jkA4dgdTgRC2oVb9QvL3_C9i6S5HpWXiyPjbapeUj65MvlQelfm9_0HNTgbiL07TVoU6BgwSGNWsJzh3t37OqR9JrD-2zuSbu1aqKImcmhy9Cw8qUoBtczTyG4igGLPYy2dJ0XxakNzGjNyrfEN4xA1ESeRNephvULNxYjm4Y-1uw4m28AFlo"><span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-primary-container ring-2 ring-surface-container-lowest"></span></div><div class="flex flex-col truncate"><span class="font-body-sm-medium text-body-sm-medium text-on-surface truncate leading-tight">Neel Patel</span><span class="font-caption text-caption text-on-surface-variant truncate leading-none mt-space-2xs">Head of Eng / PM</span></div></div><button class="p-space-2xs text-on-surface-variant hover:text-on-surface rounded-lg hover:bg-surface-container transition-colors shrink-0" type="button"><span class="material-symbols-outlined text-[18px]">more_vert</span></button></div></div></aside><div class="pl-64"><header class="fixed top-0 left-64 right-0 h-16 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 px-space-lg flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-md min-w-0"><div class="flex items-center gap-space-xs font-body-sm text-body-sm text-on-surface-variant whitespace-nowrap"><span class="hover:text-on-surface cursor-pointer">Workspace</span><span class="text-outline-variant font-label-code text-label-code">/</span><span class="hover:text-on-surface cursor-pointer">Personal Workspace</span><span class="text-outline-variant font-label-code text-label-code">/</span><span class="text-on-surface font-body-sm-medium text-body-sm-medium">Dashboard</span></div><div class="hidden sm:inline-flex items-center gap-space-2xs px-space-sm py-space-2xs rounded-lg bg-surface-container-high text-primary font-label-badge text-label-badge tracking-wide uppercase"><span class="material-symbols-outlined text-[12px]">lock</span><span>Private Workspace</span></div></div><div class="flex-1 max-w-md mx-space-sm hidden md:block"><div class="relative flex items-center"><span class="material-symbols-outlined absolute left-space-md text-[18px] text-outline pointer-events-none">search</span><input class="w-full h-9 pl-9 pr-space-md bg-surface-container-lowest rounded-xl font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary-container shadow-[0_1px_2px_rgba(15,23,42,0.04)]" placeholder="Search personal projects, tasks, notes... ⌘K" type="text"></div></div><div class="flex items-center gap-space-md shrink-0"><div class="hidden xl:flex items-center gap-space-2xs font-caption text-caption text-on-surface-variant"><span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span><span>Personal Work Sync • Synced just now</span></div><div class="relative group"><button class="flex items-center gap-space-2xs px-space-md h-9 rounded-xl bg-primary-container text-on-primary font-body-md-medium text-body-md-medium shadow-[0_1px_2px_rgba(15,23,42,0.08)] hover:bg-primary transition-colors" type="button"><span class="material-symbols-outlined text-[18px]">add</span><span class="hidden sm:inline">Quick Create</span><span class="material-symbols-outlined text-[16px]">arrow_drop_down</span></button><div class="absolute right-0 top-full mt-space-xs hidden group-hover:block group-focus-within:block bg-surface-container-lowest rounded-xl shadow-[0_10px_15px_-3px_rgba(15,23,42,0.08)] z-50 p-space-xs min-w-[180px]"><button class="w-full flex items-center gap-space-sm px-space-sm py-space-xs rounded-lg hover:bg-surface-container text-on-surface font-body-sm text-body-sm" type="button"><span class="material-symbols-outlined text-[16px] text-primary">folder_open</span><span>Create Project</span></button><button class="w-full flex items-center gap-space-sm px-space-sm py-space-xs rounded-lg hover:bg-surface-container text-on-surface font-body-sm text-body-sm" type="button"><span class="material-symbols-outlined text-[16px] text-primary">task_alt</span><span>Create Task</span></button><button class="w-full flex items-center gap-space-sm px-space-sm py-space-xs rounded-lg hover:bg-surface-container text-on-surface font-body-sm text-body-sm" type="button"><span class="material-symbols-outlined text-[16px] text-primary">edit_note</span><span>Add Note</span></button><button class="w-full flex items-center gap-space-sm px-space-sm py-space-xs rounded-lg hover:bg-surface-container text-on-surface font-body-sm text-body-sm" type="button"><span class="material-symbols-outlined text-[16px] text-primary">flag</span><span>Add Goal</span></button></div></div><button class="relative p-space-xs rounded-xl hover:bg-surface-container text-on-surface-variant hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-error"></span></button><div class="flex items-center"><img alt="Neel Patel avatar" class="w-8 h-8 rounded-full object-cover ring-2 ring-surface-container-lowest shadow-sm" src="https://lh3.googleusercontent.com/aida/AEtjO1UWE85wJZOdA_Wi18lXWony9HVPdMUDC0ipliu-HrGoX-OlP8cjTxzkpKNCvhD9kAM9WJ-jkA4dgdTgRC2oVb9QvL3_C9i6S5HpWXiyPjbapeUj65MvlQelfm9_0HNTgbiL07TVoU6BgwSGNWsJzh3t37OqR9JrD-2zuSbu1aqKImcmhy9Cw8qUoBtczTyG4igGLPYy2dJ0XxakNzGjNyrfEN4xA1ESeRNephvULNxYjm4Y-1uw4m28AFlo"></div></div></header><main class="w-full pt-16 px-gutter-lg pb-space-2xl bg-surface min-h-[calc(100vh-4rem)]"><div class="flex flex-col w-full">
+<!-- Top Command Surface & View Switcher -->
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md pb-space-lg">
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs">
+<h1 class="font-headline-xl text-headline-xl text-on-surface tracking-tight">Personal Workspace</h1>
+<span class="inline-flex items-center gap-space-2xs px-space-xs py-space-2xs rounded-lg bg-surface-container-high text-primary font-label-badge text-label-badge uppercase tracking-wider">
+<span class="material-symbols-outlined text-[13px]">shield_person</span>
+<span>Isolated Session</span>
+</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mt-space-2xs">
+        Private individual projects, self-directed goals, and daily progress tracking.
+      </p>
+</div>
+<!-- Actions & Period Controls -->
+<div class="flex flex-wrap items-center gap-space-sm shrink-0">
+<!-- Period Switcher Pills -->
+<div class="flex items-center bg-surface-container-low p-space-2xs rounded-xl shadow-sm">
+<button class="period-pill px-space-md py-space-2xs rounded-lg font-body-sm-medium text-body-sm-medium text-on-primary bg-primary shadow-sm transition-all" data-period="today" type="button">
+          Today
+        </button>
+<button class="period-pill px-space-md py-space-2xs rounded-lg font-body-sm-medium text-body-sm-medium text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" data-period="week" type="button">
+          This Week
+        </button>
+<button class="period-pill px-space-md py-space-2xs rounded-lg font-body-sm-medium text-body-sm-medium text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" data-period="month" type="button">
+          This Month
+        </button>
+</div>
+<div class="h-6 w-px bg-surface-container-high hidden sm:block"></div>
+<!-- Action Buttons -->
+<button class="flex items-center gap-space-xs px-space-md h-9 rounded-xl bg-surface-container-lowest text-on-surface font-body-md-medium text-body-md-medium shadow-sm hover:bg-surface-container transition-all" onclick="document.getElementById('quick-task-modal').classList.remove('hidden')" type="button">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">add_task</span>
+<span>Quick Add Task</span>
+</button>
+<button class="flex items-center gap-space-xs px-space-md h-9 rounded-xl bg-primary-container text-on-primary font-body-md-medium text-body-md-medium shadow-sm hover:bg-primary transition-all" type="button">
+<span class="material-symbols-outlined text-[18px]">folder_special</span>
+<span>+ New Personal Project</span>
+</button>
+</div>
+</div>
+<!-- 5 High-Density Operational KPI Cards -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-space-md pb-space-xl">
+<!-- KPI 1: Active Projects -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+<div class="flex items-center justify-between">
+<span class="font-caption text-caption text-on-surface-variant uppercase tracking-wider">Active Projects</span>
+<span class="material-symbols-outlined text-[18px] text-primary">folder_managed</span>
+</div>
+<div class="mt-space-sm flex items-baseline gap-space-xs">
+<span class="font-headline-lg text-headline-lg text-on-surface">4</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">projects</span>
+</div>
+<div class="mt-space-xs">
+<div class="flex items-center justify-between text-caption font-caption text-on-surface-variant mb-space-2xs">
+<span>3 in progress</span>
+<span>1 planning</span>
+</div>
+<!-- Mini Stacked Progress Bar -->
+<div class="w-full h-1.5 rounded-full bg-surface-container-high overflow-hidden flex">
+<div class="bg-primary h-full" style="width: 75%"></div>
+<div class="bg-secondary-fixed h-full" style="width: 25%"></div>
+</div>
+</div>
+</div>
+<!-- KPI 2: Active Tasks -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+<div class="flex items-center justify-between">
+<span class="font-caption text-caption text-on-surface-variant uppercase tracking-wider">Active Tasks</span>
+<span class="material-symbols-outlined text-[18px] text-tertiary">check_box</span>
+</div>
+<div class="mt-space-sm flex items-baseline gap-space-xs">
+<span class="font-headline-lg text-headline-lg text-on-surface">11</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">open tasks</span>
+</div>
+<div class="mt-space-xs flex items-center gap-space-xs font-label-badge text-label-badge">
+<span class="px-space-xs py-space-2xs rounded bg-error-container text-on-error-container">2 urgent</span>
+<span class="px-space-xs py-space-2xs rounded bg-surface-container-high text-on-surface">4 active</span>
+<span class="px-space-xs py-space-2xs rounded bg-surface-container-low text-on-surface-variant">5 to do</span>
+</div>
+</div>
+<!-- KPI 3: Completed Tasks -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+<div class="flex items-center justify-between">
+<span class="font-caption text-caption text-on-surface-variant uppercase tracking-wider">Completed Tasks</span>
+<span class="material-symbols-outlined text-[18px] text-primary">task_alt</span>
+</div>
+<div class="mt-space-sm flex items-baseline gap-space-xs">
+<span class="font-headline-lg text-headline-lg text-on-surface">28</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">this cycle</span>
+</div>
+<div class="mt-space-xs flex items-center gap-space-2xs">
+<span class="inline-flex items-center text-primary font-body-sm-medium text-body-sm-medium">
+<span class="material-symbols-outlined text-[15px]">trending_up</span>
+          +14%
+        </span>
+<span class="font-caption text-caption text-on-surface-variant">vs previous 14d</span>
+</div>
+</div>
+<!-- KPI 4: Due Soon / Overdue -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+<div class="flex items-center justify-between">
+<span class="font-caption text-caption text-on-surface-variant uppercase tracking-wider">Deadlines</span>
+<span class="material-symbols-outlined text-[18px] text-error">notification_important</span>
+</div>
+<div class="mt-space-sm flex items-baseline gap-space-xs">
+<span class="font-headline-lg text-headline-lg text-on-surface">3</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">due today</span>
+</div>
+<div class="mt-space-xs flex items-center justify-between">
+<span class="inline-flex items-center gap-space-2xs px-space-xs py-space-2xs rounded-lg bg-error-container text-on-error-container font-label-badge text-label-badge font-semibold">
+<span class="material-symbols-outlined text-[12px]">warning</span>
+          1 overdue
+        </span>
+<span class="font-caption text-caption text-on-surface-variant">2 due by 18:00</span>
+</div>
+</div>
+<!-- KPI 5: Weekly Focus Hours / Progress -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+<div class="flex items-center justify-between">
+<span class="font-caption text-caption text-on-surface-variant uppercase tracking-wider">Goal Velocity</span>
+<span class="material-symbols-outlined text-[18px] text-primary">speed</span>
+</div>
+<div class="mt-space-sm flex items-baseline gap-space-xs">
+<span class="font-headline-lg text-headline-lg text-on-surface">82%</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">velocity</span>
+</div>
+<div class="mt-space-xs flex items-center justify-between">
+<div class="flex items-center gap-space-2xs">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="font-caption text-caption text-on-surface font-body-sm-medium">On Target</span>
+</div>
+<span class="font-label-code text-label-code text-on-surface-variant">32.8 / 40h</span>
+</div>
+</div>
+</div>
+<!-- Bento Workstation Grid: 65% Main Surface / 35% Copilot Surface -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-start">
+<!-- LEFT MAIN COLUMN: Projects, Tasks, Velocity Timeline (8 Cols = 66.6%) -->
+<div class="lg:col-span-8 flex flex-col space-y-space-xl">
+<!-- Section 1: Active Personal Projects -->
+<section class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm">
+<div class="flex items-center justify-between pb-space-md">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[20px]">layers</span>
+<div class="flex flex-col">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">My Active Personal Projects</h2>
+<span class="font-caption text-caption text-on-surface-variant">What am I building right now?</span>
+</div>
+</div>
+<button class="text-primary hover:text-on-primary-fixed-variant font-body-sm-medium text-body-sm-medium inline-flex items-center gap-space-2xs transition-colors" type="button">
+<span>View All (7)</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+<!-- Project Cards Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<!-- Project 1 -->
+<div class="p-space-md rounded-xl bg-surface-container-low hover:bg-surface-container transition-all flex flex-col justify-between">
+<div>
+<div class="flex items-start justify-between gap-space-xs">
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-code text-label-code text-primary font-semibold">PERSONAL-01</span>
+<span class="px-space-xs py-space-2xs rounded bg-secondary-container text-on-secondary-fixed-variant font-label-badge text-label-badge uppercase">In Progress</span>
+</div>
+<h3 class="font-body-md-medium text-body-md-medium text-on-surface truncate mt-space-2xs">Rust WebAssembly Crypto Engine</h3>
+</div>
+<button class="text-on-surface-variant hover:text-on-surface p-space-2xs" type="button">
+<span class="material-symbols-outlined text-[16px]">more_horiz</span>
+</button>
+</div>
+<!-- Progress Bar -->
+<div class="mt-space-md">
+<div class="flex items-center justify-between font-caption text-caption text-on-surface-variant mb-space-2xs">
+<span>12 of 16 tasks complete</span>
+<span class="font-label-code text-label-code text-on-surface font-semibold">75%</span>
+</div>
+<div class="w-full h-1.5 rounded-full bg-surface-container-highest overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 75%"></div>
+</div>
+</div>
+</div>
+<!-- Milestone Footer -->
+<div class="mt-space-md pt-space-xs flex items-center justify-between font-caption text-caption text-on-surface-variant bg-surface-container-lowest/80 p-space-xs rounded-lg">
+<span class="flex items-center gap-space-2xs truncate">
+<span class="material-symbols-outlined text-[14px] text-primary">flag</span>
+<span class="truncate">Milestone: SIMD instructions</span>
+</span>
+<span class="font-label-badge text-label-badge text-primary bg-primary-fixed px-space-xs py-space-2xs rounded whitespace-nowrap">Due Fri</span>
+</div>
+</div>
+<!-- Project 2 -->
+<div class="p-space-md rounded-xl bg-surface-container-low hover:bg-surface-container transition-all flex flex-col justify-between">
+<div>
+<div class="flex items-start justify-between gap-space-xs">
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-code text-label-code text-primary font-semibold">PERSONAL-02</span>
+<span class="px-space-xs py-space-2xs rounded bg-secondary-container text-on-secondary-fixed-variant font-label-badge text-label-badge uppercase">In Progress</span>
+</div>
+<h3 class="font-body-md-medium text-body-md-medium text-on-surface truncate mt-space-2xs">Home Lab Kubernetes &amp; ArgoCD</h3>
+</div>
+<button class="text-on-surface-variant hover:text-on-surface p-space-2xs" type="button">
+<span class="material-symbols-outlined text-[16px]">more_horiz</span>
+</button>
+</div>
+<!-- Progress Bar -->
+<div class="mt-space-md">
+<div class="flex items-center justify-between font-caption text-caption text-on-surface-variant mb-space-2xs">
+<span>6 of 10 tasks complete</span>
+<span class="font-label-code text-label-code text-on-surface font-semibold">60%</span>
+</div>
+<div class="w-full h-1.5 rounded-full bg-surface-container-highest overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 60%"></div>
+</div>
+</div>
+</div>
+<!-- Milestone Footer -->
+<div class="mt-space-md pt-space-xs flex items-center justify-between font-caption text-caption text-on-surface-variant bg-surface-container-lowest/80 p-space-xs rounded-lg">
+<span class="flex items-center gap-space-2xs truncate">
+<span class="material-symbols-outlined text-[14px] text-primary">flag</span>
+<span class="truncate">Milestone: Ingress Controllers</span>
+</span>
+<span class="font-label-badge text-label-badge text-on-secondary-container bg-secondary-container px-space-xs py-space-2xs rounded whitespace-nowrap">Next Wk</span>
+</div>
+</div>
+<!-- Project 3 -->
+<div class="p-space-md rounded-xl bg-surface-container-low hover:bg-surface-container transition-all flex flex-col justify-between">
+<div>
+<div class="flex items-start justify-between gap-space-xs">
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-code text-label-code text-tertiary font-semibold">PERSONAL-03</span>
+<span class="px-space-xs py-space-2xs rounded bg-tertiary-fixed text-on-tertiary-fixed font-label-badge text-label-badge uppercase">Writing</span>
+</div>
+<h3 class="font-body-md-medium text-body-md-medium text-on-surface truncate mt-space-2xs">Distributed Systems in Go</h3>
+</div>
+<button class="text-on-surface-variant hover:text-on-surface p-space-2xs" type="button">
+<span class="material-symbols-outlined text-[16px]">more_horiz</span>
+</button>
+</div>
+<!-- Progress Bar -->
+<div class="mt-space-md">
+<div class="flex items-center justify-between font-caption text-caption text-on-surface-variant mb-space-2xs">
+<span>Chapter 4 in draft</span>
+<span class="font-label-code text-label-code text-on-surface font-semibold">40%</span>
+</div>
+<div class="w-full h-1.5 rounded-full bg-surface-container-highest overflow-hidden">
+<div class="h-full bg-tertiary-container rounded-full" style="width: 40%"></div>
+</div>
+</div>
+</div>
+<!-- Milestone Footer -->
+<div class="mt-space-md pt-space-xs flex items-center justify-between font-caption text-caption text-on-surface-variant bg-surface-container-lowest/80 p-space-xs rounded-lg">
+<span class="flex items-center gap-space-2xs truncate">
+<span class="material-symbols-outlined text-[14px] text-tertiary">edit_note</span>
+<span class="truncate">Milestone: Draft Ch 4 Raft</span>
+</span>
+<span class="font-label-badge text-label-badge text-on-secondary-fixed-variant bg-secondary-fixed px-space-xs py-space-2xs rounded whitespace-nowrap">Dec 15</span>
+</div>
+</div>
+<!-- Project 4 -->
+<div class="p-space-md rounded-xl bg-surface-container-low hover:bg-surface-container transition-all flex flex-col justify-between">
+<div>
+<div class="flex items-start justify-between gap-space-xs">
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-code text-label-code text-secondary font-semibold">PERSONAL-04</span>
+<span class="px-space-xs py-space-2xs rounded bg-surface-container text-on-surface-variant font-label-badge text-label-badge uppercase">On Hold</span>
+</div>
+<h3 class="font-body-md-medium text-body-md-medium text-on-surface truncate mt-space-2xs">Dotfiles &amp; Neovim Config Framework</h3>
+</div>
+<button class="text-on-surface-variant hover:text-on-surface p-space-2xs" type="button">
+<span class="material-symbols-outlined text-[16px]">more_horiz</span>
+</button>
+</div>
+<!-- Progress Bar -->
+<div class="mt-space-md">
+<div class="flex items-center justify-between font-caption text-caption text-on-surface-variant mb-space-2xs">
+<span>Configuration locked</span>
+<span class="font-label-code text-label-code text-on-surface font-semibold">90%</span>
+</div>
+<div class="w-full h-1.5 rounded-full bg-surface-container-highest overflow-hidden">
+<div class="h-full bg-secondary rounded-full" style="width: 90%"></div>
+</div>
+</div>
+</div>
+<!-- Milestone Footer -->
+<div class="mt-space-md pt-space-xs flex items-center justify-between font-caption text-caption text-on-surface-variant bg-surface-container-lowest/80 p-space-xs rounded-lg">
+<span class="flex items-center gap-space-2xs truncate">
+<span class="material-symbols-outlined text-[14px]">pause_circle</span>
+<span class="truncate">Status: Paused for Q4 goals</span>
+</span>
+<span class="font-label-badge text-label-badge text-on-surface-variant bg-surface-container-highest px-space-xs py-space-2xs rounded whitespace-nowrap">Passive</span>
+</div>
+</div>
+</div>
+<!-- Ghost Link for Project Creation -->
+<button class="w-full mt-space-md py-space-sm px-space-md rounded-xl bg-surface-container-low/50 hover:bg-surface-container text-primary font-body-sm-medium text-body-sm-medium flex items-center justify-center gap-space-xs transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>+ Create New Personal Project</span>
+</button>
+</section>
+<!-- Section 2: Today's Focus & Up Next (Interactive Task Checklist) -->
+<section class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-xs pb-space-md">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[20px]">checklist</span>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Today's Focus &amp; Up Next</h2>
+<span class="font-caption text-caption text-on-surface-variant">What should I execute next to stay on schedule?</span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="font-caption text-caption text-on-surface-variant">Showing active &amp; recent</span>
+<button class="p-space-2xs rounded-lg hover:bg-surface-container text-primary" onclick="addNewQuickTask()" type="button">
+<span class="material-symbols-outlined text-[18px]">add_circle</span>
+</button>
+</div>
+</div>
+<!-- Task Checklist Stack -->
+<div class="space-y-space-xs" id="task-checklist-container">
+<!-- Task 1: High Priority Due Today -->
+<div class="group flex items-center justify-between p-space-sm rounded-xl bg-surface hover:bg-surface-container-low transition-all">
+<div class="flex items-center gap-space-md min-w-0">
+<input class="task-checkbox h-4 w-4 rounded text-primary focus:ring-primary-container cursor-pointer" id="task-1" type="checkbox">
+<div class="flex flex-col min-w-0">
+<label class="task-title font-body-md-medium text-body-md-medium text-on-surface truncate cursor-pointer" for="task-1">
+                  Benchmark SIMD AVX-512 vs Neon in Rust Wasm
+                </label>
+<div class="flex flex-wrap items-center gap-space-xs font-caption text-caption text-on-surface-variant mt-space-2xs">
+<span class="font-label-code text-label-code text-primary font-medium">Rust Wasm Crypto</span>
+<span>•</span>
+<span class="inline-flex items-center gap-space-2xs text-error font-medium">
+<span class="material-symbols-outlined text-[13px]">alarm</span>
+                    Due Today 17:00
+                  </span>
+<span>•</span>
+<span class="px-space-xs py-space-2xs rounded bg-error-container text-on-error-container font-label-badge text-label-badge font-semibold">High Priority</span>
+<span class="font-label-code text-label-code px-space-xs py-space-2xs rounded bg-surface-container text-on-surface-variant">#perf</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-space-xs opacity-0 group-hover:opacity-100 transition-opacity shrink-0">
+<button class="p-space-2xs text-on-surface-variant hover:text-primary rounded" title="Edit task" type="button"><span class="material-symbols-outlined text-[16px]">edit</span></button>
+<button class="p-space-2xs text-on-surface-variant hover:text-error rounded" title="Delete" type="button"><span class="material-symbols-outlined text-[16px]">delete</span></button>
+</div>
+</div>
+<!-- Task 2: Medium Priority Due Today -->
+<div class="group flex items-center justify-between p-space-sm rounded-xl bg-surface hover:bg-surface-container-low transition-all">
+<div class="flex items-center gap-space-md min-w-0">
+<input class="task-checkbox h-4 w-4 rounded text-primary focus:ring-primary-container cursor-pointer" id="task-2" type="checkbox">
+<div class="flex flex-col min-w-0">
+<label class="task-title font-body-md-medium text-body-md-medium text-on-surface truncate cursor-pointer" for="task-2">
+                  Review Chapter 4 raft consensus diagrams
+                </label>
+<div class="flex flex-wrap items-center gap-space-xs font-caption text-caption text-on-surface-variant mt-space-2xs">
+<span class="font-label-code text-label-code text-tertiary font-medium">Distributed Systems Book</span>
+<span>•</span>
+<span class="inline-flex items-center gap-space-2xs text-on-surface">
+<span class="material-symbols-outlined text-[13px]">calendar_today</span>
+                    Due Today
+                  </span>
+<span>•</span>
+<span class="px-space-xs py-space-2xs rounded bg-secondary-container text-on-secondary-fixed-variant font-label-badge text-label-badge font-semibold">Medium Priority</span>
+<span class="font-label-code text-label-code px-space-xs py-space-2xs rounded bg-surface-container text-on-surface-variant">#writing</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-space-xs opacity-0 group-hover:opacity-100 transition-opacity shrink-0">
+<button class="p-space-2xs text-on-surface-variant hover:text-primary rounded" type="button"><span class="material-symbols-outlined text-[16px]">edit</span></button>
+<button class="p-space-2xs text-on-surface-variant hover:text-error rounded" type="button"><span class="material-symbols-outlined text-[16px]">delete</span></button>
+</div>
+</div>
+<!-- Task 3: Normal Priority Due Tomorrow -->
+<div class="group flex items-center justify-between p-space-sm rounded-xl bg-surface hover:bg-surface-container-low transition-all">
+<div class="flex items-center gap-space-md min-w-0">
+<input class="task-checkbox h-4 w-4 rounded text-primary focus:ring-primary-container cursor-pointer" id="task-3" type="checkbox">
+<div class="flex flex-col min-w-0">
+<label class="task-title font-body-md-medium text-body-md-medium text-on-surface truncate cursor-pointer" for="task-3">
+                  Provision MetalLB on local K3s cluster
+                </label>
+<div class="flex flex-wrap items-center gap-space-xs font-caption text-caption text-on-surface-variant mt-space-2xs">
+<span class="font-label-code text-label-code text-primary font-medium">Home Lab K8s</span>
+<span>•</span>
+<span>Due Tomorrow</span>
+<span>•</span>
+<span class="px-space-xs py-space-2xs rounded bg-surface-container text-on-surface font-label-badge text-label-badge">Normal</span>
+<span class="font-label-code text-label-code px-space-xs py-space-2xs rounded bg-surface-container text-on-surface-variant">#infra</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-space-xs opacity-0 group-hover:opacity-100 transition-opacity shrink-0">
+<button class="p-space-2xs text-on-surface-variant hover:text-primary rounded" type="button"><span class="material-symbols-outlined text-[16px]">edit</span></button>
+<button class="p-space-2xs text-on-surface-variant hover:text-error rounded" type="button"><span class="material-symbols-outlined text-[16px]">delete</span></button>
+</div>
+</div>
+<!-- Divider for Completed Items -->
+<div class="pt-space-xs pb-space-2xs flex items-center gap-space-sm">
+<span class="font-label-badge text-label-badge uppercase tracking-wider text-on-surface-variant">Recently Completed</span>
+<div class="flex-1 h-px bg-surface-container"></div>
+</div>
+<!-- Task 4: Checked Task 1 -->
+<div class="group flex items-center justify-between p-space-sm rounded-xl bg-surface-container-low/60 hover:bg-surface-container-low transition-all opacity-75">
+<div class="flex items-center gap-space-md min-w-0">
+<input checked="" class="task-checkbox h-4 w-4 rounded text-primary focus:ring-primary-container cursor-pointer" id="task-4" type="checkbox">
+<div class="flex flex-col min-w-0">
+<label class="task-title line-through font-body-md-medium text-body-md-medium text-on-surface-variant truncate cursor-pointer" for="task-4">
+                  Finish reading SQLite WAL implementation paper
+                </label>
+<div class="flex flex-wrap items-center gap-space-xs font-caption text-caption text-on-surface-variant mt-space-2xs">
+<span class="font-label-code text-label-code text-secondary font-medium">Self-Directed Study</span>
+<span>•</span>
+<span class="text-primary font-medium">Completed at 11:20 AM</span>
+</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-primary text-[18px]">check_circle</span>
+</div>
+<!-- Task 5: Checked Task 2 -->
+<div class="group flex items-center justify-between p-space-sm rounded-xl bg-surface-container-low/60 hover:bg-surface-container-low transition-all opacity-75">
+<div class="flex items-center gap-space-md min-w-0">
+<input checked="" class="task-checkbox h-4 w-4 rounded text-primary focus:ring-primary-container cursor-pointer" id="task-5" type="checkbox">
+<div class="flex flex-col min-w-0">
+<label class="task-title line-through font-body-md-medium text-body-md-medium text-on-surface-variant truncate cursor-pointer" for="task-5">
+                  Back up GPG keys and SSH yubikey config
+                </label>
+<div class="flex flex-wrap items-center gap-space-xs font-caption text-caption text-on-surface-variant mt-space-2xs">
+<span class="font-label-code text-label-code text-secondary font-medium">Security &amp; Dotfiles</span>
+<span>•</span>
+<span>Completed yesterday</span>
+</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-primary text-[18px]">check_circle</span>
+</div>
+</div>
+</section>
+<!-- Section 3: Personal Work Timeline / Recent Activity -->
+<section class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm">
+<div class="flex items-center justify-between pb-space-md">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[20px]">history_edu</span>
+<div class="flex flex-col">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Personal Work Timeline &amp; Audit</h2>
+<span class="font-caption text-caption text-on-surface-variant">What did I work on recently?</span>
+</div>
+</div>
+<span class="font-label-code text-label-code text-on-surface-variant bg-surface-container-low px-space-sm py-space-2xs rounded-lg">Auto-synced</span>
+</div>
+<!-- Vertical Monospace Event Trail -->
+<div class="relative pl-6 space-y-space-md before:absolute before:left-2 before:top-2 before:bottom-2 before:w-0.5 before:bg-surface-container">
+<!-- Event 1 -->
+<div class="relative flex items-start justify-between gap-space-sm">
+<span class="absolute -left-6 top-1 w-2.5 h-2.5 rounded-full bg-primary ring-4 ring-surface-container-lowest"></span>
+<div class="flex flex-col">
+<span class="font-body-sm-medium text-body-sm-medium text-on-surface">
+                Completed task: SIMD AVX-512 benchmarking
+              </span>
+<span class="font-caption text-caption text-on-surface-variant mt-space-2xs">
+                Generated native comparison metrics for Rust Wasm binary outputs.
+              </span>
+</div>
+<span class="font-label-code text-label-code text-on-surface-variant whitespace-nowrap shrink-0">2 hours ago</span>
+</div>
+<!-- Event 2 -->
+<div class="relative flex items-start justify-between gap-space-sm">
+<span class="absolute -left-6 top-1 w-2.5 h-2.5 rounded-full bg-secondary ring-4 ring-surface-container-lowest"></span>
+<div class="flex flex-col">
+<span class="font-body-sm-medium text-body-sm-medium text-on-surface">
+                Committed 4 files to <code class="font-label-code text-label-code text-primary bg-surface-container-low px-1 rounded">personal/dist-sys-notes</code>
+</span>
+<span class="font-caption text-caption text-on-surface-variant mt-space-2xs">
+                Added state machine replication edge cases &amp; log compaction notes.
+              </span>
+</div>
+<span class="font-label-code text-label-code text-on-surface-variant whitespace-nowrap shrink-0">Yesterday, 18:45</span>
+</div>
+<!-- Event 3 -->
+<div class="relative flex items-start justify-between gap-space-sm">
+<span class="absolute -left-6 top-1 w-2.5 h-2.5 rounded-full bg-tertiary ring-4 ring-surface-container-lowest"></span>
+<div class="flex flex-col">
+<span class="font-body-sm-medium text-body-sm-medium text-on-surface">
+                Created goal: Submit O'Reilly draft proposal by Dec 1
+              </span>
+<span class="font-caption text-caption text-on-surface-variant mt-space-2xs">
+                Configured milestone criteria and initial table of contents checklist.
+              </span>
+</div>
+<span class="font-label-code text-label-code text-on-surface-variant whitespace-nowrap shrink-0">3 days ago</span>
+</div>
+<!-- Event 4 -->
+<div class="relative flex items-start justify-between gap-space-sm">
+<span class="absolute -left-6 top-1 w-2.5 h-2.5 rounded-full bg-primary ring-4 ring-surface-container-lowest"></span>
+<div class="flex flex-col">
+<span class="font-body-sm-medium text-body-sm-medium text-on-surface">
+                Finished Personal Milestone: Kubernetes cluster bootstrap
+              </span>
+<span class="font-caption text-caption text-on-surface-variant mt-space-2xs">
+                Nodes provisioned on bare metal cluster with Cilium CNI overlay.
+              </span>
+</div>
+<span class="font-label-code text-label-code text-on-surface-variant whitespace-nowrap shrink-0">4 days ago</span>
+</div>
+</div>
+</section>
+</div>
+<!-- RIGHT COPILOT COLUMN: Goals, AI Summary, Scratchpad, Privacy Seal (4 Cols = 33.3%) -->
+<div class="lg:col-span-4 flex flex-col space-y-space-xl">
+<!-- Card 1: Personal Goal Progress (Q4 Objectives) -->
+<section class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm">
+<div class="flex items-center justify-between pb-space-md">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[20px]">military_tech</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Q4 Objectives</h2>
+</div>
+<span class="font-label-badge text-label-badge uppercase px-space-xs py-space-2xs rounded bg-surface-container text-on-surface-variant">3 Active</span>
+</div>
+<div class="space-y-space-md">
+<!-- Goal 1 -->
+<div class="p-space-sm rounded-lg bg-surface-container-low/70">
+<div class="flex items-start justify-between gap-space-xs">
+<span class="font-body-sm-medium text-body-sm-medium text-on-surface">Publish Rust Wasm Benchmark Paper</span>
+<span class="px-space-xs py-space-2xs rounded bg-secondary-container text-on-secondary-fixed-variant font-label-badge text-label-badge shrink-0">On Track</span>
+</div>
+<div class="mt-space-xs">
+<div class="flex justify-between font-caption text-caption text-on-surface-variant mb-space-2xs">
+<span>Target: Nov 30</span>
+<span class="font-label-code text-label-code font-semibold text-primary">75%</span>
+</div>
+<div class="w-full h-1.5 rounded-full bg-surface-container-highest overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 75%"></div>
+</div>
+</div>
+</div>
+<!-- Goal 2 -->
+<div class="p-space-sm rounded-lg bg-surface-container-low/70">
+<div class="flex items-start justify-between gap-space-xs">
+<span class="font-body-sm-medium text-body-sm-medium text-on-surface">Distributed Systems Book Draft</span>
+<span class="px-space-xs py-space-2xs rounded bg-error-container text-on-error-container font-label-badge text-label-badge shrink-0">Needs Focus</span>
+</div>
+<div class="mt-space-xs">
+<div class="flex justify-between font-caption text-caption text-on-surface-variant mb-space-2xs">
+<span>Target: Dec 15</span>
+<span class="font-label-code text-label-code font-semibold text-tertiary">40%</span>
+</div>
+<div class="w-full h-1.5 rounded-full bg-surface-container-highest overflow-hidden">
+<div class="h-full bg-tertiary rounded-full" style="width: 40%"></div>
+</div>
+</div>
+</div>
+<!-- Goal 3 -->
+<div class="p-space-sm rounded-lg bg-surface-container-low/70">
+<div class="flex items-start justify-between gap-space-xs">
+<span class="font-body-sm-medium text-body-sm-medium text-on-surface">Automate Home Lab via GitOps</span>
+<span class="px-space-xs py-space-2xs rounded bg-primary-fixed text-on-primary-fixed font-label-badge text-label-badge shrink-0">Ahead</span>
+</div>
+<div class="mt-space-xs">
+<div class="flex justify-between font-caption text-caption text-on-surface-variant mb-space-2xs">
+<span>Target: Nov 20</span>
+<span class="font-label-code text-label-code font-semibold text-primary">85%</span>
+</div>
+<div class="w-full h-1.5 rounded-full bg-surface-container-highest overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 85%"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Card 2: AI Personal Daily Summary & Scratchpad -->
+<section class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm">
+<div class="flex items-center justify-between pb-space-sm">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[20px]">auto_awesome</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">AI Daily Synthesis</h2>
+</div>
+<span class="flex items-center gap-space-2xs font-caption text-caption text-primary">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+            Live Draft
+          </span>
+</div>
+<p class="font-caption text-caption text-on-surface-variant pb-space-sm">
+          Auto-generated work digest synthesised from your git commits and completed tasks.
+        </p>
+<!-- Pre-filled Draft Container -->
+<div class="p-space-sm rounded-xl bg-surface-container-low font-body-sm text-body-sm text-on-surface relative">
+<p class="leading-relaxed">
+            "Today I completed the SQLite WAL review and started AVX-512 SIMD benchmarking in Rust. Blocked on testing ARM64 intrinsics; scheduled for tomorrow morning."
+          </p>
+<div class="mt-space-sm flex items-center justify-between font-caption text-caption text-on-surface-variant pt-space-xs border-t border-surface-container">
+<span class="font-label-code text-label-code">Word Count: 28</span>
+<span>Generated 12m ago</span>
+</div>
+</div>
+<!-- Quick Summary Action Buttons -->
+<div class="mt-space-md grid grid-cols-1 gap-space-xs">
+<button class="w-full h-8 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-body-sm-medium text-body-sm-medium flex items-center justify-center gap-space-xs transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px] text-primary">sync</span>
+<span>Re-Generate AI Summary</span>
+</button>
+<div class="grid grid-cols-2 gap-space-xs">
+<button class="h-8 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface font-body-sm text-body-sm flex items-center justify-center gap-space-2xs transition-colors" onclick="copyStandupNotes(this)" type="button">
+<span class="material-symbols-outlined text-[15px]">content_copy</span>
+<span>Copy Standup</span>
+</button>
+<button class="h-8 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface font-body-sm text-body-sm flex items-center justify-center gap-space-2xs transition-colors" type="button">
+<span class="material-symbols-outlined text-[15px]">post_add</span>
+<span>Append Daily Log</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Card 3: Quick Notes & Developer Scratchpad -->
+<section class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm">
+<div class="flex items-center justify-between pb-space-xs">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[20px]">terminal</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Ephemeral Scratchpad</h2>
+</div>
+<span class="font-caption text-caption text-on-surface-variant flex items-center gap-space-2xs" id="scratchpad-status">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span>
+            Auto-saved
+          </span>
+</div>
+<p class="font-caption text-caption text-on-surface-variant mb-space-sm">
+          Fast clipboard for shell commands, snippets, and unfiled thoughts.
+        </p>
+<textarea class="w-full bg-surface-container-low rounded-xl p-space-sm font-label-code text-label-code text-on-surface placeholder:text-outline focus:outline-none focus:ring-1 focus:ring-primary resize-none" id="scratchpad-area" placeholder="cargo test --features simd_avx512
+kubectl port-forward svc/metallb 8080:80" rows="4">RUSTFLAGS="-C target-cpu=native" cargo bench --bench wasm_crypto
+# Note: Check raft log invariants around snapshot boundary</textarea>
+</section>
+<!-- Card 4: Workspace Privacy Guarantee Shield -->
+<section class="bg-surface-container-low rounded-xl p-space-md shadow-sm">
+<div class="flex items-start gap-space-sm">
+<div class="p-space-xs rounded-lg bg-primary-fixed text-primary shrink-0">
+<span class="material-symbols-outlined text-[20px]">lock</span>
+</div>
+<div class="flex flex-col">
+<h3 class="font-body-md-medium text-body-md-medium text-on-surface">100% Private Workspace</h3>
+<p class="font-caption text-caption text-on-surface-variant mt-space-2xs leading-relaxed">
+              Items, tasks, notes, and documents created in this personal workspace are encrypted and never shared with Acme Corp Engineering, Apex Cloud Labs, or team audits.
+            </p>
+<div class="mt-space-sm flex items-center gap-space-sm font-label-code text-label-code text-primary">
+<span class="flex items-center gap-space-2xs">
+<span class="material-symbols-outlined text-[13px]">verified_user</span>
+                AES-GCM-256
+              </span>
+<span>•</span>
+<span>Zero-Knowledge Scope</span>
+</div>
+</div>
+</div>
+</section>
+</div>
+</div>
+<!-- Interactive Quick Task Creation Modal Backdrop -->
+<div class="fixed inset-0 bg-inverse-surface/40 backdrop-blur-sm z-50 flex items-center justify-center hidden p-space-md" id="quick-task-modal">
+<div class="bg-surface-container-lowest rounded-xl max-w-lg w-full p-space-lg shadow-xl">
+<div class="flex items-center justify-between pb-space-sm">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[20px]">add_task</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Quick Add Personal Task</h2>
+</div>
+<button class="text-on-surface-variant hover:text-on-surface p-space-2xs" onclick="document.getElementById('quick-task-modal').classList.add('hidden')" type="button">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<div class="space-y-space-md mt-space-sm">
+<div>
+<label class="font-caption text-caption text-on-surface-variant uppercase tracking-wider block mb-space-2xs">Task Title</label>
+<input class="w-full h-9 px-space-sm bg-surface-container-low rounded-lg font-body-md text-body-md text-on-surface focus:outline-none focus:ring-1 focus:ring-primary" id="modal-task-title" placeholder="e.g., Profile memory allocations in raft state machine" type="text">
+</div>
+<div class="grid grid-cols-2 gap-space-sm">
+<div>
+<label class="font-caption text-caption text-on-surface-variant uppercase tracking-wider block mb-space-2xs">Assign to Project</label>
+<select class="w-full h-9 px-space-sm bg-surface-container-low rounded-lg font-body-sm text-body-sm text-on-surface focus:outline-none focus:ring-1 focus:ring-primary" id="modal-task-project">
+<option value="Rust Wasm Crypto">Rust WebAssembly Crypto Engine</option>
+<option value="Home Lab K8s">Home Lab Kubernetes &amp; ArgoCD</option>
+<option value="Distributed Systems Book">Distributed Systems in Go</option>
+<option value="Dotfiles &amp; Neovim">Dotfiles &amp; Neovim Config</option>
+<option value="Unassigned Personal">Unassigned Personal Note</option>
+</select>
+</div>
+<div>
+<label class="font-caption text-caption text-on-surface-variant uppercase tracking-wider block mb-space-2xs">Priority</label>
+<select class="w-full h-9 px-space-sm bg-surface-container-low rounded-lg font-body-sm text-body-sm text-on-surface focus:outline-none focus:ring-1 focus:ring-primary" id="modal-task-priority">
+<option value="High Priority">High Priority</option>
+<option selected="" value="Medium Priority">Medium Priority</option>
+<option value="Normal">Normal Priority</option>
+</select>
+</div>
+</div>
+<div class="flex items-center justify-end gap-space-xs pt-space-sm">
+<button class="px-space-md h-9 rounded-lg bg-surface-container text-on-surface font-body-sm-medium text-body-sm-medium hover:bg-surface-container-high transition-colors" onclick="document.getElementById('quick-task-modal').classList.add('hidden')" type="button">
+            Cancel
+          </button>
+<button class="px-space-md h-9 rounded-lg bg-primary-container text-on-primary font-body-sm-medium text-body-sm-medium hover:bg-primary transition-colors" onclick="submitQuickTask()" type="button">
+            Create Task
+          </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Micro-Interactions Client Logic -->
+<script>
+    // Period Pills Switcher
+    document.querySelectorAll('.period-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.period-pill').forEach(b => {
+          b.className = 'period-pill px-space-md py-space-2xs rounded-lg font-body-sm-medium text-body-sm-medium text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all';
+        });
+        btn.className = 'period-pill px-space-md py-space-2xs rounded-lg font-body-sm-medium text-body-sm-medium text-on-primary bg-primary shadow-sm transition-all';
+      });
+    });
+
+    // Interactive Checkboxes state toggle
+    document.addEventListener('change', function(e) {
+      if (e.target && e.target.classList.contains('task-checkbox')) {
+        const row = e.target.closest('.group');
+        const title = row.querySelector('.task-title');
+        if (e.target.checked) {
+          title.classList.add('line-through', 'text-on-surface-variant');
+          title.classList.remove('text-on-surface');
+          row.classList.add('opacity-75');
+        } else {
+          title.classList.remove('line-through', 'text-on-surface-variant');
+          title.classList.add('text-on-surface');
+          row.classList.remove('opacity-75');
+        }
+      }
+    });
+
+    // Ephemeral Scratchpad Auto-save Simulation
+    const scratchpad = document.getElementById('scratchpad-area');
+    const statusLabel = document.getElementById('scratchpad-status');
+    let timeoutId = null;
+
+    if (scratchpad) {
+      scratchpad.addEventListener('input', () => {
+        statusLabel.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-primary animate-ping"></span> Saving...';
+        clearTimeout(timeoutId);
+        timeoutId = setTimeout(() => {
+          statusLabel.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span> Auto-saved';
+        }, 600);
+      });
+    }
+
+    // Copy to standup feedback
+    function copyStandupNotes(buttonElement) {
+      const originalHTML = buttonElement.innerHTML;
+      buttonElement.innerHTML = '<span class="material-symbols-outlined text-[15px] text-primary">check</span> Copied!';
+      setTimeout(() => {
+        buttonElement.innerHTML = originalHTML;
+      }, 2000);
+    }
+
+    // Modal quick task inject
+    function submitQuickTask() {
+      const titleInput = document.getElementById('modal-task-title');
+      const projectSelect = document.getElementById('modal-task-project');
+      const prioritySelect = document.getElementById('modal-task-priority');
+
+      if (!titleInput.value.trim()) return;
+
+      const container = document.getElementById('task-checklist-container');
+      const newTaskHTML = document.createElement('div');
+      newTaskHTML.className = 'group flex items-center justify-between p-space-sm rounded-xl bg-surface hover:bg-surface-container-low transition-all';
+      
+      const newId = 'task-' + Date.now();
+      newTaskHTML.innerHTML = `
+        <div class="flex items-center gap-space-md min-w-0">
+          <input type="checkbox" id="${newId}" class="task-checkbox h-4 w-4 rounded text-primary focus:ring-primary-container cursor-pointer">
+          <div class="flex flex-col min-w-0">
+            <label for="${newId}" class="task-title font-body-md-medium text-body-md-medium text-on-surface truncate cursor-pointer">
+              ${titleInput.value.trim()}
+            </label>
+            <div class="flex flex-wrap items-center gap-space-xs font-caption text-caption text-on-surface-variant mt-space-2xs">
+              <span class="font-label-code text-label-code text-primary font-medium">${projectSelect.value}</span>
+              <span>•</span>
+              <span class="inline-flex items-center gap-space-2xs text-primary font-medium">Due Today</span>
+              <span>•</span>
+              <span class="px-space-xs py-space-2xs rounded bg-surface-container text-on-surface font-label-badge text-label-badge font-semibold">${prioritySelect.value}</span>
+            </div>
+          </div>
+        </div>
+        <div class="flex items-center gap-space-xs opacity-0 group-hover:opacity-100 transition-opacity shrink-0">
+          <button type="button" class="p-space-2xs text-on-surface-variant hover:text-primary rounded"><span class="material-symbols-outlined text-[16px]">edit</span></button>
+        </div>
+      `;
+
+      container.insertBefore(newTaskHTML, container.firstChild);
+      titleInput.value = '';
+      document.getElementById('quick-task-modal').classList.add('hidden');
+    }
+
+    function addNewQuickTask() {
+      document.getElementById('quick-task-modal').classList.remove('hidden');
+      document.getElementById('modal-task-title').focus();
+    }
+  </script>
+</div></main></div></body></html>

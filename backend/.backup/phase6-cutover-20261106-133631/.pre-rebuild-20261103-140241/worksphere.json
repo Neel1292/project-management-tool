@@ -1,0 +1,3664 @@
+{
+  "schemaVersion": 4,
+  "seededAt": "2026-11-03T07:13:14.791Z",
+  "users": [
+    {
+      "id": "user-1",
+      "name": "Alex Morgan",
+      "email": "alex.morgan@worksphere.io",
+      "initials": "AM",
+      "orgRole": "project_manager",
+      "department": "Engineering",
+      "status": "active",
+      "lastActive": "2026-11-03T07:13:14.763Z",
+      "projectIds": [
+        "proj-1",
+        "proj-2",
+        "proj-3"
+      ]
+    },
+    {
+      "id": "user-2",
+      "name": "Jordan Lee",
+      "email": "jordan.lee@worksphere.io",
+      "initials": "JL",
+      "orgRole": "team_lead",
+      "department": "Engineering",
+      "status": "active",
+      "lastActive": "2026-11-03T06:13:14.763Z",
+      "projectIds": [
+        "proj-1",
+        "proj-2"
+      ]
+    },
+    {
+      "id": "user-3",
+      "name": "Sam Rivera",
+      "email": "sam.rivera@worksphere.io",
+      "initials": "SR",
+      "orgRole": "member",
+      "department": "Product",
+      "status": "active",
+      "lastActive": "2026-11-03T05:13:14.763Z",
+      "projectIds": [
+        "proj-1",
+        "proj-3"
+      ]
+    },
+    {
+      "id": "user-4",
+      "name": "Casey Kim",
+      "email": "casey.kim@worksphere.io",
+      "initials": "CK",
+      "orgRole": "member",
+      "department": "Design",
+      "status": "active",
+      "lastActive": "2026-11-02T07:13:14.763Z",
+      "projectIds": [
+        "proj-2"
+      ]
+    },
+    {
+      "id": "user-5",
+      "name": "Riley Chen",
+      "email": "riley.chen@worksphere.io",
+      "initials": "RC",
+      "orgRole": "admin",
+      "department": "Operations",
+      "status": "active",
+      "lastActive": "2026-11-03T06:43:14.763Z",
+      "projectIds": [
+        "proj-1",
+        "proj-2",
+        "proj-3",
+        "proj-4"
+      ]
+    }
+  ],
+  "credentials": {
+    "user-1": {
+      "passwordHash": "scrypt$88b658aba44975be90b24b74c598d4cd$57981887aa4f9360699f901e4b2e0c19608b637f8ca9e22a26d8048186d38e5d897f7fd7ad23ff046ba2957c3dce9113fd24a13690cbe56da90ce853ca6f4ad6",
+      "updatedAt": "2026-11-03T07:13:14.791Z"
+    },
+    "user-2": {
+      "passwordHash": "scrypt$1ae3669b935879028d98b6e2c55367c5$d9a05ce52d4a1705a1bd455ffd6d1c2525df9e269491c11d91a0a6af5772f62f18291bd3776f80516a154236b655caef3ad434a3580e65f688ed701563f7adf8",
+      "updatedAt": "2026-11-03T07:13:14.791Z"
+    },
+    "user-3": {
+      "passwordHash": "scrypt$f18a9c48b85e0b7bfce37677027b41a1$ce55c88aed66719159cfcf37aebf0f3de9d0e872dddee3687c6ed42bedff3dedb59ca8f5a812fa6a2e0e2f0c8cf15a9eeaafee8eff3cd01910782c7a8570b45a",
+      "updatedAt": "2026-11-03T07:13:14.791Z"
+    },
+    "user-4": {
+      "passwordHash": "scrypt$521862a865f405ca5e828adf5ce4d6be$461da7d48c405f678bfa5be7eab623494e203a678866935a65a54d9a3ff818f6ba396023328f435b49feb4ba3e3db16d5826741d924d004b11050f7e1d2e5d64",
+      "updatedAt": "2026-11-03T07:13:14.791Z"
+    },
+    "user-5": {
+      "passwordHash": "scrypt$40cf5c353f31d84722f553a4fa6a7f92$c838f4ae1ebfbdf4d50dc2c452386954e03970114c7653519f59c6c1baacd0c003002a0609c3237c74ff7675aab785836df4d089bbdc4ff789984085ee56578a",
+      "updatedAt": "2026-11-03T07:13:14.791Z"
+    }
+  },
+  "authSessions": [],
+  "mfa": {},
+  "projects": [
+    {
+      "id": "proj-1",
+      "key": "CVH",
+      "name": "Cloud Vault & HSM",
+      "description": "Enterprise vault platform with HSM-backed key management and audit trails.",
+      "status": "active",
+      "progress": 68,
+      "iconColor": "#4F46E5",
+      "managerId": "user-1",
+      "memberIds": [
+        "user-1",
+        "user-2",
+        "user-3",
+        "user-5"
+      ],
+      "startDate": "2026-01-12",
+      "targetDate": "2026-10-30",
+      "openTasks": 24,
+      "blockedTasks": 3,
+      "lastActivity": "2026-11-03T06:33:14.763Z"
+    },
+    {
+      "id": "proj-2",
+      "key": "PAY",
+      "name": "Payment Platform",
+      "description": "Webhook reliability, retry policies, and settlement dashboards.",
+      "status": "active",
+      "progress": 42,
+      "iconColor": "#0284C7",
+      "managerId": "user-2",
+      "memberIds": [
+        "user-1",
+        "user-2",
+        "user-4"
+      ],
+      "startDate": "2026-03-01",
+      "targetDate": "2026-11-15",
+      "openTasks": 31,
+      "blockedTasks": 5,
+      "lastActivity": "2026-11-03T05:43:14.763Z"
+    },
+    {
+      "id": "proj-3",
+      "key": "IDP",
+      "name": "Identity Portal",
+      "description": "SSO onboarding, session governance, and role provisioning.",
+      "status": "planning",
+      "progress": 18,
+      "iconColor": "#059669",
+      "managerId": "user-1",
+      "memberIds": [
+        "user-1",
+        "user-3",
+        "user-5"
+      ],
+      "startDate": "2026-06-01",
+      "targetDate": "2026-12-20",
+      "openTasks": 12,
+      "blockedTasks": 0,
+      "lastActivity": "2026-11-02T07:13:14.763Z"
+    },
+    {
+      "id": "proj-4",
+      "key": "OBS",
+      "name": "Observability Hub",
+      "description": "Unified metrics, traces, and incident runbooks for platform teams.",
+      "status": "on_hold",
+      "progress": 55,
+      "iconColor": "#D97706",
+      "managerId": "user-5",
+      "memberIds": [
+        "user-5",
+        "user-2"
+      ],
+      "startDate": "2025-11-01",
+      "targetDate": "2026-08-01",
+      "openTasks": 8,
+      "blockedTasks": 2,
+      "lastActivity": "2026-10-31T07:13:14.763Z"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task-1",
+      "key": "CVH-128",
+      "title": "Wire HSM rotate flow to vault reveal audit",
+      "description": "Connect rotate endpoints to the audit stream so every reveal and rotate action is attributable.",
+      "projectId": "proj-1",
+      "status": "in_progress",
+      "priority": "high",
+      "assigneeId": "user-1",
+      "reporterId": "user-2",
+      "dueDate": "2026-11-03",
+      "labels": [
+        "vault",
+        "security"
+      ],
+      "commentCount": 2,
+      "hasAttachment": false,
+      "hasPr": true,
+      "checklist": [
+        {
+          "id": "c1",
+          "label": "Emit rotate event payload",
+          "done": true
+        },
+        {
+          "id": "c2",
+          "label": "Attach actor + reason fields",
+          "done": false
+        },
+        {
+          "id": "c3",
+          "label": "Add integration test",
+          "done": false
+        }
+      ],
+      "comments": [
+        {
+          "id": "cm1",
+          "authorId": "user-2",
+          "body": "Please include correlation IDs in the audit payload.",
+          "createdAt": "2026-11-03T05:13:14.763Z"
+        },
+        {
+          "id": "cm2",
+          "authorId": "user-1",
+          "body": "Draft PR is up; reviewing schema tonight.",
+          "createdAt": "2026-11-03T06:13:14.763Z"
+        }
+      ],
+      "attachments": [],
+      "gitBranch": "feature/cvh-128-hsm-audit",
+      "pullRequest": {
+        "number": 312,
+        "title": "Wire HSM rotate audit events",
+        "status": "Review requested"
+      },
+      "jiraIssue": {
+        "id": "CVH-128",
+        "title": "HSM rotate audit",
+        "priority": "High",
+        "status": "In Progress",
+        "assigneeName": "Alex Morgan",
+        "labels": [
+          "vault",
+          "security"
+        ],
+        "url": "https://worksphere.atlassian.net/browse/CVH-128"
+      },
+      "updatedAt": "2026-11-03T06:43:14.763Z"
+    },
+    {
+      "id": "task-7",
+      "key": "CVH-130",
+      "title": "Add vault category filters to list view",
+      "description": "Support filtering secrets by type and environment in the project vault.",
+      "projectId": "proj-1",
+      "status": "backlog",
+      "priority": "medium",
+      "assigneeId": "user-3",
+      "reporterId": "user-1",
+      "dueDate": "2026-11-13",
+      "labels": [
+        "vault",
+        "ux"
+      ],
+      "commentCount": 0,
+      "hasAttachment": false,
+      "hasPr": false,
+      "checklist": [],
+      "comments": [],
+      "attachments": [],
+      "updatedAt": "2026-11-02T07:13:14.763Z"
+    },
+    {
+      "id": "task-8",
+      "key": "CVH-131",
+      "title": "Spike: envelope encryption provider options",
+      "description": "Compare KMS providers for envelope encryption without implementing crypto in the UI.",
+      "projectId": "proj-1",
+      "status": "todo",
+      "priority": "low",
+      "assigneeId": "user-5",
+      "reporterId": "user-1",
+      "dueDate": "2026-11-17",
+      "labels": [
+        "research",
+        "security"
+      ],
+      "commentCount": 1,
+      "hasAttachment": true,
+      "hasPr": false,
+      "checklist": [
+        {
+          "id": "c4",
+          "label": "Document trade-offs",
+          "done": false
+        }
+      ],
+      "comments": [
+        {
+          "id": "cm3",
+          "authorId": "user-5",
+          "body": "Will share a short comparison doc by Friday.",
+          "createdAt": "2026-11-03T05:43:14.763Z"
+        }
+      ],
+      "attachments": [
+        {
+          "id": "a1",
+          "name": "kms-options.md",
+          "sizeLabel": "12 KB"
+        }
+      ],
+      "updatedAt": "2026-11-03T05:43:14.763Z"
+    },
+    {
+      "id": "task-3",
+      "key": "CVH-119",
+      "title": "Document local setup for vault agents",
+      "description": "Author the local setup guide section for agent binaries and env vars.",
+      "projectId": "proj-1",
+      "status": "review",
+      "priority": "medium",
+      "assigneeId": "user-3",
+      "reporterId": "user-1",
+      "dueDate": "2026-11-04",
+      "labels": [
+        "docs"
+      ],
+      "commentCount": 2,
+      "hasAttachment": true,
+      "hasPr": false,
+      "checklist": [
+        {
+          "id": "c5",
+          "label": "Local install steps",
+          "done": true
+        },
+        {
+          "id": "c6",
+          "label": "Troubleshooting section",
+          "done": true
+        }
+      ],
+      "comments": [
+        {
+          "id": "cm4",
+          "authorId": "user-1",
+          "body": "Looks good. Please add Windows notes.",
+          "createdAt": "2026-11-03T06:06:34.763Z"
+        }
+      ],
+      "attachments": [
+        {
+          "id": "a2",
+          "name": "setup-draft.md",
+          "sizeLabel": "28 KB"
+        }
+      ],
+      "updatedAt": "2026-11-03T06:06:34.763Z"
+    },
+    {
+      "id": "task-9",
+      "key": "CVH-122",
+      "title": "Blocked: waiting on HSM staging credentials",
+      "description": "Cannot complete integration tests until staging HSM credentials are provisioned.",
+      "projectId": "proj-1",
+      "status": "blocked",
+      "priority": "high",
+      "assigneeId": "user-2",
+      "reporterId": "user-1",
+      "dueDate": "2026-11-02",
+      "labels": [
+        "infra",
+        "blocked"
+      ],
+      "commentCount": 3,
+      "hasAttachment": false,
+      "hasPr": false,
+      "checklist": [],
+      "comments": [
+        {
+          "id": "cm5",
+          "authorId": "user-2",
+          "body": "Escalated to platform ops.",
+          "createdAt": "2026-11-03T04:43:14.763Z"
+        }
+      ],
+      "attachments": [],
+      "updatedAt": "2026-11-03T04:43:14.764Z"
+    },
+    {
+      "id": "task-6",
+      "key": "CVH-101",
+      "title": "Complete audit log export schema",
+      "description": "Finalize export schema for audit log downloads.",
+      "projectId": "proj-1",
+      "status": "done",
+      "priority": "medium",
+      "assigneeId": "user-2",
+      "reporterId": "user-1",
+      "dueDate": "2026-11-01",
+      "labels": [
+        "audit"
+      ],
+      "commentCount": 3,
+      "hasAttachment": false,
+      "hasPr": true,
+      "checklist": [
+        {
+          "id": "c7",
+          "label": "Schema draft",
+          "done": true
+        },
+        {
+          "id": "c8",
+          "label": "Review sign-off",
+          "done": true
+        }
+      ],
+      "comments": [],
+      "attachments": [],
+      "gitBranch": "feature/cvh-101-audit-export",
+      "pullRequest": {
+        "number": 298,
+        "title": "Audit log export schema",
+        "status": "Merged"
+      },
+      "updatedAt": "2026-11-01T07:13:14.764Z"
+    },
+    {
+      "id": "task-10",
+      "key": "CVH-133",
+      "title": "Refine project overview vault summary card",
+      "description": "Ensure vault summary never shows plaintext values.",
+      "projectId": "proj-1",
+      "status": "todo",
+      "priority": "medium",
+      "assigneeId": "user-1",
+      "reporterId": "user-5",
+      "dueDate": "2026-11-07",
+      "labels": [
+        "frontend",
+        "vault"
+      ],
+      "commentCount": 0,
+      "hasAttachment": false,
+      "hasPr": false,
+      "checklist": [],
+      "comments": [],
+      "attachments": [],
+      "updatedAt": "2026-11-03T06:53:14.764Z"
+    },
+    {
+      "id": "task-2",
+      "key": "PAY-142",
+      "title": "Fix payment webhook retry logic",
+      "description": "Stabilize retry backoff and dead-letter handling for payment webhooks.",
+      "projectId": "proj-2",
+      "status": "in_progress",
+      "priority": "critical",
+      "assigneeId": "user-1",
+      "reporterId": "user-2",
+      "dueDate": "2026-11-03",
+      "labels": [
+        "api",
+        "reliability"
+      ],
+      "commentCount": 2,
+      "hasAttachment": true,
+      "hasPr": true,
+      "checklist": [
+        {
+          "id": "c9",
+          "label": "Reproduce flake",
+          "done": true
+        },
+        {
+          "id": "c10",
+          "label": "Implement jittered backoff",
+          "done": false
+        }
+      ],
+      "comments": [
+        {
+          "id": "cm6",
+          "authorId": "user-2",
+          "body": "Critical for Friday settlement run.",
+          "createdAt": "2026-11-03T06:23:14.764Z"
+        }
+      ],
+      "attachments": [
+        {
+          "id": "a3",
+          "name": "retry-trace.json",
+          "sizeLabel": "84 KB"
+        }
+      ],
+      "gitBranch": "fix/pay-142-webhook-retry",
+      "pullRequest": {
+        "number": 248,
+        "title": "Fix authentication middleware",
+        "status": "Review requested"
+      },
+      "jiraIssue": {
+        "id": "PAY-142",
+        "title": "Webhook retry",
+        "priority": "High",
+        "status": "In Progress",
+        "assigneeName": "Sam Rivera",
+        "labels": [
+          "payments",
+          "reliability"
+        ],
+        "url": "https://worksphere.atlassian.net/browse/PAY-142"
+      },
+      "updatedAt": "2026-11-03T07:03:14.764Z"
+    },
+    {
+      "id": "task-4",
+      "key": "PAY-138",
+      "title": "Resolve API validation edge cases",
+      "description": "Handle malformed payloads without dropping the request silently.",
+      "projectId": "proj-2",
+      "status": "blocked",
+      "priority": "high",
+      "assigneeId": "user-1",
+      "reporterId": "user-4",
+      "dueDate": "2026-11-02",
+      "labels": [
+        "api"
+      ],
+      "commentCount": 1,
+      "hasAttachment": false,
+      "hasPr": false,
+      "checklist": [],
+      "comments": [
+        {
+          "id": "cm7",
+          "authorId": "user-4",
+          "body": "Blocked on contract clarification from partner API.",
+          "createdAt": "2026-11-03T03:03:14.764Z"
+        }
+      ],
+      "attachments": [],
+      "updatedAt": "2026-11-03T03:03:14.764Z"
+    },
+    {
+      "id": "task-5",
+      "key": "IDP-014",
+      "title": "Draft SSO provider matrix",
+      "description": "Compare supported SSO providers for the identity portal.",
+      "projectId": "proj-3",
+      "status": "todo",
+      "priority": "medium",
+      "assigneeId": "user-1",
+      "reporterId": "user-5",
+      "dueDate": "2026-11-06",
+      "labels": [
+        "planning"
+      ],
+      "commentCount": 1,
+      "hasAttachment": false,
+      "hasPr": false,
+      "checklist": [],
+      "comments": [],
+      "attachments": [],
+      "updatedAt": "2026-11-03T01:39:54.764Z"
+    }
+  ],
+  "activity": [
+    {
+      "id": "act-1",
+      "type": "task_completed",
+      "title": "Task completed",
+      "description": "CVH-101 Complete audit log export schema",
+      "projectId": "proj-1",
+      "userId": "user-2",
+      "createdAt": "2026-11-03T06:43:14.764Z"
+    },
+    {
+      "id": "act-2",
+      "type": "pr_created",
+      "title": "PR created",
+      "description": "PR #248 Fix authentication middleware",
+      "projectId": "proj-2",
+      "userId": "user-1",
+      "createdAt": "2026-11-03T06:13:14.764Z"
+    },
+    {
+      "id": "act-3",
+      "type": "document_uploaded",
+      "title": "Document uploaded",
+      "description": "API Documentation.pdf",
+      "projectId": "proj-1",
+      "userId": "user-3",
+      "createdAt": "2026-11-03T05:13:14.764Z"
+    },
+    {
+      "id": "act-4",
+      "type": "announcement",
+      "title": "Announcement posted",
+      "description": "Cutover window scheduled for Friday 18:00 UTC",
+      "projectId": "proj-1",
+      "userId": "user-1",
+      "createdAt": "2026-11-03T04:13:14.764Z"
+    },
+    {
+      "id": "act-5",
+      "type": "vault_updated",
+      "title": "Vault updated",
+      "description": "Production API key rotated (masked)",
+      "projectId": "proj-1",
+      "userId": "user-5",
+      "createdAt": "2026-11-03T03:13:14.764Z"
+    }
+  ],
+  "announcements": [
+    {
+      "id": "ann-1",
+      "title": "Friday HSM cutover",
+      "content": "Maintenance window 18:00–20:00 UTC. Vault reveal will be read-only during the cutover. Confirm your on-call coverage before Friday.",
+      "authorId": "user-1",
+      "audience": "project",
+      "projectId": "proj-1",
+      "priority": "important",
+      "createdAt": "2026-11-03T04:13:14.764Z",
+      "pinned": true,
+      "archived": false,
+      "attachments": [
+        {
+          "id": "aa-1",
+          "name": "cutover-checklist.pdf",
+          "sizeLabel": "220 KB"
+        }
+      ]
+    },
+    {
+      "id": "ann-2",
+      "title": "Sprint 18 goals posted",
+      "content": "Primary goals: finish HSM rotate audit wiring and land local setup guide updates. Please keep board statuses current.",
+      "authorId": "user-2",
+      "audience": "project",
+      "projectId": "proj-1",
+      "priority": "normal",
+      "createdAt": "2026-11-01T07:13:14.764Z",
+      "pinned": false,
+      "archived": false,
+      "attachments": []
+    },
+    {
+      "id": "ann-3",
+      "title": "Partner API freeze window",
+      "content": "Payment partner freezes contract changes next week. Avoid non-critical PAY schema edits until Tuesday.",
+      "authorId": "user-2",
+      "audience": "project",
+      "projectId": "proj-2",
+      "priority": "important",
+      "createdAt": "2026-11-03T06:13:14.764Z",
+      "pinned": true,
+      "archived": false,
+      "attachments": []
+    },
+    {
+      "id": "ann-4",
+      "title": "Office closed Monday",
+      "content": "Organization-wide notice: offices are closed Monday for the holiday. Critical on-call remains active.",
+      "authorId": "user-5",
+      "audience": "organization",
+      "priority": "normal",
+      "createdAt": "2026-11-03T01:13:14.764Z",
+      "pinned": false,
+      "archived": false,
+      "attachments": []
+    },
+    {
+      "id": "ann-5",
+      "title": "Legacy VPN decommission (archived)",
+      "content": "VPN classic endpoints were retired. Use the new edge gateway.",
+      "authorId": "user-5",
+      "audience": "organization",
+      "priority": "normal",
+      "createdAt": "2026-10-14T07:13:14.764Z",
+      "pinned": false,
+      "archived": true,
+      "attachments": []
+    }
+  ],
+  "notifications": [
+    {
+      "id": "notif-1",
+      "userId": "user-1",
+      "type": "task_assigned",
+      "title": "Task assigned",
+      "description": "Jordan Lee assigned you CVH-133 Refine project overview vault summary card",
+      "projectId": "proj-1",
+      "href": "/projects/proj-1/tasks",
+      "read": false,
+      "createdAt": "2026-11-03T07:01:14.769Z"
+    },
+    {
+      "id": "notif-2",
+      "userId": "user-1",
+      "type": "comment",
+      "title": "New comment",
+      "description": "Jordan Lee commented on CVH-128 Wire HSM rotate flow to vault reveal audit",
+      "projectId": "proj-1",
+      "href": "/projects/proj-1/board",
+      "read": false,
+      "createdAt": "2026-11-03T06:28:14.769Z"
+    },
+    {
+      "id": "notif-3",
+      "userId": "user-1",
+      "type": "pr_created",
+      "title": "PR created",
+      "description": "PR #248 Fix authentication middleware · Review requested",
+      "projectId": "proj-2",
+      "href": "/projects/proj-2/integrations",
+      "read": false,
+      "createdAt": "2026-11-03T05:13:14.769Z"
+    },
+    {
+      "id": "notif-4",
+      "userId": "user-1",
+      "type": "announcement",
+      "title": "Project announcement",
+      "description": "Friday HSM cutover: maintenance window 18:00–20:00 UTC",
+      "projectId": "proj-1",
+      "href": "/projects/proj-1/announcements",
+      "read": false,
+      "createdAt": "2026-11-03T04:13:14.769Z"
+    },
+    {
+      "id": "notif-5",
+      "userId": "user-1",
+      "type": "vault_updated",
+      "title": "Vault updated",
+      "description": "Production API Key was rotated (value remains masked)",
+      "projectId": "proj-1",
+      "href": "/projects/proj-1/vault",
+      "read": true,
+      "createdAt": "2026-11-03T02:13:14.769Z"
+    },
+    {
+      "id": "notif-6",
+      "userId": "user-1",
+      "type": "document_uploaded",
+      "title": "Document uploaded",
+      "description": "Sam Rivera uploaded API Documentation.pdf",
+      "projectId": "proj-1",
+      "href": "/projects/proj-1/documents",
+      "read": true,
+      "createdAt": "2026-11-02T23:13:14.769Z"
+    },
+    {
+      "id": "notif-7",
+      "userId": "user-1",
+      "type": "mention",
+      "title": "You were mentioned",
+      "description": "Casey Kim mentioned you in PAY-142 discussion",
+      "projectId": "proj-2",
+      "href": "/projects/proj-2/board",
+      "read": true,
+      "createdAt": "2026-11-02T19:13:14.769Z"
+    },
+    {
+      "id": "notif-8",
+      "userId": "user-1",
+      "type": "task_updated",
+      "title": "Task updated",
+      "description": "PAY-138 moved to Blocked: partner API contract clarification",
+      "projectId": "proj-2",
+      "href": "/projects/proj-2/tasks",
+      "read": true,
+      "createdAt": "2026-11-02T11:13:14.769Z"
+    },
+    {
+      "id": "notif-9",
+      "userId": "user-1",
+      "type": "pr_merged",
+      "title": "PR merged",
+      "description": "PR #298 Audit log export schema was merged",
+      "projectId": "proj-1",
+      "href": "/projects/proj-1/integrations",
+      "read": true,
+      "createdAt": "2026-11-02T01:13:14.769Z"
+    },
+    {
+      "id": "notif-10",
+      "userId": "user-1",
+      "type": "permission_changed",
+      "title": "Permission changed",
+      "description": "Riley Chen granted you vault.reveal on Cloud Vault & HSM",
+      "projectId": "proj-1",
+      "href": "/settings",
+      "read": true,
+      "createdAt": "2026-11-01T07:13:14.769Z"
+    },
+    {
+      "id": "notif-11",
+      "userId": "user-1",
+      "type": "integration_event",
+      "title": "Integration event",
+      "description": "GitHub webhook delivery succeeded for Payment Platform",
+      "projectId": "proj-2",
+      "href": "/projects/proj-2/integrations",
+      "read": true,
+      "createdAt": "2026-10-31T07:13:14.769Z"
+    }
+  ],
+  "documents": [
+    {
+      "id": "doc-1",
+      "projectId": "proj-1",
+      "name": "API Documentation.pdf",
+      "type": "pdf",
+      "sizeLabel": "2.1 MB",
+      "sizeBytes": 2200000,
+      "ownerId": "user-3",
+      "updatedAt": "2026-11-03T05:13:14.765Z",
+      "version": "v1.4",
+      "access": "project",
+      "folder": "Architecture",
+      "pinned": true,
+      "previewText": "Cloud Vault & HSM API reference: authentication, rotate, reveal, and audit endpoints. (Sample preview; not a real file.)"
+    },
+    {
+      "id": "doc-2",
+      "projectId": "proj-1",
+      "name": "Local Setup.md",
+      "type": "text",
+      "sizeLabel": "18 KB",
+      "sizeBytes": 18000,
+      "ownerId": "user-1",
+      "updatedAt": "2026-11-02T07:13:14.765Z",
+      "version": "v2.0",
+      "access": "project",
+      "folder": "Setup",
+      "pinned": true,
+      "previewText": "# Local Setup\n\n1. Install Node 20+\n2. Copy .env.example\n3. Run docker compose up\n\n(Sample preview content.)"
+    },
+    {
+      "id": "doc-3",
+      "projectId": "proj-1",
+      "name": "HSM Cutover Runbook.docx",
+      "type": "docx",
+      "sizeLabel": "540 KB",
+      "sizeBytes": 540000,
+      "ownerId": "user-5",
+      "updatedAt": "2026-10-31T07:13:14.765Z",
+      "version": "v1.1",
+      "access": "restricted",
+      "folder": "Operations",
+      "pinned": false,
+      "previewText": "Runbook for Friday HSM cutover. Includes rollback checklist. (Sample preview.)"
+    },
+    {
+      "id": "doc-4",
+      "projectId": "proj-1",
+      "name": "Capacity Plan.xlsx",
+      "type": "xlsx",
+      "sizeLabel": "310 KB",
+      "sizeBytes": 310000,
+      "ownerId": "user-2",
+      "updatedAt": "2026-10-29T07:13:14.765Z",
+      "version": "v0.9",
+      "access": "project",
+      "folder": "Planning",
+      "pinned": false,
+      "previewText": "Spreadsheet preview is not available."
+    },
+    {
+      "id": "doc-5",
+      "projectId": "proj-1",
+      "name": "architecture-diagram.png",
+      "type": "image",
+      "sizeLabel": "860 KB",
+      "sizeBytes": 860000,
+      "ownerId": "user-4",
+      "updatedAt": "2026-10-30T07:13:14.765Z",
+      "version": "v3",
+      "access": "organization",
+      "folder": "Architecture",
+      "pinned": false,
+      "previewText": "[Image preview placeholder: architecture diagram]"
+    },
+    {
+      "id": "doc-6",
+      "projectId": "proj-1",
+      "name": "docker-compose.vault.yml",
+      "type": "config",
+      "sizeLabel": "4 KB",
+      "sizeBytes": 4000,
+      "ownerId": "user-2",
+      "updatedAt": "2026-11-01T07:13:14.765Z",
+      "version": "v1.0",
+      "access": "project",
+      "folder": "Setup",
+      "pinned": false,
+      "previewText": "services:\n  vault-agent:\n    image: worksphere/vault-agent:demo\n"
+    },
+    {
+      "id": "doc-7",
+      "projectId": "proj-2",
+      "name": "Webhook Retry Spec.pdf",
+      "type": "pdf",
+      "sizeLabel": "980 KB",
+      "sizeBytes": 980000,
+      "ownerId": "user-2",
+      "updatedAt": "2026-11-03T06:13:14.765Z",
+      "version": "v2.2",
+      "access": "project",
+      "folder": "Specs",
+      "pinned": true,
+      "previewText": "Payment Platform webhook retry policy and DLQ handling. (Sample preview.)"
+    },
+    {
+      "id": "doc-8",
+      "projectId": null,
+      "name": "Org Security Guidelines.pdf",
+      "type": "pdf",
+      "sizeLabel": "1.2 MB",
+      "sizeBytes": 1200000,
+      "ownerId": "user-5",
+      "updatedAt": "2026-10-24T07:13:14.765Z",
+      "version": "v5.0",
+      "access": "organization",
+      "folder": "Organization",
+      "pinned": true,
+      "previewText": "Organization-wide security guidelines for WorkSphere teams. (Sample document.)"
+    }
+  ],
+  "setupGuides": {
+    "proj-1": {
+      "projectId": "proj-1",
+      "title": "Cloud Vault & HSM Setup Guide",
+      "currentVersionId": "ver-3",
+      "versions": [
+        {
+          "id": "ver-3",
+          "label": "v1.2",
+          "updatedAt": "2026-11-01T07:13:14.778Z",
+          "authorId": "user-1",
+          "summary": "Added Windows notes and vault agent troubleshooting."
+        },
+        {
+          "id": "ver-2",
+          "label": "v1.1",
+          "updatedAt": "2026-10-26T07:13:14.778Z",
+          "authorId": "user-3",
+          "summary": "Expanded environment variable table."
+        },
+        {
+          "id": "ver-1",
+          "label": "v1.0",
+          "updatedAt": "2026-10-14T07:13:14.778Z",
+          "authorId": "user-2",
+          "summary": "Initial project setup guide."
+        }
+      ],
+      "sections": [
+        {
+          "id": "overview",
+          "title": "Overview",
+          "blocks": [
+            {
+              "id": "ov-h",
+              "kind": "heading",
+              "text": "What this guide covers"
+            },
+            {
+              "id": "ov-p",
+              "kind": "paragraph",
+              "text": "This WorkSphere setup guide walks engineers through running Cloud Vault & HSM locally, configuring environments, and deploying a staging build. Content is project-owned documentation, not production secrets."
+            },
+            {
+              "id": "ov-c",
+              "kind": "callout",
+              "tone": "info",
+              "text": "Vault values (API keys, passwords) belong in Project Vault. Reference variable names here; never paste live credentials into the guide."
+            }
+          ]
+        },
+        {
+          "id": "requirements",
+          "title": "Requirements",
+          "blocks": [
+            {
+              "id": "req-h",
+              "kind": "heading",
+              "text": "Prerequisites"
+            },
+            {
+              "id": "req-l",
+              "kind": "list",
+              "items": [
+                "Node.js 20 LTS or newer",
+                "Docker Desktop 4.x",
+                "pnpm or npm 10+",
+                "Access to the project vault (for env placeholders)",
+                "GitHub read access to the application repository"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "local-setup",
+          "title": "Local Setup",
+          "blocks": [
+            {
+              "id": "ls-h",
+              "kind": "heading",
+              "text": "Clone and bootstrap"
+            },
+            {
+              "id": "ls-cmd",
+              "kind": "command",
+              "text": "git clone git@github.com:worksphere/cloud-vault-hsm.git && cd cloud-vault-hsm"
+            },
+            {
+              "id": "ls-cmd2",
+              "kind": "command",
+              "text": "npm install"
+            },
+            {
+              "id": "ls-p",
+              "kind": "paragraph",
+              "text": "Copy the example environment file, then fill values from Project Vault (Development)."
+            },
+            {
+              "id": "ls-cmd3",
+              "kind": "command",
+              "text": "cp .env.example .env.local"
+            }
+          ]
+        },
+        {
+          "id": "environment-variables",
+          "title": "Environment Variables",
+          "blocks": [
+            {
+              "id": "ev-h",
+              "kind": "heading",
+              "text": "Required variables"
+            },
+            {
+              "id": "ev-p",
+              "kind": "paragraph",
+              "text": "Store real values in Vault. Local `.env.local` should reference Development entries only."
+            },
+            {
+              "id": "ev-code",
+              "kind": "code",
+              "language": "bash",
+              "text": "# .env.local (example names only)\nDATABASE_URL=\nAPI_URL=\nJWT_SECRET=\nREDIS_URL=\nVAULT_AGENT_ENDPOINT="
+            },
+            {
+              "id": "ev-call",
+              "kind": "callout",
+              "tone": "warning",
+              "text": "Do not commit `.env.local`. Rotate any value that accidentally lands in git history."
+            }
+          ]
+        },
+        {
+          "id": "installation",
+          "title": "Installation",
+          "blocks": [
+            {
+              "id": "in-h",
+              "kind": "heading",
+              "text": "Install workspace packages"
+            },
+            {
+              "id": "in-cmd",
+              "kind": "command",
+              "text": "npm run bootstrap"
+            },
+            {
+              "id": "in-p",
+              "kind": "paragraph",
+              "text": "This installs frontend, API, and shared package dependencies for the monorepo."
+            }
+          ]
+        },
+        {
+          "id": "database",
+          "title": "Database",
+          "blocks": [
+            {
+              "id": "db-h",
+              "kind": "heading",
+              "text": "Start Postgres locally"
+            },
+            {
+              "id": "db-cmd",
+              "kind": "command",
+              "text": "docker compose up -d postgres redis"
+            },
+            {
+              "id": "db-cmd2",
+              "kind": "command",
+              "text": "npm run db:migrate && npm run db:seed"
+            },
+            {
+              "id": "db-code",
+              "kind": "code",
+              "language": "sql",
+              "text": "-- Verify migrations\nSELECT version FROM schema_migrations ORDER BY version DESC LIMIT 5;"
+            }
+          ]
+        },
+        {
+          "id": "backend",
+          "title": "Backend",
+          "blocks": [
+            {
+              "id": "be-h",
+              "kind": "heading",
+              "text": "API server"
+            },
+            {
+              "id": "be-cmd",
+              "kind": "command",
+              "text": "npm run dev:api"
+            },
+            {
+              "id": "be-p",
+              "kind": "paragraph",
+              "text": "Default API listens on http://localhost:4000. Health check: GET /healthz."
+            }
+          ]
+        },
+        {
+          "id": "frontend",
+          "title": "Frontend",
+          "blocks": [
+            {
+              "id": "fe-h",
+              "kind": "heading",
+              "text": "WorkSphere UI"
+            },
+            {
+              "id": "fe-cmd",
+              "kind": "command",
+              "text": "cd frontend && npm run dev"
+            },
+            {
+              "id": "fe-p",
+              "kind": "paragraph",
+              "text": "Open http://localhost:3000 and sign in with your organization account."
+            }
+          ]
+        },
+        {
+          "id": "running-project",
+          "title": "Running Project",
+          "blocks": [
+            {
+              "id": "rp-h",
+              "kind": "heading",
+              "text": "All services"
+            },
+            {
+              "id": "rp-cmd",
+              "kind": "command",
+              "text": "npm run dev:all"
+            },
+            {
+              "id": "rp-l",
+              "kind": "list",
+              "items": [
+                "API: http://localhost:4000",
+                "Web: http://localhost:3000",
+                "Mailhog (if enabled): http://localhost:8025"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "deployment",
+          "title": "Deployment",
+          "blocks": [
+            {
+              "id": "dp-h",
+              "kind": "heading",
+              "text": "Staging deploy"
+            },
+            {
+              "id": "dp-p",
+              "kind": "paragraph",
+              "text": "Staging deploys are triggered from the main branch via CI. Production requires dual approval."
+            },
+            {
+              "id": "dp-cmd",
+              "kind": "command",
+              "text": "gh workflow run deploy-staging.yml --ref main"
+            }
+          ]
+        },
+        {
+          "id": "troubleshooting",
+          "title": "Troubleshooting",
+          "blocks": [
+            {
+              "id": "ts-h",
+              "kind": "heading",
+              "text": "Common issues"
+            },
+            {
+              "id": "ts-l",
+              "kind": "list",
+              "items": [
+                "Port 3000 in use: stop the other Next.js process or set PORT=3001",
+                "Migration failures: confirm DATABASE_URL points at local Postgres",
+                "Vault agent cannot start: verify Development vault entries exist",
+                "SSO redirect loop: clear cookies for localhost and retry"
+              ]
+            },
+            {
+              "id": "ts-call",
+              "kind": "callout",
+              "tone": "info",
+              "text": "Still blocked? Open a task on the Board and tag the Team Lead."
+            }
+          ]
+        }
+      ]
+    },
+    "proj-2": {
+      "projectId": "proj-2",
+      "title": "Payment Platform Setup Guide",
+      "currentVersionId": "ver-3",
+      "versions": [
+        {
+          "id": "ver-3",
+          "label": "v1.2",
+          "updatedAt": "2026-11-01T07:13:14.778Z",
+          "authorId": "user-1",
+          "summary": "Added Windows notes and vault agent troubleshooting."
+        },
+        {
+          "id": "ver-2",
+          "label": "v1.1",
+          "updatedAt": "2026-10-26T07:13:14.778Z",
+          "authorId": "user-3",
+          "summary": "Expanded environment variable table."
+        },
+        {
+          "id": "ver-1",
+          "label": "v1.0",
+          "updatedAt": "2026-10-14T07:13:14.778Z",
+          "authorId": "user-2",
+          "summary": "Initial project setup guide."
+        }
+      ],
+      "sections": [
+        {
+          "id": "overview",
+          "title": "Overview",
+          "blocks": [
+            {
+              "id": "ov-h",
+              "kind": "heading",
+              "text": "What this guide covers"
+            },
+            {
+              "id": "ov-p",
+              "kind": "paragraph",
+              "text": "This WorkSphere setup guide walks engineers through running Payment Platform locally, configuring environments, and deploying a staging build. Content is project-owned documentation, not production secrets."
+            },
+            {
+              "id": "ov-c",
+              "kind": "callout",
+              "tone": "info",
+              "text": "Vault values (API keys, passwords) belong in Project Vault. Reference variable names here; never paste live credentials into the guide."
+            }
+          ]
+        },
+        {
+          "id": "requirements",
+          "title": "Requirements",
+          "blocks": [
+            {
+              "id": "req-h",
+              "kind": "heading",
+              "text": "Prerequisites"
+            },
+            {
+              "id": "req-l",
+              "kind": "list",
+              "items": [
+                "Node.js 20 LTS or newer",
+                "Docker Desktop 4.x",
+                "pnpm or npm 10+",
+                "Access to the project vault (for env placeholders)",
+                "GitHub read access to the application repository"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "local-setup",
+          "title": "Local Setup",
+          "blocks": [
+            {
+              "id": "ls-h",
+              "kind": "heading",
+              "text": "Clone and bootstrap"
+            },
+            {
+              "id": "ls-cmd",
+              "kind": "command",
+              "text": "git clone git@github.com:worksphere/cloud-vault-hsm.git && cd cloud-vault-hsm"
+            },
+            {
+              "id": "ls-cmd2",
+              "kind": "command",
+              "text": "npm install"
+            },
+            {
+              "id": "ls-p",
+              "kind": "paragraph",
+              "text": "Copy the example environment file, then fill values from Project Vault (Development)."
+            },
+            {
+              "id": "ls-cmd3",
+              "kind": "command",
+              "text": "cp .env.example .env.local"
+            }
+          ]
+        },
+        {
+          "id": "environment-variables",
+          "title": "Environment Variables",
+          "blocks": [
+            {
+              "id": "ev-h",
+              "kind": "heading",
+              "text": "Required variables"
+            },
+            {
+              "id": "ev-p",
+              "kind": "paragraph",
+              "text": "Store real values in Vault. Local `.env.local` should reference Development entries only."
+            },
+            {
+              "id": "ev-code",
+              "kind": "code",
+              "language": "bash",
+              "text": "# .env.local (example names only)\nDATABASE_URL=\nAPI_URL=\nJWT_SECRET=\nREDIS_URL=\nVAULT_AGENT_ENDPOINT="
+            },
+            {
+              "id": "ev-call",
+              "kind": "callout",
+              "tone": "warning",
+              "text": "Do not commit `.env.local`. Rotate any value that accidentally lands in git history."
+            }
+          ]
+        },
+        {
+          "id": "installation",
+          "title": "Installation",
+          "blocks": [
+            {
+              "id": "in-h",
+              "kind": "heading",
+              "text": "Install workspace packages"
+            },
+            {
+              "id": "in-cmd",
+              "kind": "command",
+              "text": "npm run bootstrap"
+            },
+            {
+              "id": "in-p",
+              "kind": "paragraph",
+              "text": "This installs frontend, API, and shared package dependencies for the monorepo."
+            }
+          ]
+        },
+        {
+          "id": "database",
+          "title": "Database",
+          "blocks": [
+            {
+              "id": "db-h",
+              "kind": "heading",
+              "text": "Start Postgres locally"
+            },
+            {
+              "id": "db-cmd",
+              "kind": "command",
+              "text": "docker compose up -d postgres redis"
+            },
+            {
+              "id": "db-cmd2",
+              "kind": "command",
+              "text": "npm run db:migrate && npm run db:seed"
+            },
+            {
+              "id": "db-code",
+              "kind": "code",
+              "language": "sql",
+              "text": "-- Verify migrations\nSELECT version FROM schema_migrations ORDER BY version DESC LIMIT 5;"
+            }
+          ]
+        },
+        {
+          "id": "backend",
+          "title": "Backend",
+          "blocks": [
+            {
+              "id": "be-h",
+              "kind": "heading",
+              "text": "API server"
+            },
+            {
+              "id": "be-cmd",
+              "kind": "command",
+              "text": "npm run dev:api"
+            },
+            {
+              "id": "be-p",
+              "kind": "paragraph",
+              "text": "Default API listens on http://localhost:4000. Health check: GET /healthz."
+            }
+          ]
+        },
+        {
+          "id": "frontend",
+          "title": "Frontend",
+          "blocks": [
+            {
+              "id": "fe-h",
+              "kind": "heading",
+              "text": "WorkSphere UI"
+            },
+            {
+              "id": "fe-cmd",
+              "kind": "command",
+              "text": "cd frontend && npm run dev"
+            },
+            {
+              "id": "fe-p",
+              "kind": "paragraph",
+              "text": "Open http://localhost:3000 and sign in with your organization account."
+            }
+          ]
+        },
+        {
+          "id": "running-project",
+          "title": "Running Project",
+          "blocks": [
+            {
+              "id": "rp-h",
+              "kind": "heading",
+              "text": "All services"
+            },
+            {
+              "id": "rp-cmd",
+              "kind": "command",
+              "text": "npm run dev:all"
+            },
+            {
+              "id": "rp-l",
+              "kind": "list",
+              "items": [
+                "API: http://localhost:4000",
+                "Web: http://localhost:3000",
+                "Mailhog (if enabled): http://localhost:8025"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "deployment",
+          "title": "Deployment",
+          "blocks": [
+            {
+              "id": "dp-h",
+              "kind": "heading",
+              "text": "Staging deploy"
+            },
+            {
+              "id": "dp-p",
+              "kind": "paragraph",
+              "text": "Staging deploys are triggered from the main branch via CI. Production requires dual approval."
+            },
+            {
+              "id": "dp-cmd",
+              "kind": "command",
+              "text": "gh workflow run deploy-staging.yml --ref main"
+            }
+          ]
+        },
+        {
+          "id": "troubleshooting",
+          "title": "Troubleshooting",
+          "blocks": [
+            {
+              "id": "ts-h",
+              "kind": "heading",
+              "text": "Common issues"
+            },
+            {
+              "id": "ts-l",
+              "kind": "list",
+              "items": [
+                "Port 3000 in use: stop the other Next.js process or set PORT=3001",
+                "Migration failures: confirm DATABASE_URL points at local Postgres",
+                "Vault agent cannot start: verify Development vault entries exist",
+                "SSO redirect loop: clear cookies for localhost and retry"
+              ]
+            },
+            {
+              "id": "ts-call",
+              "kind": "callout",
+              "tone": "info",
+              "text": "Still blocked? Open a task on the Board and tag the Team Lead."
+            }
+          ]
+        }
+      ]
+    },
+    "proj-3": {
+      "projectId": "proj-3",
+      "title": "Identity Portal Setup Guide",
+      "currentVersionId": "ver-3",
+      "versions": [
+        {
+          "id": "ver-3",
+          "label": "v1.2",
+          "updatedAt": "2026-11-01T07:13:14.778Z",
+          "authorId": "user-1",
+          "summary": "Added Windows notes and vault agent troubleshooting."
+        },
+        {
+          "id": "ver-2",
+          "label": "v1.1",
+          "updatedAt": "2026-10-26T07:13:14.778Z",
+          "authorId": "user-3",
+          "summary": "Expanded environment variable table."
+        },
+        {
+          "id": "ver-1",
+          "label": "v1.0",
+          "updatedAt": "2026-10-14T07:13:14.778Z",
+          "authorId": "user-2",
+          "summary": "Initial project setup guide."
+        }
+      ],
+      "sections": [
+        {
+          "id": "overview",
+          "title": "Overview",
+          "blocks": [
+            {
+              "id": "ov-h",
+              "kind": "heading",
+              "text": "What this guide covers"
+            },
+            {
+              "id": "ov-p",
+              "kind": "paragraph",
+              "text": "This WorkSphere setup guide walks engineers through running Identity Portal locally, configuring environments, and deploying a staging build. Content is project-owned documentation, not production secrets."
+            },
+            {
+              "id": "ov-c",
+              "kind": "callout",
+              "tone": "info",
+              "text": "Vault values (API keys, passwords) belong in Project Vault. Reference variable names here; never paste live credentials into the guide."
+            }
+          ]
+        },
+        {
+          "id": "requirements",
+          "title": "Requirements",
+          "blocks": [
+            {
+              "id": "req-h",
+              "kind": "heading",
+              "text": "Prerequisites"
+            },
+            {
+              "id": "req-l",
+              "kind": "list",
+              "items": [
+                "Node.js 20 LTS or newer",
+                "Docker Desktop 4.x",
+                "pnpm or npm 10+",
+                "Access to the project vault (for env placeholders)",
+                "GitHub read access to the application repository"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "local-setup",
+          "title": "Local Setup",
+          "blocks": [
+            {
+              "id": "ls-h",
+              "kind": "heading",
+              "text": "Clone and bootstrap"
+            },
+            {
+              "id": "ls-cmd",
+              "kind": "command",
+              "text": "git clone git@github.com:worksphere/cloud-vault-hsm.git && cd cloud-vault-hsm"
+            },
+            {
+              "id": "ls-cmd2",
+              "kind": "command",
+              "text": "npm install"
+            },
+            {
+              "id": "ls-p",
+              "kind": "paragraph",
+              "text": "Copy the example environment file, then fill values from Project Vault (Development)."
+            },
+            {
+              "id": "ls-cmd3",
+              "kind": "command",
+              "text": "cp .env.example .env.local"
+            }
+          ]
+        },
+        {
+          "id": "environment-variables",
+          "title": "Environment Variables",
+          "blocks": [
+            {
+              "id": "ev-h",
+              "kind": "heading",
+              "text": "Required variables"
+            },
+            {
+              "id": "ev-p",
+              "kind": "paragraph",
+              "text": "Store real values in Vault. Local `.env.local` should reference Development entries only."
+            },
+            {
+              "id": "ev-code",
+              "kind": "code",
+              "language": "bash",
+              "text": "# .env.local (example names only)\nDATABASE_URL=\nAPI_URL=\nJWT_SECRET=\nREDIS_URL=\nVAULT_AGENT_ENDPOINT="
+            },
+            {
+              "id": "ev-call",
+              "kind": "callout",
+              "tone": "warning",
+              "text": "Do not commit `.env.local`. Rotate any value that accidentally lands in git history."
+            }
+          ]
+        },
+        {
+          "id": "installation",
+          "title": "Installation",
+          "blocks": [
+            {
+              "id": "in-h",
+              "kind": "heading",
+              "text": "Install workspace packages"
+            },
+            {
+              "id": "in-cmd",
+              "kind": "command",
+              "text": "npm run bootstrap"
+            },
+            {
+              "id": "in-p",
+              "kind": "paragraph",
+              "text": "This installs frontend, API, and shared package dependencies for the monorepo."
+            }
+          ]
+        },
+        {
+          "id": "database",
+          "title": "Database",
+          "blocks": [
+            {
+              "id": "db-h",
+              "kind": "heading",
+              "text": "Start Postgres locally"
+            },
+            {
+              "id": "db-cmd",
+              "kind": "command",
+              "text": "docker compose up -d postgres redis"
+            },
+            {
+              "id": "db-cmd2",
+              "kind": "command",
+              "text": "npm run db:migrate && npm run db:seed"
+            },
+            {
+              "id": "db-code",
+              "kind": "code",
+              "language": "sql",
+              "text": "-- Verify migrations\nSELECT version FROM schema_migrations ORDER BY version DESC LIMIT 5;"
+            }
+          ]
+        },
+        {
+          "id": "backend",
+          "title": "Backend",
+          "blocks": [
+            {
+              "id": "be-h",
+              "kind": "heading",
+              "text": "API server"
+            },
+            {
+              "id": "be-cmd",
+              "kind": "command",
+              "text": "npm run dev:api"
+            },
+            {
+              "id": "be-p",
+              "kind": "paragraph",
+              "text": "Default API listens on http://localhost:4000. Health check: GET /healthz."
+            }
+          ]
+        },
+        {
+          "id": "frontend",
+          "title": "Frontend",
+          "blocks": [
+            {
+              "id": "fe-h",
+              "kind": "heading",
+              "text": "WorkSphere UI"
+            },
+            {
+              "id": "fe-cmd",
+              "kind": "command",
+              "text": "cd frontend && npm run dev"
+            },
+            {
+              "id": "fe-p",
+              "kind": "paragraph",
+              "text": "Open http://localhost:3000 and sign in with your organization account."
+            }
+          ]
+        },
+        {
+          "id": "running-project",
+          "title": "Running Project",
+          "blocks": [
+            {
+              "id": "rp-h",
+              "kind": "heading",
+              "text": "All services"
+            },
+            {
+              "id": "rp-cmd",
+              "kind": "command",
+              "text": "npm run dev:all"
+            },
+            {
+              "id": "rp-l",
+              "kind": "list",
+              "items": [
+                "API: http://localhost:4000",
+                "Web: http://localhost:3000",
+                "Mailhog (if enabled): http://localhost:8025"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "deployment",
+          "title": "Deployment",
+          "blocks": [
+            {
+              "id": "dp-h",
+              "kind": "heading",
+              "text": "Staging deploy"
+            },
+            {
+              "id": "dp-p",
+              "kind": "paragraph",
+              "text": "Staging deploys are triggered from the main branch via CI. Production requires dual approval."
+            },
+            {
+              "id": "dp-cmd",
+              "kind": "command",
+              "text": "gh workflow run deploy-staging.yml --ref main"
+            }
+          ]
+        },
+        {
+          "id": "troubleshooting",
+          "title": "Troubleshooting",
+          "blocks": [
+            {
+              "id": "ts-h",
+              "kind": "heading",
+              "text": "Common issues"
+            },
+            {
+              "id": "ts-l",
+              "kind": "list",
+              "items": [
+                "Port 3000 in use: stop the other Next.js process or set PORT=3001",
+                "Migration failures: confirm DATABASE_URL points at local Postgres",
+                "Vault agent cannot start: verify Development vault entries exist",
+                "SSO redirect loop: clear cookies for localhost and retry"
+              ]
+            },
+            {
+              "id": "ts-call",
+              "kind": "callout",
+              "tone": "info",
+              "text": "Still blocked? Open a task on the Board and tag the Team Lead."
+            }
+          ]
+        }
+      ]
+    },
+    "proj-4": {
+      "projectId": "proj-4",
+      "title": "Observability Hub Setup Guide",
+      "currentVersionId": "ver-3",
+      "versions": [
+        {
+          "id": "ver-3",
+          "label": "v1.2",
+          "updatedAt": "2026-11-01T07:13:14.778Z",
+          "authorId": "user-1",
+          "summary": "Added Windows notes and vault agent troubleshooting."
+        },
+        {
+          "id": "ver-2",
+          "label": "v1.1",
+          "updatedAt": "2026-10-26T07:13:14.778Z",
+          "authorId": "user-3",
+          "summary": "Expanded environment variable table."
+        },
+        {
+          "id": "ver-1",
+          "label": "v1.0",
+          "updatedAt": "2026-10-14T07:13:14.778Z",
+          "authorId": "user-2",
+          "summary": "Initial project setup guide."
+        }
+      ],
+      "sections": [
+        {
+          "id": "overview",
+          "title": "Overview",
+          "blocks": [
+            {
+              "id": "ov-h",
+              "kind": "heading",
+              "text": "What this guide covers"
+            },
+            {
+              "id": "ov-p",
+              "kind": "paragraph",
+              "text": "This WorkSphere setup guide walks engineers through running Observability Hub locally, configuring environments, and deploying a staging build. Content is project-owned documentation, not production secrets."
+            },
+            {
+              "id": "ov-c",
+              "kind": "callout",
+              "tone": "info",
+              "text": "Vault values (API keys, passwords) belong in Project Vault. Reference variable names here; never paste live credentials into the guide."
+            }
+          ]
+        },
+        {
+          "id": "requirements",
+          "title": "Requirements",
+          "blocks": [
+            {
+              "id": "req-h",
+              "kind": "heading",
+              "text": "Prerequisites"
+            },
+            {
+              "id": "req-l",
+              "kind": "list",
+              "items": [
+                "Node.js 20 LTS or newer",
+                "Docker Desktop 4.x",
+                "pnpm or npm 10+",
+                "Access to the project vault (for env placeholders)",
+                "GitHub read access to the application repository"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "local-setup",
+          "title": "Local Setup",
+          "blocks": [
+            {
+              "id": "ls-h",
+              "kind": "heading",
+              "text": "Clone and bootstrap"
+            },
+            {
+              "id": "ls-cmd",
+              "kind": "command",
+              "text": "git clone git@github.com:worksphere/cloud-vault-hsm.git && cd cloud-vault-hsm"
+            },
+            {
+              "id": "ls-cmd2",
+              "kind": "command",
+              "text": "npm install"
+            },
+            {
+              "id": "ls-p",
+              "kind": "paragraph",
+              "text": "Copy the example environment file, then fill values from Project Vault (Development)."
+            },
+            {
+              "id": "ls-cmd3",
+              "kind": "command",
+              "text": "cp .env.example .env.local"
+            }
+          ]
+        },
+        {
+          "id": "environment-variables",
+          "title": "Environment Variables",
+          "blocks": [
+            {
+              "id": "ev-h",
+              "kind": "heading",
+              "text": "Required variables"
+            },
+            {
+              "id": "ev-p",
+              "kind": "paragraph",
+              "text": "Store real values in Vault. Local `.env.local` should reference Development entries only."
+            },
+            {
+              "id": "ev-code",
+              "kind": "code",
+              "language": "bash",
+              "text": "# .env.local (example names only)\nDATABASE_URL=\nAPI_URL=\nJWT_SECRET=\nREDIS_URL=\nVAULT_AGENT_ENDPOINT="
+            },
+            {
+              "id": "ev-call",
+              "kind": "callout",
+              "tone": "warning",
+              "text": "Do not commit `.env.local`. Rotate any value that accidentally lands in git history."
+            }
+          ]
+        },
+        {
+          "id": "installation",
+          "title": "Installation",
+          "blocks": [
+            {
+              "id": "in-h",
+              "kind": "heading",
+              "text": "Install workspace packages"
+            },
+            {
+              "id": "in-cmd",
+              "kind": "command",
+              "text": "npm run bootstrap"
+            },
+            {
+              "id": "in-p",
+              "kind": "paragraph",
+              "text": "This installs frontend, API, and shared package dependencies for the monorepo."
+            }
+          ]
+        },
+        {
+          "id": "database",
+          "title": "Database",
+          "blocks": [
+            {
+              "id": "db-h",
+              "kind": "heading",
+              "text": "Start Postgres locally"
+            },
+            {
+              "id": "db-cmd",
+              "kind": "command",
+              "text": "docker compose up -d postgres redis"
+            },
+            {
+              "id": "db-cmd2",
+              "kind": "command",
+              "text": "npm run db:migrate && npm run db:seed"
+            },
+            {
+              "id": "db-code",
+              "kind": "code",
+              "language": "sql",
+              "text": "-- Verify migrations\nSELECT version FROM schema_migrations ORDER BY version DESC LIMIT 5;"
+            }
+          ]
+        },
+        {
+          "id": "backend",
+          "title": "Backend",
+          "blocks": [
+            {
+              "id": "be-h",
+              "kind": "heading",
+              "text": "API server"
+            },
+            {
+              "id": "be-cmd",
+              "kind": "command",
+              "text": "npm run dev:api"
+            },
+            {
+              "id": "be-p",
+              "kind": "paragraph",
+              "text": "Default API listens on http://localhost:4000. Health check: GET /healthz."
+            }
+          ]
+        },
+        {
+          "id": "frontend",
+          "title": "Frontend",
+          "blocks": [
+            {
+              "id": "fe-h",
+              "kind": "heading",
+              "text": "WorkSphere UI"
+            },
+            {
+              "id": "fe-cmd",
+              "kind": "command",
+              "text": "cd frontend && npm run dev"
+            },
+            {
+              "id": "fe-p",
+              "kind": "paragraph",
+              "text": "Open http://localhost:3000 and sign in with your organization account."
+            }
+          ]
+        },
+        {
+          "id": "running-project",
+          "title": "Running Project",
+          "blocks": [
+            {
+              "id": "rp-h",
+              "kind": "heading",
+              "text": "All services"
+            },
+            {
+              "id": "rp-cmd",
+              "kind": "command",
+              "text": "npm run dev:all"
+            },
+            {
+              "id": "rp-l",
+              "kind": "list",
+              "items": [
+                "API: http://localhost:4000",
+                "Web: http://localhost:3000",
+                "Mailhog (if enabled): http://localhost:8025"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "deployment",
+          "title": "Deployment",
+          "blocks": [
+            {
+              "id": "dp-h",
+              "kind": "heading",
+              "text": "Staging deploy"
+            },
+            {
+              "id": "dp-p",
+              "kind": "paragraph",
+              "text": "Staging deploys are triggered from the main branch via CI. Production requires dual approval."
+            },
+            {
+              "id": "dp-cmd",
+              "kind": "command",
+              "text": "gh workflow run deploy-staging.yml --ref main"
+            }
+          ]
+        },
+        {
+          "id": "troubleshooting",
+          "title": "Troubleshooting",
+          "blocks": [
+            {
+              "id": "ts-h",
+              "kind": "heading",
+              "text": "Common issues"
+            },
+            {
+              "id": "ts-l",
+              "kind": "list",
+              "items": [
+                "Port 3000 in use: stop the other Next.js process or set PORT=3001",
+                "Migration failures: confirm DATABASE_URL points at local Postgres",
+                "Vault agent cannot start: verify Development vault entries exist",
+                "SSO redirect loop: clear cookies for localhost and retry"
+              ]
+            },
+            {
+              "id": "ts-call",
+              "kind": "callout",
+              "tone": "info",
+              "text": "Still blocked? Open a task on the Board and tag the Team Lead."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "vaultItems": [
+    {
+      "id": "vault-1",
+      "projectId": "proj-1",
+      "name": "Production API Key",
+      "type": "api_key",
+      "environment": "production",
+      "ownerId": "user-5",
+      "updatedById": "user-5",
+      "updatedAt": "2026-11-03T05:13:14.780Z",
+      "lastAccessedAt": "2026-11-03T06:13:14.780Z",
+      "pinned": true,
+      "description": "Primary API key for production vault gateway"
+    },
+    {
+      "id": "vault-2",
+      "projectId": "proj-1",
+      "name": "GitHub Token",
+      "type": "token",
+      "environment": "development",
+      "ownerId": "user-1",
+      "updatedById": "user-1",
+      "updatedAt": "2026-11-02T07:13:14.780Z",
+      "lastAccessedAt": "2026-11-01T07:13:14.780Z",
+      "pinned": false
+    },
+    {
+      "id": "vault-3",
+      "projectId": "proj-1",
+      "name": "Staging DB password",
+      "type": "password",
+      "environment": "staging",
+      "ownerId": "user-2",
+      "updatedById": "user-2",
+      "updatedAt": "2026-10-31T07:13:14.780Z",
+      "pinned": false
+    },
+    {
+      "id": "vault-4",
+      "projectId": "proj-1",
+      "name": "DATABASE_URL",
+      "type": "env_var",
+      "environment": "production",
+      "ownerId": "user-5",
+      "updatedById": "user-1",
+      "updatedAt": "2026-10-29T07:13:14.780Z",
+      "pinned": true
+    },
+    {
+      "id": "vault-5",
+      "projectId": "proj-1",
+      "name": "API_URL",
+      "type": "env_var",
+      "environment": "staging",
+      "ownerId": "user-1",
+      "updatedById": "user-1",
+      "updatedAt": "2026-10-30T07:13:14.780Z",
+      "pinned": false
+    },
+    {
+      "id": "vault-6",
+      "projectId": "proj-1",
+      "name": "JWT_SECRET",
+      "type": "env_var",
+      "environment": "development",
+      "ownerId": "user-2",
+      "updatedById": "user-2",
+      "updatedAt": "2026-10-28T07:13:14.780Z",
+      "pinned": false
+    },
+    {
+      "id": "vault-7",
+      "projectId": "proj-1",
+      "name": "REDIS_URL",
+      "type": "env_var",
+      "environment": "production",
+      "ownerId": "user-5",
+      "updatedById": "user-5",
+      "updatedAt": "2026-10-27T07:13:14.780Z",
+      "pinned": false
+    },
+    {
+      "id": "vault-8",
+      "projectId": "proj-1",
+      "name": "Deploy SSH Key",
+      "type": "ssh_key",
+      "environment": "production",
+      "ownerId": "user-5",
+      "updatedById": "user-5",
+      "updatedAt": "2026-10-24T07:13:14.780Z",
+      "pinned": false
+    },
+    {
+      "id": "vault-9",
+      "projectId": "proj-2",
+      "name": "Stripe webhook secret",
+      "type": "api_key",
+      "environment": "staging",
+      "ownerId": "user-2",
+      "updatedById": "user-2",
+      "updatedAt": "2026-11-02T07:13:14.780Z",
+      "pinned": false
+    }
+  ],
+  "commonVaultItems": [
+    {
+      "id": "cvault-1",
+      "name": "AWS Root Account",
+      "type": "credential",
+      "environment": "production",
+      "ownerId": "user-5",
+      "updatedById": "user-5",
+      "updatedAt": "2026-11-03T05:13:14.779Z",
+      "lastAccessedAt": "2026-11-03T06:13:14.779Z",
+      "pinned": true,
+      "description": "Organization-wide cloud root, shared across every project"
+    },
+    {
+      "id": "cvault-2",
+      "name": "StatusPage Admin",
+      "type": "password",
+      "environment": "production",
+      "ownerId": "user-5",
+      "updatedById": "user-1",
+      "updatedAt": "2026-11-02T07:13:14.779Z",
+      "pinned": false,
+      "description": "Public status page administration login"
+    },
+    {
+      "id": "cvault-3",
+      "name": "Slack Admin Token",
+      "type": "token",
+      "environment": "staging",
+      "ownerId": "user-1",
+      "updatedById": "user-1",
+      "updatedAt": "2026-10-31T07:13:14.779Z",
+      "pinned": false
+    }
+  ],
+  "dailySummaryPreview": {
+    "completed": 2,
+    "inProgress": 2,
+    "blocked": 1,
+    "projectsWorkedOn": [
+      "Cloud Vault & HSM",
+      "Payment Platform"
+    ],
+    "items": [
+      {
+        "projectId": "proj-2",
+        "projectName": "Payment Platform",
+        "tasks": [
+          {
+            "key": "PAY-101",
+            "title": "Payment webhook retry / idempotency handler"
+          }
+        ]
+      },
+      {
+        "projectId": "proj-1",
+        "projectName": "Cloud Vault & HSM",
+        "tasks": [
+          {
+            "key": "CVLT-12",
+            "title": "KMS vault key rotation (awaiting staging cert)"
+          }
+        ]
+      },
+      {
+        "projectId": "proj-3",
+        "projectName": "Identity Portal",
+        "tasks": [
+          {
+            "key": "IDP-40",
+            "title": "Resolve schema migration edge cases"
+          }
+        ]
+      }
+    ],
+    "draftSummary": "1. Payment Platform\n   → PAY-101: Payment webhook retry / idempotency handler\n2. Cloud Vault & HSM\n   → CVLT-12: KMS vault key rotation (awaiting staging cert)\n3. Identity Portal\n   → IDP-40: Resolve schema migration edge cases",
+    "syncedLabel": "Auto-synced 4m ago"
+  },
+  "dailySummaries": {},
+  "integrationCatalog": [
+    {
+      "provider": "github",
+      "name": "GitHub",
+      "category": "development",
+      "description": "Link repositories, sync pull requests, branches, commits, and CI status.",
+      "supportsGlobal": true,
+      "supportsProject": true,
+      "phaseReady": true
+    },
+    {
+      "provider": "gitlab",
+      "name": "GitLab",
+      "category": "development",
+      "description": "Connect GitLab projects for merge requests, pipelines, and issues.",
+      "supportsGlobal": true,
+      "supportsProject": true,
+      "phaseReady": true
+    },
+    {
+      "provider": "jira",
+      "name": "Jira",
+      "category": "project_management",
+      "description": "Sync issues and statuses with Jira Cloud projects.",
+      "supportsGlobal": true,
+      "supportsProject": true,
+      "phaseReady": true
+    },
+    {
+      "provider": "miro",
+      "name": "Miro",
+      "category": "design",
+      "description": "Attach design boards to projects for workshops and journeys.",
+      "supportsGlobal": true,
+      "supportsProject": true,
+      "phaseReady": true
+    },
+    {
+      "provider": "slack",
+      "name": "Slack",
+      "category": "communication",
+      "description": "Channel notifications for announcements and task events.",
+      "supportsGlobal": true,
+      "supportsProject": false,
+      "phaseReady": false
+    },
+    {
+      "provider": "google_drive",
+      "name": "Google Drive",
+      "category": "storage",
+      "description": "Link Drive folders for document collaboration.",
+      "supportsGlobal": true,
+      "supportsProject": true,
+      "phaseReady": false
+    }
+  ],
+  "globalConnections": [
+    {
+      "id": "gint-github",
+      "provider": "github",
+      "status": "connected",
+      "accountLabel": "worksphere-org",
+      "connectedAt": "2026-10-22T07:13:14.766Z",
+      "connectedById": "user-5",
+      "lastSyncAt": "2026-11-03T06:43:14.766Z",
+      "isMock": true
+    },
+    {
+      "id": "gint-gitlab",
+      "provider": "gitlab",
+      "status": "available",
+      "isMock": true
+    },
+    {
+      "id": "gint-jira",
+      "provider": "jira",
+      "status": "connected",
+      "accountLabel": "worksphere.atlassian.net",
+      "connectedAt": "2026-10-16T07:13:14.766Z",
+      "connectedById": "user-5",
+      "lastSyncAt": "2026-11-03T06:58:14.766Z",
+      "isMock": true
+    },
+    {
+      "id": "gint-miro",
+      "provider": "miro",
+      "status": "connected",
+      "accountLabel": "worksphere-team",
+      "connectedAt": "2026-10-24T07:13:14.766Z",
+      "connectedById": "user-4",
+      "lastSyncAt": "2026-11-03T06:33:14.766Z",
+      "isMock": true
+    },
+    {
+      "id": "gint-slack",
+      "provider": "slack",
+      "status": "available",
+      "isMock": true
+    },
+    {
+      "id": "gint-drive",
+      "provider": "google_drive",
+      "status": "available",
+      "isMock": true
+    }
+  ],
+  "projectGit": {
+    "proj-1": {
+      "github": {
+        "repository": {
+          "id": "repo-cvh-gh",
+          "projectId": "proj-1",
+          "provider": "github",
+          "fullName": "worksphere/cloud-vault-hsm",
+          "defaultBranch": "main",
+          "url": "https://github.com/worksphere/cloud-vault-hsm",
+          "connectedAt": "2026-10-14T07:13:14.766Z",
+          "connectedById": "user-1",
+          "lastSyncAt": "2026-11-03T06:58:14.766Z",
+          "ciStatus": "pending",
+          "private": true,
+          "isMock": true
+        },
+        "branches": [
+          {
+            "id": "repo-cvh-gh-main",
+            "name": "main",
+            "protected": true,
+            "lastCommitSha": "a3f91c2",
+            "lastCommitMessage": "chore: release prep",
+            "lastCommitAt": "2026-11-03T02:13:14.766Z",
+            "authorName": "Alex Morgan"
+          },
+          {
+            "id": "repo-cvh-gh-develop",
+            "name": "develop",
+            "protected": true,
+            "lastCommitSha": "b8e02d1",
+            "lastCommitMessage": "Merge feature/hsm-audit",
+            "lastCommitAt": "2026-11-03T05:13:14.766Z",
+            "authorName": "Jordan Lee"
+          },
+          {
+            "id": "repo-cvh-gh-feat",
+            "name": "feature/cvh-128-hsm-audit",
+            "protected": false,
+            "lastCommitSha": "c4d11e9",
+            "lastCommitMessage": "Wire HSM rotate audit events",
+            "lastCommitAt": "2026-11-03T06:43:14.766Z",
+            "authorName": "Alex Morgan"
+          },
+          {
+            "id": "repo-cvh-gh-fix",
+            "name": "fix/pay-142-webhook-retry",
+            "protected": false,
+            "lastCommitSha": "d9a77b0",
+            "lastCommitMessage": "Retry transient webhook failures",
+            "lastCommitAt": "2026-11-03T05:13:14.766Z",
+            "authorName": "Sam Rivera"
+          }
+        ],
+        "pullRequests": [
+          {
+            "id": "github-pr-312",
+            "number": 312,
+            "title": "Wire HSM rotate audit events",
+            "status": "review_requested",
+            "authorName": "Alex Morgan",
+            "sourceBranch": "feature/cvh-128-hsm-audit",
+            "targetBranch": "develop",
+            "createdAt": "2026-11-02T07:13:14.766Z",
+            "updatedAt": "2026-11-03T06:43:14.766Z",
+            "url": "https://github.com/worksphere/cloud-vault-hsm/pull/312",
+            "linkedTaskKey": "CVH-128",
+            "ciStatus": "pending",
+            "reviewLabel": "Review requested"
+          },
+          {
+            "id": "github-pr-301",
+            "number": 301,
+            "title": "Export audit trail CSV",
+            "status": "open",
+            "authorName": "Jordan Lee",
+            "sourceBranch": "feature/cvh-101-audit-export",
+            "targetBranch": "develop",
+            "createdAt": "2026-10-31T07:13:14.766Z",
+            "updatedAt": "2026-11-02T23:13:14.766Z",
+            "url": "https://github.com/worksphere/cloud-vault-hsm/pull/301",
+            "linkedTaskKey": "CVH-101",
+            "ciStatus": "success"
+          },
+          {
+            "id": "github-pr-288",
+            "number": 288,
+            "title": "Harden vault reveal session TTL",
+            "status": "merged",
+            "authorName": "Riley Chen",
+            "sourceBranch": "feature/vault-ttl",
+            "targetBranch": "main",
+            "createdAt": "2026-10-24T07:13:14.766Z",
+            "updatedAt": "2026-10-27T07:13:14.766Z",
+            "url": "https://github.com/worksphere/cloud-vault-hsm/pull/288",
+            "ciStatus": "success"
+          }
+        ],
+        "commits": [
+          {
+            "id": "github-c1",
+            "sha": "c4d11e9",
+            "message": "Wire HSM rotate audit events",
+            "authorName": "Alex Morgan",
+            "committedAt": "2026-11-03T06:43:14.766Z",
+            "branch": "feature/cvh-128-hsm-audit",
+            "url": "https://github.com/worksphere/cloud-vault-hsm/commit/c4d11e9"
+          },
+          {
+            "id": "github-c2",
+            "sha": "b8e02d1",
+            "message": "Merge feature/hsm-audit",
+            "authorName": "Jordan Lee",
+            "committedAt": "2026-11-03T05:13:14.766Z",
+            "branch": "develop",
+            "url": "https://github.com/worksphere/cloud-vault-hsm/commit/b8e02d1"
+          },
+          {
+            "id": "github-c3",
+            "sha": "a3f91c2",
+            "message": "chore: release prep",
+            "authorName": "Alex Morgan",
+            "committedAt": "2026-11-03T02:13:14.766Z",
+            "branch": "main",
+            "url": "https://github.com/worksphere/cloud-vault-hsm/commit/a3f91c2"
+          },
+          {
+            "id": "github-c4",
+            "sha": "d9a77b0",
+            "message": "Retry transient webhook failures",
+            "authorName": "Sam Rivera",
+            "committedAt": "2026-11-03T05:13:14.766Z",
+            "branch": "fix/pay-142-webhook-retry",
+            "url": "https://github.com/worksphere/cloud-vault-hsm/commit/d9a77b0"
+          }
+        ],
+        "issues": [
+          {
+            "id": "github-i1",
+            "number": 88,
+            "title": "Document HSM rotate webhook payload",
+            "state": "open",
+            "authorName": "Casey Kim",
+            "labels": [
+              "docs",
+              "security"
+            ],
+            "updatedAt": "2026-11-03T03:13:14.766Z",
+            "url": "https://github.com/worksphere/cloud-vault-hsm/issues/88"
+          },
+          {
+            "id": "github-i2",
+            "number": 76,
+            "title": "Flaky CI on vault unit suite",
+            "state": "open",
+            "authorName": "Jordan Lee",
+            "labels": [
+              "ci",
+              "bug"
+            ],
+            "updatedAt": "2026-11-02T07:13:14.766Z",
+            "url": "https://github.com/worksphere/cloud-vault-hsm/issues/76"
+          },
+          {
+            "id": "github-i3",
+            "number": 54,
+            "title": "Add CODEOWNERS for vault package",
+            "state": "closed",
+            "authorName": "Riley Chen",
+            "labels": [
+              "maintenance"
+            ],
+            "updatedAt": "2026-10-20T07:13:14.766Z",
+            "url": "https://github.com/worksphere/cloud-vault-hsm/issues/54"
+          }
+        ]
+      },
+      "gitlab": {
+        "repository": null,
+        "branches": [],
+        "pullRequests": [],
+        "commits": [],
+        "issues": []
+      }
+    },
+    "proj-2": {
+      "github": {
+        "repository": null,
+        "branches": [],
+        "pullRequests": [],
+        "commits": [],
+        "issues": []
+      },
+      "gitlab": {
+        "repository": {
+          "id": "repo-pay-gl",
+          "projectId": "proj-2",
+          "provider": "gitlab",
+          "fullName": "worksphere/payment-platform",
+          "defaultBranch": "main",
+          "url": "https://gitlab.com/worksphere/payment-platform",
+          "connectedAt": "2026-10-26T07:13:14.767Z",
+          "connectedById": "user-2",
+          "lastSyncAt": "2026-11-03T06:13:14.767Z",
+          "ciStatus": "success",
+          "private": true,
+          "isMock": true
+        },
+        "branches": [
+          {
+            "id": "repo-pay-gl-main",
+            "name": "main",
+            "protected": true,
+            "lastCommitSha": "a3f91c2",
+            "lastCommitMessage": "chore: release prep",
+            "lastCommitAt": "2026-11-03T02:13:14.767Z",
+            "authorName": "Alex Morgan"
+          },
+          {
+            "id": "repo-pay-gl-develop",
+            "name": "develop",
+            "protected": true,
+            "lastCommitSha": "b8e02d1",
+            "lastCommitMessage": "Merge feature/hsm-audit",
+            "lastCommitAt": "2026-11-03T05:13:14.767Z",
+            "authorName": "Jordan Lee"
+          },
+          {
+            "id": "repo-pay-gl-feat",
+            "name": "feature/cvh-128-hsm-audit",
+            "protected": false,
+            "lastCommitSha": "c4d11e9",
+            "lastCommitMessage": "Wire HSM rotate audit events",
+            "lastCommitAt": "2026-11-03T06:43:14.767Z",
+            "authorName": "Alex Morgan"
+          },
+          {
+            "id": "repo-pay-gl-fix",
+            "name": "fix/pay-142-webhook-retry",
+            "protected": false,
+            "lastCommitSha": "d9a77b0",
+            "lastCommitMessage": "Retry transient webhook failures",
+            "lastCommitAt": "2026-11-03T05:13:14.767Z",
+            "authorName": "Sam Rivera"
+          }
+        ],
+        "pullRequests": [
+          {
+            "id": "gitlab-pr-312",
+            "number": 312,
+            "title": "Wire HSM rotate audit events",
+            "status": "review_requested",
+            "authorName": "Alex Morgan",
+            "sourceBranch": "feature/cvh-128-hsm-audit",
+            "targetBranch": "develop",
+            "createdAt": "2026-11-02T07:13:14.767Z",
+            "updatedAt": "2026-11-03T06:43:14.767Z",
+            "url": "https://gitlab.com/worksphere/cloud-vault-hsm/pull/312",
+            "linkedTaskKey": "CVH-128",
+            "ciStatus": "pending",
+            "reviewLabel": "Review requested"
+          },
+          {
+            "id": "gitlab-pr-301",
+            "number": 301,
+            "title": "Export audit trail CSV",
+            "status": "open",
+            "authorName": "Jordan Lee",
+            "sourceBranch": "feature/cvh-101-audit-export",
+            "targetBranch": "develop",
+            "createdAt": "2026-10-31T07:13:14.767Z",
+            "updatedAt": "2026-11-02T23:13:14.767Z",
+            "url": "https://gitlab.com/worksphere/cloud-vault-hsm/pull/301",
+            "linkedTaskKey": "CVH-101",
+            "ciStatus": "success"
+          },
+          {
+            "id": "gitlab-pr-288",
+            "number": 288,
+            "title": "Harden vault reveal session TTL",
+            "status": "merged",
+            "authorName": "Riley Chen",
+            "sourceBranch": "feature/vault-ttl",
+            "targetBranch": "main",
+            "createdAt": "2026-10-24T07:13:14.767Z",
+            "updatedAt": "2026-10-27T07:13:14.767Z",
+            "url": "https://gitlab.com/worksphere/cloud-vault-hsm/pull/288",
+            "ciStatus": "success"
+          }
+        ],
+        "commits": [
+          {
+            "id": "gitlab-c1",
+            "sha": "c4d11e9",
+            "message": "Wire HSM rotate audit events",
+            "authorName": "Alex Morgan",
+            "committedAt": "2026-11-03T06:43:14.767Z",
+            "branch": "feature/cvh-128-hsm-audit",
+            "url": "https://gitlab.com/worksphere/cloud-vault-hsm/commit/c4d11e9"
+          },
+          {
+            "id": "gitlab-c2",
+            "sha": "b8e02d1",
+            "message": "Merge feature/hsm-audit",
+            "authorName": "Jordan Lee",
+            "committedAt": "2026-11-03T05:13:14.767Z",
+            "branch": "develop",
+            "url": "https://gitlab.com/worksphere/cloud-vault-hsm/commit/b8e02d1"
+          },
+          {
+            "id": "gitlab-c3",
+            "sha": "a3f91c2",
+            "message": "chore: release prep",
+            "authorName": "Alex Morgan",
+            "committedAt": "2026-11-03T02:13:14.767Z",
+            "branch": "main",
+            "url": "https://gitlab.com/worksphere/cloud-vault-hsm/commit/a3f91c2"
+          },
+          {
+            "id": "gitlab-c4",
+            "sha": "d9a77b0",
+            "message": "Retry transient webhook failures",
+            "authorName": "Sam Rivera",
+            "committedAt": "2026-11-03T05:13:14.767Z",
+            "branch": "fix/pay-142-webhook-retry",
+            "url": "https://gitlab.com/worksphere/cloud-vault-hsm/commit/d9a77b0"
+          }
+        ],
+        "issues": [
+          {
+            "id": "gitlab-i1",
+            "number": 88,
+            "title": "Document HSM rotate webhook payload",
+            "state": "open",
+            "authorName": "Casey Kim",
+            "labels": [
+              "docs",
+              "security"
+            ],
+            "updatedAt": "2026-11-03T03:13:14.767Z",
+            "url": "https://gitlab.com/worksphere/cloud-vault-hsm/issues/88"
+          },
+          {
+            "id": "gitlab-i2",
+            "number": 76,
+            "title": "Flaky CI on vault unit suite",
+            "state": "open",
+            "authorName": "Jordan Lee",
+            "labels": [
+              "ci",
+              "bug"
+            ],
+            "updatedAt": "2026-11-02T07:13:14.767Z",
+            "url": "https://gitlab.com/worksphere/cloud-vault-hsm/issues/76"
+          },
+          {
+            "id": "gitlab-i3",
+            "number": 54,
+            "title": "Add CODEOWNERS for vault package",
+            "state": "closed",
+            "authorName": "Riley Chen",
+            "labels": [
+              "maintenance"
+            ],
+            "updatedAt": "2026-10-20T07:13:14.767Z",
+            "url": "https://gitlab.com/worksphere/cloud-vault-hsm/issues/54"
+          }
+        ]
+      }
+    },
+    "proj-3": {
+      "github": {
+        "repository": null,
+        "branches": [],
+        "pullRequests": [],
+        "commits": [],
+        "issues": []
+      },
+      "gitlab": {
+        "repository": null,
+        "branches": [],
+        "pullRequests": [],
+        "commits": [],
+        "issues": []
+      }
+    },
+    "proj-4": {
+      "github": {
+        "repository": null,
+        "branches": [],
+        "pullRequests": [],
+        "commits": [],
+        "issues": []
+      },
+      "gitlab": {
+        "repository": null,
+        "branches": [],
+        "pullRequests": [],
+        "commits": [],
+        "issues": []
+      }
+    }
+  },
+  "jiraRemoteProjects": [
+    {
+      "id": "jira-proj-cvh",
+      "key": "CVH",
+      "name": "Cloud Vault & HSM",
+      "url": "https://worksphere.atlassian.net/browse/CVH"
+    },
+    {
+      "id": "jira-proj-pay",
+      "key": "PAY",
+      "name": "Payment Platform",
+      "url": "https://worksphere.atlassian.net/browse/PAY"
+    },
+    {
+      "id": "jira-proj-ops",
+      "key": "OPS",
+      "name": "Platform Operations",
+      "url": "https://worksphere.atlassian.net/browse/OPS"
+    }
+  ],
+  "projectJira": {
+    "proj-1": {
+      "link": {
+        "id": "jlink-1",
+        "projectId": "proj-1",
+        "jiraProjectId": "jira-proj-cvh",
+        "jiraProjectKey": "CVH",
+        "jiraProjectName": "Cloud Vault & HSM",
+        "siteUrl": "https://worksphere.atlassian.net",
+        "connectedAt": "2026-10-19T07:13:14.767Z",
+        "connectedById": "user-1",
+        "lastSyncAt": "2026-11-03T06:53:14.767Z",
+        "isMock": true
+      },
+      "issues": [
+        {
+          "id": "ji-cvh-128",
+          "key": "CVH-128",
+          "title": "HSM rotate audit",
+          "priority": "high",
+          "status": "in_progress",
+          "assigneeName": "Alex Morgan",
+          "labels": [
+            "vault",
+            "security"
+          ],
+          "updatedAt": "2026-11-03T06:43:14.768Z",
+          "url": "https://worksphere.atlassian.net/browse/CVH-128",
+          "linkedTaskId": "task-1",
+          "linkedTaskKey": "CVH-128"
+        },
+        {
+          "id": "ji-cvh-101",
+          "key": "CVH-101",
+          "title": "Export audit trail CSV",
+          "priority": "medium",
+          "status": "in_review",
+          "assigneeName": "Jordan Lee",
+          "labels": [
+            "reports"
+          ],
+          "updatedAt": "2026-11-03T01:13:14.768Z",
+          "url": "https://worksphere.atlassian.net/browse/CVH-101",
+          "linkedTaskId": "task-3",
+          "linkedTaskKey": "CVH-101"
+        },
+        {
+          "id": "ji-cvh-140",
+          "key": "CVH-140",
+          "title": "Rotate staging HSM credentials",
+          "priority": "highest",
+          "status": "blocked",
+          "assigneeName": "Sam Rivera",
+          "labels": [
+            "ops",
+            "security"
+          ],
+          "updatedAt": "2026-11-02T07:13:14.768Z",
+          "url": "https://worksphere.atlassian.net/browse/CVH-140"
+        },
+        {
+          "id": "ji-cvh-95",
+          "key": "CVH-95",
+          "title": "Vault list empty-state copy",
+          "priority": "low",
+          "status": "done",
+          "assigneeName": "Casey Kim",
+          "labels": [
+            "ux"
+          ],
+          "updatedAt": "2026-10-30T07:13:14.768Z",
+          "url": "https://worksphere.atlassian.net/browse/CVH-95"
+        },
+        {
+          "id": "ji-cvh-150",
+          "key": "CVH-150",
+          "title": "Document reveal session TTL",
+          "priority": "medium",
+          "status": "to_do",
+          "assigneeName": "Unassigned",
+          "labels": [
+            "docs"
+          ],
+          "updatedAt": "2026-11-02T19:13:14.768Z",
+          "url": "https://worksphere.atlassian.net/browse/CVH-150"
+        }
+      ]
+    },
+    "proj-2": {
+      "link": {
+        "id": "jlink-2",
+        "projectId": "proj-2",
+        "jiraProjectId": "jira-proj-pay",
+        "jiraProjectKey": "PAY",
+        "jiraProjectName": "Payment Platform",
+        "siteUrl": "https://worksphere.atlassian.net",
+        "connectedAt": "2026-10-28T07:13:14.768Z",
+        "connectedById": "user-2",
+        "lastSyncAt": "2026-11-03T06:13:14.768Z",
+        "isMock": true
+      },
+      "issues": [
+        {
+          "id": "ji-pay-142",
+          "key": "PAY-142",
+          "title": "Webhook retry",
+          "priority": "high",
+          "status": "in_progress",
+          "assigneeName": "Sam Rivera",
+          "labels": [
+            "payments",
+            "reliability"
+          ],
+          "updatedAt": "2026-11-03T05:13:14.768Z",
+          "url": "https://worksphere.atlassian.net/browse/PAY-142",
+          "linkedTaskId": "task-2",
+          "linkedTaskKey": "PAY-142"
+        },
+        {
+          "id": "ji-pay-130",
+          "key": "PAY-130",
+          "title": "Idempotent capture API",
+          "priority": "medium",
+          "status": "to_do",
+          "assigneeName": "Jordan Lee",
+          "labels": [
+            "api"
+          ],
+          "updatedAt": "2026-11-01T07:13:14.768Z",
+          "url": "https://worksphere.atlassian.net/browse/PAY-130"
+        },
+        {
+          "id": "ji-pay-118",
+          "key": "PAY-118",
+          "title": "Settlement report timezone fix",
+          "priority": "low",
+          "status": "done",
+          "assigneeName": "Alex Morgan",
+          "labels": [
+            "reports"
+          ],
+          "updatedAt": "2026-10-25T07:13:14.768Z",
+          "url": "https://worksphere.atlassian.net/browse/PAY-118"
+        }
+      ]
+    },
+    "proj-3": {
+      "link": null,
+      "issues": []
+    },
+    "proj-4": {
+      "link": null,
+      "issues": []
+    }
+  },
+  "miroAvailableBoards": [
+    {
+      "id": "miro-avail-1",
+      "name": "HSM Architecture Workshop",
+      "ownerName": "Casey Kim",
+      "ownerId": "user-4",
+      "updatedAt": "2026-11-01T07:13:14.769Z",
+      "url": "https://miro.com/app/board/uXjV-worksphere-hsm/",
+      "description": "Threat model and trust boundaries for vault + HSM."
+    },
+    {
+      "id": "miro-avail-2",
+      "name": "Payment Journey Map",
+      "ownerName": "Sam Rivera",
+      "ownerId": "user-3",
+      "updatedAt": "2026-10-29T07:13:14.769Z",
+      "url": "https://miro.com/app/board/uXjV-worksphere-pay/",
+      "description": "Checkout and webhook failure paths."
+    },
+    {
+      "id": "miro-avail-3",
+      "name": "Q3 Planning Retro",
+      "ownerName": "Alex Morgan",
+      "ownerId": "user-1",
+      "updatedAt": "2026-10-22T07:13:14.769Z",
+      "url": "https://miro.com/app/board/uXjV-worksphere-retro/",
+      "description": "Team retro notes and action items."
+    }
+  ],
+  "projectMiro": {
+    "proj-1": {
+      "boards": [
+        {
+          "id": "miro-proj-1-a",
+          "name": "Cloud Vault UX Flows",
+          "ownerName": "Casey Kim",
+          "ownerId": "user-4",
+          "updatedAt": "2026-11-02T23:13:14.769Z",
+          "url": "https://miro.com/app/board/uXjV-cvh-ux/",
+          "description": "Reveal / rotate / confirm flows for vault."
+        },
+        {
+          "id": "miro-proj-1-b",
+          "name": "HSM Architecture Workshop",
+          "ownerName": "Jordan Lee",
+          "ownerId": "user-2",
+          "updatedAt": "2026-11-02T07:13:14.769Z",
+          "url": "https://miro.com/app/board/uXjV-worksphere-hsm/",
+          "description": "Threat model and trust boundaries for vault + HSM."
+        }
+      ]
+    },
+    "proj-2": {
+      "boards": [
+        {
+          "id": "miro-proj-2-a",
+          "name": "Payment Journey Map",
+          "ownerName": "Sam Rivera",
+          "ownerId": "user-3",
+          "updatedAt": "2026-10-31T07:13:14.769Z",
+          "url": "https://miro.com/app/board/uXjV-worksphere-pay/",
+          "description": "Checkout and webhook failure paths."
+        }
+      ]
+    },
+    "proj-3": {
+      "boards": []
+    },
+    "proj-4": {
+      "boards": []
+    }
+  },
+  "permissionMatrix": {
+    "admin": {
+      "project.view": "allow",
+      "project.create": "allow",
+      "project.edit": "allow",
+      "project.delete": "allow",
+      "task.view": "allow",
+      "task.create": "allow",
+      "task.assign": "allow",
+      "task.edit": "allow",
+      "task.move": "allow",
+      "task.delete": "allow",
+      "vault.view": "allow",
+      "vault.reveal": "allow",
+      "vault.create": "allow",
+      "vault.edit": "allow",
+      "vault.delete": "allow",
+      "document.view": "allow",
+      "document.upload": "allow",
+      "document.edit": "allow",
+      "document.delete": "allow",
+      "announcement.create": "allow",
+      "announcement.edit": "allow",
+      "announcement.delete": "allow",
+      "integration.view": "allow",
+      "integration.configure": "allow",
+      "integration.manage": "allow",
+      "team.manage": "allow",
+      "role.manage": "allow",
+      "audit.view": "allow",
+      "security.manage": "allow"
+    },
+    "project_manager": {
+      "project.view": "allow",
+      "project.create": "allow",
+      "project.edit": "allow",
+      "project.delete": "allow",
+      "task.view": "allow",
+      "task.create": "allow",
+      "task.assign": "allow",
+      "task.edit": "allow",
+      "task.move": "allow",
+      "task.delete": "allow",
+      "vault.view": "allow",
+      "vault.reveal": "allow",
+      "vault.create": "allow",
+      "vault.edit": "allow",
+      "vault.delete": "allow",
+      "document.view": "allow",
+      "document.upload": "allow",
+      "document.edit": "allow",
+      "document.delete": "allow",
+      "announcement.create": "allow",
+      "announcement.edit": "allow",
+      "announcement.delete": "allow",
+      "integration.view": "allow",
+      "integration.configure": "allow",
+      "integration.manage": "allow",
+      "team.manage": "allow",
+      "role.manage": "deny",
+      "audit.view": "allow",
+      "security.manage": "deny"
+    },
+    "team_lead": {
+      "project.view": "allow",
+      "project.create": "deny",
+      "project.edit": "allow",
+      "project.delete": "deny",
+      "task.view": "allow",
+      "task.create": "allow",
+      "task.assign": "allow",
+      "task.edit": "allow",
+      "task.move": "allow",
+      "task.delete": "allow",
+      "vault.view": "allow",
+      "vault.reveal": "allow",
+      "vault.create": "deny",
+      "vault.edit": "deny",
+      "vault.delete": "deny",
+      "document.view": "allow",
+      "document.upload": "allow",
+      "document.edit": "allow",
+      "document.delete": "deny",
+      "announcement.create": "allow",
+      "announcement.edit": "allow",
+      "announcement.delete": "deny",
+      "integration.view": "allow",
+      "integration.configure": "allow",
+      "integration.manage": "deny",
+      "team.manage": "deny",
+      "role.manage": "deny",
+      "audit.view": "deny",
+      "security.manage": "deny"
+    },
+    "developer": {
+      "project.view": "allow",
+      "project.create": "deny",
+      "project.edit": "deny",
+      "project.delete": "deny",
+      "task.view": "allow",
+      "task.create": "allow",
+      "task.assign": "deny",
+      "task.edit": "allow",
+      "task.move": "allow",
+      "task.delete": "deny",
+      "vault.view": "allow",
+      "vault.reveal": "deny",
+      "vault.create": "deny",
+      "vault.edit": "deny",
+      "vault.delete": "deny",
+      "document.view": "allow",
+      "document.upload": "allow",
+      "document.edit": "deny",
+      "document.delete": "deny",
+      "announcement.create": "deny",
+      "announcement.edit": "deny",
+      "announcement.delete": "deny",
+      "integration.view": "allow",
+      "integration.configure": "deny",
+      "integration.manage": "deny",
+      "team.manage": "deny",
+      "role.manage": "deny",
+      "audit.view": "deny",
+      "security.manage": "deny"
+    },
+    "designer": {
+      "project.view": "allow",
+      "project.create": "deny",
+      "project.edit": "deny",
+      "project.delete": "deny",
+      "task.view": "allow",
+      "task.create": "allow",
+      "task.assign": "deny",
+      "task.edit": "allow",
+      "task.move": "allow",
+      "task.delete": "deny",
+      "vault.view": "deny",
+      "vault.reveal": "deny",
+      "vault.create": "deny",
+      "vault.edit": "deny",
+      "vault.delete": "deny",
+      "document.view": "allow",
+      "document.upload": "allow",
+      "document.edit": "allow",
+      "document.delete": "deny",
+      "announcement.create": "deny",
+      "announcement.edit": "deny",
+      "announcement.delete": "deny",
+      "integration.view": "allow",
+      "integration.configure": "deny",
+      "integration.manage": "deny",
+      "team.manage": "deny",
+      "role.manage": "deny",
+      "audit.view": "deny",
+      "security.manage": "deny"
+    },
+    "qa": {
+      "project.view": "allow",
+      "project.create": "deny",
+      "project.edit": "deny",
+      "project.delete": "deny",
+      "task.view": "allow",
+      "task.create": "allow",
+      "task.assign": "deny",
+      "task.edit": "allow",
+      "task.move": "allow",
+      "task.delete": "deny",
+      "vault.view": "deny",
+      "vault.reveal": "deny",
+      "vault.create": "deny",
+      "vault.edit": "deny",
+      "vault.delete": "deny",
+      "document.view": "allow",
+      "document.upload": "deny",
+      "document.edit": "deny",
+      "document.delete": "deny",
+      "announcement.create": "deny",
+      "announcement.edit": "deny",
+      "announcement.delete": "deny",
+      "integration.view": "allow",
+      "integration.configure": "deny",
+      "integration.manage": "deny",
+      "team.manage": "deny",
+      "role.manage": "deny",
+      "audit.view": "deny",
+      "security.manage": "deny"
+    },
+    "viewer": {
+      "project.view": "allow",
+      "project.create": "deny",
+      "project.edit": "deny",
+      "project.delete": "deny",
+      "task.view": "allow",
+      "task.create": "deny",
+      "task.assign": "deny",
+      "task.edit": "deny",
+      "task.move": "deny",
+      "task.delete": "deny",
+      "vault.view": "deny",
+      "vault.reveal": "deny",
+      "vault.create": "deny",
+      "vault.edit": "deny",
+      "vault.delete": "deny",
+      "document.view": "allow",
+      "document.upload": "deny",
+      "document.edit": "deny",
+      "document.delete": "deny",
+      "announcement.create": "deny",
+      "announcement.edit": "deny",
+      "announcement.delete": "deny",
+      "integration.view": "allow",
+      "integration.configure": "deny",
+      "integration.manage": "deny",
+      "team.manage": "deny",
+      "role.manage": "deny",
+      "audit.view": "deny",
+      "security.manage": "deny"
+    },
+    "custom_security_auditor": {
+      "project.view": "allow",
+      "project.create": "deny",
+      "project.edit": "deny",
+      "project.delete": "deny",
+      "task.view": "allow",
+      "task.create": "deny",
+      "task.assign": "deny",
+      "task.edit": "deny",
+      "task.move": "deny",
+      "task.delete": "deny",
+      "vault.view": "allow",
+      "vault.reveal": "allow",
+      "vault.create": "deny",
+      "vault.edit": "deny",
+      "vault.delete": "deny",
+      "document.view": "allow",
+      "document.upload": "deny",
+      "document.edit": "deny",
+      "document.delete": "deny",
+      "announcement.create": "deny",
+      "announcement.edit": "deny",
+      "announcement.delete": "deny",
+      "integration.view": "allow",
+      "integration.configure": "deny",
+      "integration.manage": "deny",
+      "team.manage": "deny",
+      "role.manage": "deny",
+      "audit.view": "allow",
+      "security.manage": "deny"
+    }
+  },
+  "projectRoleAssignments": [
+    {
+      "projectId": "proj-1",
+      "userId": "user-1",
+      "roleId": "project_manager"
+    },
+    {
+      "projectId": "proj-1",
+      "userId": "user-2",
+      "roleId": "team_lead"
+    },
+    {
+      "projectId": "proj-1",
+      "userId": "user-3",
+      "roleId": "developer",
+      "overrides": {
+        "vault.reveal": "deny"
+      }
+    },
+    {
+      "projectId": "proj-1",
+      "userId": "user-5",
+      "roleId": "admin"
+    },
+    {
+      "projectId": "proj-2",
+      "userId": "user-1",
+      "roleId": "project_manager"
+    },
+    {
+      "projectId": "proj-2",
+      "userId": "user-2",
+      "roleId": "team_lead"
+    },
+    {
+      "projectId": "proj-2",
+      "userId": "user-4",
+      "roleId": "designer"
+    }
+  ],
+  "auditLogs": [
+    {
+      "id": "aud-1",
+      "timestamp": "2026-11-03T07:01:14.761Z",
+      "userId": "user-1",
+      "action": "vault.updated",
+      "summary": "User updated vault item",
+      "resourceType": "vault",
+      "resourceId": "vault-1",
+      "resourceLabel": "HSM_ROTATE_TOKEN",
+      "projectId": "proj-1",
+      "metadata": {
+        "environment": "staging"
+      }
+    },
+    {
+      "id": "aud-2",
+      "timestamp": "2026-11-03T06:38:14.761Z",
+      "userId": "user-2",
+      "action": "task.moved",
+      "summary": "User moved task",
+      "resourceType": "task",
+      "resourceId": "task-1",
+      "resourceLabel": "CVH-128 Wire HSM rotate flow",
+      "projectId": "proj-1",
+      "metadata": {
+        "from": "todo",
+        "to": "in_progress"
+      }
+    },
+    {
+      "id": "aud-3",
+      "timestamp": "2026-11-03T05:13:14.761Z",
+      "userId": "user-5",
+      "action": "permission.changed",
+      "summary": "Admin changed permission",
+      "resourceType": "role",
+      "resourceId": "team_lead",
+      "resourceLabel": "Team Lead · vault.reveal",
+      "metadata": {
+        "grant": "allow"
+      }
+    },
+    {
+      "id": "aud-4",
+      "timestamp": "2026-11-03T04:13:14.761Z",
+      "userId": "user-1",
+      "action": "vault.revealed",
+      "summary": "User revealed vault item",
+      "resourceType": "vault",
+      "resourceId": "vault-2",
+      "resourceLabel": "STAGING_API_KEY",
+      "projectId": "proj-1"
+    },
+    {
+      "id": "aud-5",
+      "timestamp": "2026-11-03T02:13:14.761Z",
+      "userId": "user-3",
+      "action": "document.uploaded",
+      "summary": "User uploaded document",
+      "resourceType": "document",
+      "resourceId": "doc-1",
+      "resourceLabel": "API Documentation.pdf",
+      "projectId": "proj-1"
+    },
+    {
+      "id": "aud-6",
+      "timestamp": "2026-11-02T23:13:14.761Z",
+      "userId": "user-1",
+      "action": "announcement.created",
+      "summary": "User created announcement",
+      "resourceType": "announcement",
+      "resourceId": "ann-1",
+      "resourceLabel": "Sprint 14 kickoff",
+      "projectId": "proj-1"
+    },
+    {
+      "id": "aud-7",
+      "timestamp": "2026-11-02T19:13:14.761Z",
+      "userId": "user-5",
+      "action": "integration.connected",
+      "summary": "Admin connected integration",
+      "resourceType": "integration",
+      "resourceId": "github",
+      "resourceLabel": "GitHub · worksphere-org"
+    },
+    {
+      "id": "aud-8",
+      "timestamp": "2026-11-02T11:13:14.761Z",
+      "userId": "user-2",
+      "action": "role.assigned",
+      "summary": "User assigned project role",
+      "resourceType": "role",
+      "resourceId": "designer",
+      "resourceLabel": "Casey Kim → Designer",
+      "projectId": "proj-2"
+    },
+    {
+      "id": "aud-9",
+      "timestamp": "2026-11-02T03:13:14.761Z",
+      "userId": "user-3",
+      "action": "task.updated",
+      "summary": "User updated task",
+      "resourceType": "task",
+      "resourceId": "task-2",
+      "resourceLabel": "PAY-142 Webhook retry",
+      "projectId": "proj-2",
+      "metadata": {
+        "field": "priority",
+        "value": "high"
+      }
+    },
+    {
+      "id": "aud-10",
+      "timestamp": "2026-11-01T19:13:14.761Z",
+      "userId": "user-4",
+      "action": "member.added",
+      "summary": "User added project member",
+      "resourceType": "member",
+      "resourceId": "user-4",
+      "resourceLabel": "Casey Kim",
+      "projectId": "proj-2"
+    },
+    {
+      "id": "aud-11",
+      "timestamp": "2026-11-01T07:13:14.761Z",
+      "userId": "user-1",
+      "action": "project.updated",
+      "summary": "User updated project",
+      "resourceType": "project",
+      "resourceId": "proj-1",
+      "resourceLabel": "Cloud Vault & HSM",
+      "projectId": "proj-1",
+      "metadata": {
+        "field": "targetDate"
+      }
+    },
+    {
+      "id": "aud-12",
+      "timestamp": "2026-10-31T07:13:14.761Z",
+      "userId": "user-5",
+      "action": "settings.updated",
+      "summary": "Admin updated organization settings",
+      "resourceType": "settings",
+      "resourceLabel": "Organization · general"
+    },
+    {
+      "id": "aud-13",
+      "timestamp": "2026-10-30T07:13:14.761Z",
+      "userId": "user-1",
+      "action": "login.success",
+      "summary": "User signed in",
+      "resourceType": "session",
+      "resourceLabel": "alex.morgan@worksphere.io"
+    },
+    {
+      "id": "aud-14",
+      "timestamp": "2026-10-29T07:13:14.761Z",
+      "userId": "user-2",
+      "action": "task.created",
+      "summary": "User created task",
+      "resourceType": "task",
+      "resourceId": "task-7",
+      "resourceLabel": "CVH-130 Vault category filters",
+      "projectId": "proj-1"
+    },
+    {
+      "id": "aud-15",
+      "timestamp": "2026-10-28T07:13:14.761Z",
+      "userId": "user-5",
+      "action": "integration.disconnected",
+      "summary": "Admin disconnected integration",
+      "resourceType": "integration",
+      "resourceId": "gitlab",
+      "resourceLabel": "GitLab",
+      "projectId": "proj-2"
+    },
+    {
+      "id": "aud-16",
+      "timestamp": "2026-10-26T07:13:14.761Z",
+      "userId": "user-1",
+      "action": "document.deleted",
+      "summary": "User deleted document",
+      "resourceType": "document",
+      "resourceLabel": "legacy-vpn-runbook.md",
+      "projectId": "proj-1"
+    },
+    {
+      "id": "aud-17",
+      "timestamp": "2026-10-24T07:13:14.761Z",
+      "userId": "user-5",
+      "action": "project.created",
+      "summary": "Admin created project",
+      "resourceType": "project",
+      "resourceId": "proj-3",
+      "resourceLabel": "Customer Portal Redesign",
+      "projectId": "proj-3"
+    }
+  ],
+  "orgSecuritySettings": {
+    "passwordMinLength": 12,
+    "passwordRequireUppercase": true,
+    "passwordRequireNumber": true,
+    "passwordRequireSymbol": true,
+    "passwordExpiryDays": 90,
+    "mfaPolicy": "optional",
+    "sessionTimeoutMinutes": 480,
+    "idleLockMinutes": 30,
+    "maxSessionsPerUser": 5,
+    "ssoProvider": "Okta (WorkSphere)",
+    "ssoStatus": "configured",
+    "ipAllowlistEnabled": false,
+    "ipAllowlist": [
+      "203.0.113.0/24",
+      "198.51.100.10"
+    ],
+    "vaultRevealRequiresConfirm": true,
+    "vaultRevealAutoHideSeconds": 10,
+    "loginAlertEmail": true,
+    "updatedAt": "2026-11-01T07:13:14.777Z",
+    "updatedById": "user-5"
+  },
+  "userSessions": [
+    {
+      "id": "sess-1",
+      "userId": "user-1",
+      "deviceLabel": "Windows · Desktop",
+      "browser": "Chrome 131",
+      "location": "Bengaluru, IN",
+      "ipMasked": "203.0.113.***",
+      "lastActiveAt": "2026-11-03T07:13:14.777Z",
+      "createdAt": "2026-10-31T07:13:14.777Z",
+      "current": true
+    },
+    {
+      "id": "sess-2",
+      "userId": "user-1",
+      "deviceLabel": "macOS · Laptop",
+      "browser": "Safari 18",
+      "location": "Bengaluru, IN",
+      "ipMasked": "203.0.113.***",
+      "lastActiveAt": "2026-11-03T01:13:14.777Z",
+      "createdAt": "2026-10-24T07:13:14.777Z",
+      "current": false
+    },
+    {
+      "id": "sess-3",
+      "userId": "user-1",
+      "deviceLabel": "iOS · iPhone",
+      "browser": "Mobile Safari",
+      "location": "Mumbai, IN",
+      "ipMasked": "198.51.100.***",
+      "lastActiveAt": "2026-11-01T07:13:14.777Z",
+      "createdAt": "2026-10-20T07:13:14.777Z",
+      "current": false
+    }
+  ],
+  "connectedAccounts": [
+    {
+      "id": "ca-1",
+      "userId": "user-1",
+      "provider": "google",
+      "label": "Google Workspace",
+      "email": "alex.morgan@worksphere.io",
+      "connectedAt": "2026-09-24T07:13:14.777Z",
+      "status": "connected"
+    },
+    {
+      "id": "ca-2",
+      "userId": "user-1",
+      "provider": "github",
+      "label": "GitHub",
+      "email": "alex-morgan",
+      "connectedAt": "2026-10-14T07:13:14.777Z",
+      "status": "connected"
+    },
+    {
+      "id": "ca-3",
+      "userId": "user-1",
+      "provider": "okta",
+      "label": "Okta SSO",
+      "connectedAt": "2026-10-22T07:13:14.777Z",
+      "status": "expired"
+    }
+  ],
+  "userSecurityProfiles": {
+    "user-1": {
+      "userId": "user-1",
+      "mfaEnabled": true,
+      "mfaMethod": "authenticator",
+      "passwordLastChangedAt": "2026-09-19T07:13:14.777Z",
+      "recoveryCodesRemaining": 6
+    }
+  },
+  "enums": {
+    "documentAccess": [
+      "project",
+      "restricted",
+      "organization"
+    ],
+    "documentTypes": [
+      "pdf",
+      "docx",
+      "xlsx",
+      "image",
+      "text",
+      "config",
+      "other"
+    ]
+  }
+}

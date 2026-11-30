@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=JetBrains+Mono:wght@100..900&display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      "colors": {
+        "on-secondary-fixed-variant": "#3f465c",
+        "surface-bright": "#f8f9ff",
+        "on-primary-fixed": "#0f0069",
+        "on-primary-container": "#dad7ff",
+        "tertiary-fixed": "#eaddff",
+        "on-tertiary-fixed-variant": "#5a00c6",
+        "surface-container-high": "#dce9ff",
+        "on-secondary-container": "#5c647a",
+        "surface-container": "#e5eeff",
+        "tertiary-fixed-dim": "#d2bbff",
+        "on-surface": "#0b1c30",
+        "on-primary-fixed-variant": "#3323cc",
+        "outline": "#777587",
+        "surface-variant": "#d3e4fe",
+        "error": "#ba1a1a",
+        "background": "#f8f9ff",
+        "surface": "#f8f9ff",
+        "primary-fixed-dim": "#c3c0ff",
+        "secondary-fixed": "#dae2fd",
+        "inverse-surface": "#213145",
+        "outline-variant": "#c7c4d8",
+        "on-tertiary-container": "#e4d4ff",
+        "secondary-container": "#dae2fd",
+        "tertiary-container": "#7531e6",
+        "on-error": "#ffffff",
+        "primary": "#3525cd",
+        "inverse-on-surface": "#eaf1ff",
+        "on-background": "#0b1c30",
+        "on-primary": "#ffffff",
+        "surface-container-low": "#eff4ff",
+        "surface-container-lowest": "#ffffff",
+        "on-tertiary-fixed": "#25005a",
+        "primary-fixed": "#e2dfff",
+        "on-tertiary": "#ffffff",
+        "surface-tint": "#4d44e3",
+        "primary-container": "#4f46e5",
+        "on-secondary": "#ffffff",
+        "tertiary": "#5c00ca",
+        "on-error-container": "#93000a",
+        "secondary": "#565e74",
+        "error-container": "#ffdad6",
+        "on-secondary-fixed": "#131b2e",
+        "secondary-fixed-dim": "#bec6e0",
+        "inverse-primary": "#c3c0ff",
+        "surface-container-highest": "#d3e4fe",
+        "surface-dim": "#cbdbf5",
+        "on-surface-variant": "#464555"
+      },
+      "borderRadius": {
+        "DEFAULT": "0.125rem",
+        "lg": "0.25rem",
+        "xl": "0.5rem",
+        "full": "0.75rem"
+      },
+      "spacing": {
+        "space-xl": "1.5rem",
+        "margin-lg": "2rem",
+        "space-xs": "0.25rem",
+        "gutter": "1rem",
+        "space-md": "0.75rem",
+        "margin": "1rem",
+        "space-2xl": "2rem",
+        "space-sm": "0.5rem",
+        "space-2xs": "0.125rem",
+        "space-lg": "1rem",
+        "gutter-lg": "1.5rem",
+        "margin-md": "1.5rem"
+      },
+      "fontFamily": {
+        "headline-sm": ["Geist"],
+        "headline-xl-mobile": ["Geist"],
+        "headline-lg": ["Geist"],
+        "label-badge": ["Geist"],
+        "body-md-medium": ["Geist"],
+        "label-code": ["JetBrains Mono"],
+        "headline-xl": ["Geist"],
+        "body-sm-medium": ["Geist"],
+        "body-sm": ["Geist"],
+        "body-md": ["Geist"],
+        "caption": ["Geist"]
+      },
+      "fontSize": {
+        "headline-sm": ["16px", {"lineHeight": "22px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+        "headline-xl-mobile": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600"}],
+        "headline-lg": ["22px", {"lineHeight": "28px", "letterSpacing": "-0.015em", "fontWeight": "600"}],
+        "label-badge": ["11px", {"lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+        "body-md-medium": ["14px", {"lineHeight": "20px", "letterSpacing": "-0.005em", "fontWeight": "500"}],
+        "label-code": ["12px", {"lineHeight": "16px", "letterSpacing": "-0.01em", "fontWeight": "500"}],
+        "headline-xl": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+        "body-sm-medium": ["13px", {"lineHeight": "18px", "letterSpacing": "0em", "fontWeight": "500"}],
+        "body-sm": ["13px", {"lineHeight": "18px", "letterSpacing": "0em", "fontWeight": "400"}],
+        "body-md": ["14px", {"lineHeight": "20px", "letterSpacing": "-0.005em", "fontWeight": "400"}],
+        "caption": ["12px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "400"}]
+      }
+    }
+  }
+};</script></head><body class="bg-background font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-60 bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50 flex flex-col justify-between select-none"><div class="flex flex-col"><div class="h-16 px-space-md flex items-center justify-between shadow-[0_1px_4px_rgba(0,0,0,0.02)]"><div class="flex items-center gap-space-sm"><img alt="OpsPulse Platform Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1U4MKDUrNDm6vGl0P8sYhVwh-L9ClowD0bUahzjmXXYQglJnQmaBdIXWb0aBeXnzVeObw-pUa7WVf_IN2rOsBS4nufAhhr1vVk-ZNDJ2-T24Ur4HqhT8a7MqYqKX2OaGBlqXKP_SoIZwuMkJW7pn0_ATVvwKRN39l_HJpcg8jhsRoQWPocK-An1PLWXNWwynfnsbxz3DY3ccQFEGfo-L1i8IUtut2LMijjKoqpFybWc8r9nmpPwygzdBtw4"/><span class="font-headline-sm text-headline-sm text-on-surface tracking-tight">OpsPulse</span></div><button class="p-space-xs rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[18px]">unfold_more</span></button></div><div class="px-space-md py-space-sm"><button class="w-full flex items-center justify-between px-space-sm py-space-xs rounded bg-surface-container-low hover:bg-surface-container transition-colors text-left"><div class="flex items-center gap-space-xs truncate"><span class="material-symbols-outlined text-[16px] text-primary">corporate_fare</span><span class="font-body-sm-medium text-body-sm-medium text-on-surface truncate">Acme Corp Engineering</span></div><span class="material-symbols-outlined text-[16px] text-on-surface-variant">expand_more</span></button></div><nav class="flex flex-col gap-space-2xs px-space-sm py-space-xs" data-active-classes="bg-primary-container text-on-primary font-medium rounded"><a aria-current="page" class="flex items-center gap-space-sm px-space-sm py-space-xs transition-all bg-primary-container text-on-primary font-medium rounded" data-path="dashboard" href="#"><span class="material-symbols-outlined text-[18px]">dashboard</span><span class="font-body-sm-medium text-body-sm-medium">Dashboard</span></a><a class="flex items-center justify-between px-space-sm py-space-xs rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="my-work" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px]">task_alt</span><span class="font-body-sm-medium text-body-sm-medium">My Work</span></div><span class="px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface font-label-badge text-label-badge">4</span></a><a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="projects" href="#"><span class="material-symbols-outlined text-[18px]">view_kanban</span><span class="font-body-sm-medium text-body-sm-medium">Projects</span></a><a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="team" href="#"><span class="material-symbols-outlined text-[18px]">group</span><span class="font-body-sm-medium text-body-sm-medium">Team</span></a><a class="flex items-center justify-between px-space-sm py-space-xs rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="vault" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px]">lock</span><span class="font-body-sm-medium text-body-sm-medium">Secure Vault</span></div><span class="px-1.5 py-0.5 rounded bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-badge text-label-badge uppercase">Encrypted</span></a><a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="documents" href="#"><span class="material-symbols-outlined text-[18px]">description</span><span class="font-body-sm-medium text-body-sm-medium">Documents</span></a><a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="reports" href="#"><span class="material-symbols-outlined text-[18px]">analytics</span><span class="font-body-sm-medium text-body-sm-medium">Reports & Analytics</span></a><a class="flex items-center justify-between px-space-sm py-space-xs rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="integrations" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px]">hub</span><span class="font-body-sm-medium text-body-sm-medium">Integrations</span></div><span class="w-2 h-2 rounded-full bg-primary"></span></a><a class="flex items-center justify-between px-space-sm py-space-xs rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="notifications" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px]">notifications</span><span class="font-body-sm-medium text-body-sm-medium">Notifications</span></div><span class="px-1.5 py-0.5 rounded-full bg-error text-on-error font-label-badge text-label-badge">3</span></a></nav></div><div class="flex flex-col shadow-[0_-1px_4px_rgba(0,0,0,0.02)]"><div class="px-space-sm py-space-xs flex flex-col gap-space-2xs"><a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="help" href="#"><span class="material-symbols-outlined text-[18px]">help</span><span class="font-body-sm-medium text-body-sm-medium">Help & Docs</span></a><a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="settings" href="#"><span class="material-symbols-outlined text-[18px]">settings</span><span class="font-body-sm-medium text-body-sm-medium">Settings</span></a></div><div class="p-space-sm bg-surface-container-lowest flex items-center justify-between"><div class="flex items-center gap-space-sm min-w-0"><img alt="Profile" class="w-8 h-8 rounded-full object-cover shrink-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCPsJAOQGK8ZLP3nOCkumLBM_yx7j7BCzvNmtfW9d0YvFqJ_wqSJ21RT6hnK8QqyiaYT6kQ-dlIlkPyhnvSP15FplpUkuxpOr7Syu6u4_se9e1FAfaGomfTpK4ntQ25ikOEVW-NM2iBEhFCdAcoD8JPQvHvqe_ULAPaVGv7ZfBITVVfjM7Om7TF11RsMfo8rjWNo-JonXHlmcEC2k9hrK9IdilpNF3FG3SrmDX64tSXPUUnGZVCoMIhaA"/><div class="min-w-0 flex flex-col"><span class="font-body-sm-medium text-body-sm-medium text-on-surface truncate">Neel Patel</span><span class="font-caption text-caption text-on-surface-variant truncate">Head of Eng / PM</span></div></div><button class="p-space-2xs rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[16px]">more_vert</span></button></div></div></aside><div class="pl-60 min-h-screen flex flex-col"><header class="fixed top-0 left-60 right-0 h-16 bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 px-space-xl flex items-center justify-between"><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-xs font-body-sm-medium text-body-sm-medium text-on-surface-variant"><span class="hover:text-on-surface cursor-pointer">Workspace</span><span>/</span><span class="text-primary font-body-md-medium text-body-md-medium">Global Ops</span></div><div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-surface-container-low text-on-surface font-label-badge text-label-badge"><span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>LIVE</div></div><div class="flex-1 max-w-md mx-space-xl"><div class="relative flex items-center"><span class="material-symbols-outlined absolute left-2.5 text-[18px] text-on-surface-variant">search</span><input class="w-full h-9 pl-9 pr-14 rounded bg-surface-container-low font-body-sm text-body-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:bg-surface-container-lowest shadow-[0_1px_2px_rgba(0,0,0,0.02)] transition-all" placeholder="Search tasks, specs, vault secrets..." type="text"/><kbd class="absolute right-2 font-label-code text-label-code text-on-surface-variant bg-surface-container-high px-1.5 py-0.5 rounded">⌘K</kbd></div></div><div class="flex items-center gap-space-md"><div class="hidden xl:flex items-center gap-space-xs font-caption text-caption text-on-surface-variant"><span class="w-2 h-2 rounded-full bg-primary"></span><span>All systems normal</span><span class="opacity-40">•</span><span>Git sync 2m ago</span></div><button class="inline-flex items-center gap-space-xs h-8 px-space-md rounded bg-primary-container text-on-primary font-body-sm-medium text-body-sm-medium hover:bg-primary transition-all shadow-[0_1px_2px_rgba(0,0,0,0.05)]"><span class="material-symbols-outlined text-[16px]">add</span><span>Create</span><span class="material-symbols-outlined text-[14px]">expand_more</span></button><div class="flex items-center gap-space-xs"><button class="relative p-space-xs rounded hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-1 right-1 w-2 h-2 rounded-full bg-error"></span></button><button class="p-space-xs rounded hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[20px]">tune</span></button></div><div class="h-5 w-[1px] bg-surface-container-high"></div><div class="flex items-center gap-space-xs"><img alt="Profile" class="w-8 h-8 rounded-full object-cover ring-2 ring-surface-container-high" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCPsJAOQGK8ZLP3nOCkumLBM_yx7j7BCzvNmtfW9d0YvFqJ_wqSJ21RT6hnK8QqyiaYT6kQ-dlIlkPyhnvSP15FplpUkuxpOr7Syu6u4_se9e1FAfaGomfTpK4ntQ25ikOEVW-NM2iBEhFCdAcoD8JPQvHvqe_ULAPaVGv7ZfBITVVfjM7Om7TF11RsMfo8rjWNo-JonXHlmcEC2k9hrK9IdilpNF3FG3SrmDX64tSXPUUnGZVCoMIhaA"/><span class="w-2 h-2 rounded-full bg-primary -ml-2.5 mt-4 ring-2 ring-surface-container-lowest"></span></div></div></header><main class="w-full pt-16 bg-background flex-1 px-space-xl py-space-lg"><div class="flex flex-col w-full gap-space-xl">
+<!-- Top Welcome & Master Action Hub -->
+<section class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md">
+<div class="flex flex-col gap-space-2xs">
+<div class="flex items-center gap-space-xs font-caption text-caption text-secondary">
+<span class="inline-block w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span class="uppercase tracking-wider font-label-badge text-label-badge text-on-surface-variant">Fleet Overview • Live Telemetry</span>
+</div>
+<h1 class="font-headline-xl text-headline-xl text-on-surface tracking-tight">Good morning, Neel.</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Here is what needs your attention today across 8 active projects.</p>
+</div>
+<!-- Actions & Filter Strip -->
+<div class="flex flex-wrap items-center gap-space-xs">
+<div class="inline-flex items-center gap-space-xs px-space-sm h-8 bg-surface-container-low rounded text-on-surface shadow-sm">
+<span class="material-symbols-outlined text-[16px] text-secondary">calendar_today</span>
+<span class="font-body-sm-medium text-body-sm-medium">Last 7 Days</span>
+<span class="material-symbols-outlined text-[14px] text-secondary">expand_more</span>
+</div>
+<button class="inline-flex items-center gap-space-xs h-8 px-space-md rounded bg-surface-container hover:bg-surface-container-high text-on-surface font-body-sm-medium text-body-sm-medium transition-all shadow-sm" id="btn-export" onclick="triggerToast('Compiling executive metric packet (PDF/CSV)...')">
+<span class="material-symbols-outlined text-[16px]">file_download</span>
+<span>Export Report</span>
+</button>
+<button class="inline-flex items-center gap-space-xs h-8 px-space-sm rounded bg-surface-container hover:bg-surface-container-high text-on-surface font-body-sm-medium text-body-sm-medium transition-all shadow-sm" id="btn-config" onclick="toggleConfigModal()">
+<span class="material-symbols-outlined text-[16px]">tune</span>
+<span class="hidden sm:inline">Configure</span>
+</button>
+</div>
+</section>
+<!-- 5-Card Operational KPI Ribbon -->
+<section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-space-md">
+<!-- KPI 1 -->
+<div class="p-space-md bg-surface-container-lowest rounded shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-caption text-caption text-secondary uppercase font-body-sm-medium">Active Projects</span>
+<span class="material-symbols-outlined text-[18px] text-primary">folder_managed</span>
+</div>
+<div class="my-space-xs flex items-baseline gap-space-xs">
+<span class="font-headline-xl text-headline-xl text-on-surface">8</span>
+<span class="font-label-badge text-label-badge text-primary bg-primary-fixed px-1.5 py-0.5 rounded">+2 mo</span>
+</div>
+<div class="font-caption text-caption text-on-surface-variant truncate">1 project currently in planning</div>
+</div>
+<!-- KPI 2 -->
+<div class="p-space-md bg-surface-container-lowest rounded shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-caption text-caption text-secondary uppercase font-body-sm-medium">My Open Tasks</span>
+<span class="material-symbols-outlined text-[18px] text-secondary">checklist</span>
+</div>
+<div class="my-space-xs flex items-baseline gap-space-xs">
+<span class="font-headline-xl text-headline-xl text-on-surface">14</span>
+<span class="font-label-badge text-label-badge text-error bg-error-container px-1.5 py-0.5 rounded">2 high priority</span>
+</div>
+<div class="font-caption text-caption text-on-surface-variant truncate">4 assignments due before 18:00 UTC</div>
+</div>
+<!-- KPI 3 -->
+<div class="p-space-md bg-surface-container-lowest rounded shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-caption text-caption text-secondary uppercase font-body-sm-medium">Tasks Due Today</span>
+<span class="material-symbols-outlined text-[18px] text-secondary">alarm</span>
+</div>
+<div class="my-space-xs flex items-baseline gap-space-xs">
+<span class="font-headline-xl text-headline-xl text-on-surface">6</span>
+<div class="flex items-center gap-1 font-caption text-caption text-on-surface-variant">
+<span class="font-body-md-medium text-body-md-medium text-primary">3</span>/6 done
+        </div>
+</div>
+<!-- Mini Spark Progress Bar -->
+<div class="w-full bg-surface-container-high h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 50%"></div>
+</div>
+</div>
+<!-- KPI 4 -->
+<div class="p-space-md bg-surface-container-lowest rounded shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-caption text-caption text-secondary uppercase font-body-sm-medium">Team Utilization</span>
+<span class="material-symbols-outlined text-[18px] text-secondary">groups</span>
+</div>
+<div class="my-space-xs flex items-baseline gap-space-xs">
+<span class="font-headline-xl text-headline-xl text-on-surface">87%</span>
+<span class="font-label-badge text-label-badge text-secondary bg-secondary-container px-1.5 py-0.5 rounded">Nominal</span>
+</div>
+<div class="font-caption text-caption text-on-surface-variant truncate">34 members across 4 squads</div>
+</div>
+<!-- KPI 5: Critical/Blocked -->
+<div class="p-space-md bg-surface-container-lowest rounded shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-caption text-caption text-error font-body-sm-medium uppercase">Blocked Tasks</span>
+<span class="material-symbols-outlined text-[18px] text-error">gpp_maybe</span>
+</div>
+<div class="my-space-xs flex items-baseline gap-space-xs">
+<span class="font-headline-xl text-headline-xl text-error">3</span>
+<span class="font-label-badge text-label-badge uppercase bg-error-container text-on-error-container px-1.5 py-0.5 rounded">Action Req</span>
+</div>
+<div class="font-caption text-caption text-error truncate font-body-sm-medium">Needs PM unblock intervention</div>
+</div>
+</section>
+<!-- SECTION 1: PROJECT HEALTH MONITOR -->
+<section class="bg-surface-container-lowest rounded shadow-sm flex flex-col">
+<div class="p-space-md bg-surface-container-low flex flex-col sm:flex-row items-start sm:items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[20px] text-primary">monitoring</span>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Project Health Monitor</h2>
+<p class="font-caption text-caption text-secondary">Real-time build pipeline, milestone tracking, and risk telemetry</p>
+</div>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="font-label-badge text-label-badge bg-surface-container text-on-surface-variant px-2 py-1 rounded uppercase">Live Stream</span>
+<button class="p-space-2xs text-secondary hover:text-on-surface rounded hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[18px]">filter_list</span>
+</button>
+</div>
+</div>
+<!-- Data Table Container -->
+<div class="overflow-x-auto w-full">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-lowest text-secondary font-caption text-caption uppercase tracking-wider h-10">
+<th class="px-space-md py-space-xs font-body-sm-medium">Project Name & Key</th>
+<th class="px-space-sm py-space-xs font-body-sm-medium">Lead PM</th>
+<th class="px-space-md py-space-xs font-body-sm-medium min-w-[140px]">Progress</th>
+<th class="px-space-sm py-space-xs font-body-sm-medium">Target Delivery</th>
+<th class="px-space-sm py-space-xs font-body-sm-medium">Team</th>
+<th class="px-space-sm py-space-xs font-body-sm-medium text-center">Open</th>
+<th class="px-space-sm py-space-xs font-body-sm-medium text-center">Blocked</th>
+<th class="px-space-sm py-space-xs font-body-sm-medium text-right">Action</th>
+</tr>
+</thead>
+<tbody class="font-body-sm text-body-sm text-on-surface">
+<!-- Row 1: Apex Core -->
+<tr class="hover:bg-surface-container-low/70 transition-colors h-14">
+<td class="px-space-md py-space-xs">
+<div class="flex flex-col">
+<span class="font-body-md-medium text-body-md-medium text-on-surface">Apex Core API Gateway</span>
+<span class="font-label-code text-label-code text-secondary">API-GW • v2.4-rc3</span>
+</div>
+</td>
+<td class="px-space-sm py-space-xs">
+<div class="flex items-center gap-1.5">
+<span class="w-6 h-6 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-label-badge text-label-badge">NP</span>
+<span class="font-body-sm-medium text-body-sm-medium text-on-surface">Neel Patel</span>
+</div>
+</td>
+<td class="px-space-md py-space-xs">
+<div class="flex flex-col gap-1">
+<div class="flex justify-between font-label-code text-label-code text-on-surface-variant">
+<span>74%</span>
+<span class="font-label-badge text-label-badge text-primary uppercase">On Track</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 74%"></div>
+</div>
+</div>
+</td>
+<td class="px-space-sm py-space-xs font-label-code text-label-code text-secondary">Oct 28, 2025</td>
+<td class="px-space-sm py-space-xs">
+<div class="flex -space-x-1.5 overflow-hidden">
+<span class="inline-block h-6 w-6 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-badge text-label-badge flex items-center justify-center shadow-sm">MR</span>
+<span class="inline-block h-6 w-6 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-badge text-label-badge flex items-center justify-center shadow-sm">LK</span>
+<span class="inline-block h-6 w-6 rounded-full bg-surface-container text-on-surface font-label-badge text-label-badge flex items-center justify-center shadow-sm">+5</span>
+</div>
+</td>
+<td class="px-space-sm py-space-xs text-center font-body-md-medium text-body-md-medium">6</td>
+<td class="px-space-sm py-space-xs text-center">
+<span class="px-2 py-0.5 rounded font-label-badge text-label-badge bg-surface-container text-secondary">0</span>
+</td>
+<td class="px-space-sm py-space-xs text-right">
+<button class="p-1 rounded text-primary hover:bg-primary-fixed transition-colors" title="Inspect Service">
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</td>
+</tr>
+<!-- Row 2: Cloud Vault (Needs Attention) -->
+<tr class="hover:bg-surface-container-low/70 transition-colors h-14 bg-error-container/10">
+<td class="px-space-md py-space-xs">
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs">
+<span class="font-body-md-medium text-body-md-medium text-on-surface">Cloud Vault & HSM Service</span>
+<span class="material-symbols-outlined text-[14px] text-tertiary">lock</span>
+</div>
+<span class="font-label-code text-label-code text-secondary">CVLT • 1 blocked PR • pending audit</span>
+</div>
+</td>
+<td class="px-space-sm py-space-xs">
+<div class="flex items-center gap-1.5">
+<span class="w-6 h-6 rounded-full bg-tertiary text-on-tertiary flex items-center justify-center font-label-badge text-label-badge">ER</span>
+<span class="font-body-sm-medium text-body-sm-medium text-on-surface">Elena Rostova</span>
+</div>
+</td>
+<td class="px-space-md py-space-xs">
+<div class="flex flex-col gap-1">
+<div class="flex justify-between font-label-code text-label-code text-error">
+<span>48%</span>
+<span class="font-label-badge text-label-badge text-error uppercase">Needs Attention</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-error rounded-full" style="width: 48%"></div>
+</div>
+</div>
+</td>
+<td class="px-space-sm py-space-xs font-label-code text-label-code text-secondary">Nov 15, 2025</td>
+<td class="px-space-sm py-space-xs">
+<div class="flex -space-x-1.5 overflow-hidden">
+<span class="inline-block h-6 w-6 rounded-full bg-primary text-on-primary font-label-badge text-label-badge flex items-center justify-center shadow-sm">ER</span>
+<span class="inline-block h-6 w-6 rounded-full bg-surface-container text-on-surface font-label-badge text-label-badge flex items-center justify-center shadow-sm">DX</span>
+<span class="inline-block h-6 w-6 rounded-full bg-surface-container-high text-on-surface font-label-badge text-label-badge flex items-center justify-center shadow-sm">+9</span>
+</div>
+</td>
+<td class="px-space-sm py-space-xs text-center font-body-md-medium text-body-md-medium">12</td>
+<td class="px-space-sm py-space-xs text-center">
+<span class="px-2 py-0.5 rounded font-label-badge text-label-badge bg-error-container text-on-error-container font-semibold">2</span>
+</td>
+<td class="px-space-sm py-space-xs text-right">
+<button class="p-1 rounded text-error hover:bg-error-container transition-colors" title="Resolve Blockers">
+<span class="material-symbols-outlined text-[18px]">build</span>
+</button>
+</td>
+</tr>
+<!-- Row 3: NextGen Web Dashboard -->
+<tr class="hover:bg-surface-container-low/70 transition-colors h-14">
+<td class="px-space-md py-space-xs">
+<div class="flex flex-col">
+<span class="font-body-md-medium text-body-md-medium text-on-surface">NextGen Web Dashboard</span>
+<span class="font-label-code text-label-code text-secondary">NXD • Release Candidate 1</span>
+</div>
+</td>
+<td class="px-space-sm py-space-xs">
+<div class="flex items-center gap-1.5">
+<span class="w-6 h-6 rounded-full bg-secondary text-on-secondary flex items-center justify-center font-label-badge text-label-badge">MV</span>
+<span class="font-body-sm-medium text-body-sm-medium text-on-surface">Marcus Vance</span>
+</div>
+</td>
+<td class="px-space-md py-space-xs">
+<div class="flex flex-col gap-1">
+<div class="flex justify-between font-label-code text-label-code text-primary">
+<span>92%</span>
+<span class="font-label-badge text-label-badge text-primary uppercase">On Track</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 92%"></div>
+</div>
+</div>
+</td>
+<td class="px-space-sm py-space-xs font-label-code text-label-code text-secondary">Oct 24, 2025</td>
+<td class="px-space-sm py-space-xs">
+<div class="flex -space-x-1.5 overflow-hidden">
+<span class="inline-block h-6 w-6 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-badge text-label-badge flex items-center justify-center shadow-sm">MV</span>
+<span class="inline-block h-6 w-6 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-badge text-label-badge flex items-center justify-center shadow-sm">TA</span>
+</div>
+</td>
+<td class="px-space-sm py-space-xs text-center font-body-md-medium text-body-md-medium">3</td>
+<td class="px-space-sm py-space-xs text-center">
+<span class="px-2 py-0.5 rounded font-label-badge text-label-badge bg-surface-container text-secondary">0</span>
+</td>
+<td class="px-space-sm py-space-xs text-right">
+<button class="p-1 rounded text-primary hover:bg-primary-fixed transition-colors" title="Inspect Service">
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</td>
+</tr>
+<!-- Row 4: Billing & Subscription Engine -->
+<tr class="hover:bg-surface-container-low/70 transition-colors h-14">
+<td class="px-space-md py-space-xs">
+<div class="flex flex-col">
+<span class="font-body-md-medium text-body-md-medium text-on-surface">Billing & Subscription Engine</span>
+<span class="font-label-code text-label-code text-secondary">BILL • Stripe webhook migration</span>
+</div>
+</td>
+<td class="px-space-sm py-space-xs">
+<div class="flex items-center gap-1.5">
+<span class="w-6 h-6 rounded-full bg-surface-variant text-on-surface flex items-center justify-center font-label-badge text-label-badge">SL</span>
+<span class="font-body-sm-medium text-body-sm-medium text-on-surface">Sarah Lin</span>
+</div>
+</td>
+<td class="px-space-md py-space-xs">
+<div class="flex flex-col gap-1">
+<div class="flex justify-between font-label-code text-label-code text-secondary">
+<span>31%</span>
+<span class="font-label-badge text-label-badge text-error uppercase">At Risk</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-error rounded-full" style="width: 31%"></div>
+</div>
+</div>
+</td>
+<td class="px-space-sm py-space-xs font-label-code text-label-code text-secondary">Dec 05, 2025</td>
+<td class="px-space-sm py-space-xs">
+<div class="flex -space-x-1.5 overflow-hidden">
+<span class="inline-block h-6 w-6 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-badge text-label-badge flex items-center justify-center shadow-sm">SL</span>
+<span class="inline-block h-6 w-6 rounded-full bg-surface-container text-on-surface font-label-badge text-label-badge flex items-center justify-center shadow-sm">KL</span>
+<span class="inline-block h-6 w-6 rounded-full bg-surface-container text-on-surface font-label-badge text-label-badge flex items-center justify-center shadow-sm">+4</span>
+</div>
+</td>
+<td class="px-space-sm py-space-xs text-center font-body-md-medium text-body-md-medium">19</td>
+<td class="px-space-sm py-space-xs text-center">
+<span class="px-2 py-0.5 rounded font-label-badge text-label-badge bg-error-container text-on-error-container">1</span>
+</td>
+<td class="px-space-sm py-space-xs text-right">
+<button class="p-1 rounded text-primary hover:bg-primary-fixed transition-colors" title="Inspect Service">
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- SECTION 2: SPLIT COCKPIT (MY WORK TODAY + AI EOD ASSISTANT) -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg">
+<!-- Left Column: MY WORK TODAY (7 Cols) -->
+<div class="lg:col-span-7 flex flex-col bg-surface-container-lowest rounded shadow-sm">
+<div class="p-space-md bg-surface-container-low flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[20px] text-primary">task_alt</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">My Work Today</h2>
+<span class="ml-1 px-1.5 py-0.5 rounded bg-primary-fixed text-on-primary-fixed-variant font-label-badge text-label-badge">3 Priority</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<button class="inline-flex items-center gap-1 font-body-sm-medium text-body-sm-medium text-primary hover:text-on-primary-fixed-variant transition-colors" onclick="addTaskInline()">
+<span class="material-symbols-outlined text-[16px]">add_circle</span>
+<span>Quick Task</span>
+</button>
+</div>
+</div>
+<!-- Task Listing -->
+<div class="flex flex-col p-space-sm gap-space-xs" id="task-container">
+<!-- Task Item 1: PAY-142 -->
+<div class="p-space-sm rounded bg-surface-container-low hover:bg-surface-container transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm group">
+<div class="flex items-start sm:items-center gap-space-sm min-w-0">
+<input class="mt-0.5 sm:mt-0 w-4 h-4 rounded text-primary accent-primary cursor-pointer" id="task-1" onchange="toggleTaskState(this, 'task-label-1')" type="checkbox"/>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-space-xs flex-wrap">
+<span class="font-label-code text-label-code text-secondary">PAY-142</span>
+<span class="font-label-badge text-label-badge px-1.5 py-0.5 rounded bg-error-container text-on-error-container uppercase font-semibold">Urgent</span>
+<span class="font-caption text-caption text-secondary">Due 14:00</span>
+</div>
+<span class="font-body-md-medium text-body-md-medium text-on-surface truncate" id="task-label-1">Fix payment webhook retry idempotency</span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs self-end sm:self-center shrink-0">
+<a class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-surface-container-high text-on-surface font-label-code text-label-code hover:bg-surface-variant transition-colors" href="#">
+<span class="material-symbols-outlined text-[14px]">merge</span>
+<span>PR #842</span>
+</a>
+<button class="p-1 rounded text-secondary hover:text-on-surface" title="Delegate">
+<span class="material-symbols-outlined text-[16px]">person_add</span>
+</button>
+</div>
+</div>
+<!-- Task Item 2: CVLT-89 -->
+<div class="p-space-sm rounded bg-surface-container-low hover:bg-surface-container transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm group">
+<div class="flex items-start sm:items-center gap-space-sm min-w-0">
+<input class="mt-0.5 sm:mt-0 w-4 h-4 rounded text-primary accent-primary cursor-pointer" id="task-2" onchange="toggleTaskState(this, 'task-label-2')" type="checkbox"/>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-space-xs flex-wrap">
+<span class="font-label-code text-label-code text-secondary">CVLT-89</span>
+<span class="font-label-badge text-label-badge px-1.5 py-0.5 rounded bg-error-container text-on-error-container uppercase font-semibold">Blocked</span>
+<span class="font-caption text-caption text-secondary">Due 16:30</span>
+</div>
+<span class="font-body-md-medium text-body-md-medium text-on-surface truncate" id="task-label-2">Audit KMS key rotation policy & approve PR</span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs self-end sm:self-center shrink-0">
+<a class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-code text-label-code hover:opacity-90 transition-opacity" href="#">
+<span class="material-symbols-outlined text-[14px]">lock_clock</span>
+<span>Vault Sig</span>
+</a>
+<button class="p-1 rounded text-secondary hover:text-on-surface" title="Delegate">
+<span class="material-symbols-outlined text-[16px]">person_add</span>
+</button>
+</div>
+</div>
+<!-- Task Item 3: API-204 -->
+<div class="p-space-sm rounded bg-surface-container-low hover:bg-surface-container transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm group">
+<div class="flex items-start sm:items-center gap-space-sm min-w-0">
+<input class="mt-0.5 sm:mt-0 w-4 h-4 rounded text-primary accent-primary cursor-pointer" id="task-3" onchange="toggleTaskState(this, 'task-label-3')" type="checkbox"/>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-space-xs flex-wrap">
+<span class="font-label-code text-label-code text-secondary">API-204</span>
+<span class="font-label-badge text-label-badge px-1.5 py-0.5 rounded bg-secondary-container text-on-secondary-container uppercase">High</span>
+<span class="font-caption text-caption text-secondary">Due 18:00</span>
+</div>
+<span class="font-body-md-medium text-body-md-medium text-on-surface truncate" id="task-label-3">Review schema breaking change RFC for v3</span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs self-end sm:self-center shrink-0">
+<a class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-surface-container-high text-on-surface font-label-code text-label-code hover:bg-surface-variant transition-colors" href="#">
+<span class="material-symbols-outlined text-[14px]">description</span>
+<span>RFC-901</span>
+</a>
+<button class="p-1 rounded text-secondary hover:text-on-surface" title="Delegate">
+<span class="material-symbols-outlined text-[16px]">person_add</span>
+</button>
+</div>
+</div>
+<!-- Task Item 4: OPS-510 -->
+<div class="p-space-sm rounded bg-surface-container-low hover:bg-surface-container transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm group">
+<div class="flex items-start sm:items-center gap-space-sm min-w-0">
+<input class="mt-0.5 sm:mt-0 w-4 h-4 rounded text-primary accent-primary cursor-pointer" id="task-4" onchange="toggleTaskState(this, 'task-label-4')" type="checkbox"/>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-space-xs flex-wrap">
+<span class="font-label-code text-label-code text-secondary">OPS-510</span>
+<span class="font-label-badge text-label-badge px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface uppercase">Normal</span>
+<span class="font-caption text-caption text-secondary">Due Tomorrow</span>
+</div>
+<span class="font-body-md-medium text-body-md-medium text-on-surface truncate" id="task-label-4">Update Kubernetes cluster ingress node affinity</span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs self-end sm:self-center shrink-0">
+<a class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-surface-container-high text-on-surface font-label-code text-label-code hover:bg-surface-variant transition-colors" href="#">
+<span class="material-symbols-outlined text-[14px]">tune</span>
+<span>k8s-infra</span>
+</a>
+<button class="p-1 rounded text-secondary hover:text-on-surface" title="Delegate">
+<span class="material-symbols-outlined text-[16px]">person_add</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: DAILY SUMMARY & AI EOD ASSISTANT (5 Cols) -->
+<div class="lg:col-span-5 flex flex-col bg-surface-container-lowest rounded shadow-sm">
+<div class="p-space-md bg-surface-container-low flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[20px] text-tertiary">psychology</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Daily Summary & AI EOD</h2>
+</div>
+<span class="font-label-badge text-label-badge bg-tertiary-fixed text-on-tertiary-fixed-variant px-2 py-0.5 rounded uppercase font-semibold">Gemini Ops</span>
+</div>
+<div class="p-space-md flex flex-col gap-space-md flex-1 justify-between">
+<!-- Milestone Counter -->
+<div class="flex items-center justify-between p-space-sm bg-surface-container-low rounded">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[18px] text-primary">verified</span>
+<span class="font-body-sm-medium text-body-sm-medium text-on-surface">Today's Completed Milestones</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-primary">4 tasks</span>
+</div>
+<!-- AI Draft Box -->
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<label class="font-caption text-caption text-secondary uppercase font-body-sm-medium">Generated End-of-Day Briefing</label>
+<span class="font-caption text-caption text-secondary">Auto-synced 4m ago</span>
+</div>
+<div class="p-space-md bg-surface-container-low rounded font-body-sm text-body-sm text-on-surface relative group">
+<p class="leading-relaxed" id="eod-text">
+              “Today I finalized the payment webhook idempotency handler and resolved two schema migration edge cases. The KMS vault key rotation task is in progress and currently blocked awaiting staging certificate approval from DevOps.”
+            </p>
+</div>
+</div>
+<!-- Action Strip -->
+<div class="flex flex-wrap items-center justify-between gap-space-xs pt-space-xs">
+<button class="inline-flex items-center gap-1 text-primary hover:text-on-primary-fixed-variant font-body-sm-medium text-body-sm-medium transition-colors" onclick="regenerateEod()">
+<span class="material-symbols-outlined text-[16px]">refresh</span>
+<span>Regenerate</span>
+</button>
+<div class="flex items-center gap-space-xs">
+<button class="inline-flex items-center gap-1 h-8 px-space-sm rounded bg-surface-container hover:bg-surface-container-high text-on-surface font-body-sm-medium text-body-sm-medium transition-all shadow-sm" id="btn-copy-eod" onclick="copyEodSummary()">
+<span class="material-symbols-outlined text-[16px]" id="copy-icon">content_copy</span>
+<span id="copy-label">Copy</span>
+</button>
+<button class="inline-flex items-center gap-1 h-8 px-space-md rounded bg-primary-container hover:bg-primary text-on-primary font-body-sm-medium text-body-sm-medium transition-all shadow-sm" onclick="shareToSlack()">
+<span class="material-symbols-outlined text-[16px]">send</span>
+<span>Share to Slack</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 3: RECENT AUDIT & ACTIVITY FEED -->
+<section class="bg-surface-container-lowest rounded shadow-sm flex flex-col">
+<div class="p-space-md bg-surface-container-low flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[20px] text-secondary">history</span>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Operational Audit & Activity Feed</h2>
+<p class="font-caption text-caption text-secondary">Cryptographic logs, Git deployment webhooks, and credential rotations</p>
+</div>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="font-label-badge text-label-badge text-secondary font-label-code uppercase">Subscribed: ws://infra-pulse:8080</span>
+</div>
+</div>
+<!-- Feed Items -->
+<div class="p-space-md flex flex-col gap-space-sm">
+<!-- Activity 1: PR Merged -->
+<div class="flex items-start gap-space-md p-space-sm rounded hover:bg-surface-container-low transition-colors">
+<div class="w-8 h-8 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[16px]">call_merge</span>
+</div>
+<div class="flex flex-col flex-1 min-w-0">
+<div class="flex flex-wrap items-center gap-space-xs">
+<span class="font-body-md-medium text-body-md-medium text-on-surface">Elena Rostova</span>
+<span class="font-body-sm text-body-sm text-secondary">merged pull request</span>
+<span class="font-label-code text-label-code text-primary bg-primary-fixed px-1.5 py-0.2 rounded">PR #839: feat(vault): enforce strict 90-day HSM key retirement</span>
+<span class="font-caption text-caption text-secondary ml-auto">8m ago</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Automated test matrix passed: 412/412 unit specs green • CI run #18294</p>
+</div>
+</div>
+<!-- Activity 2: Vault Credential Rotated -->
+<div class="flex items-start gap-space-md p-space-sm rounded hover:bg-surface-container-low transition-colors">
+<div class="w-8 h-8 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[16px]">key</span>
+</div>
+<div class="flex flex-col flex-1 min-w-0">
+<div class="flex flex-wrap items-center gap-space-xs">
+<span class="font-body-md-medium text-body-md-medium text-on-surface">KMS Security Daemon</span>
+<span class="font-body-sm text-body-sm text-secondary">executed automatic secret rotation</span>
+<span class="font-label-code text-label-code bg-surface-container text-secondary px-1.5 py-0.2 rounded">prod-db-replica-eu-west-1</span>
+<span class="font-caption text-caption text-secondary ml-auto">34m ago</span>
+</div>
+<div class="flex items-center gap-space-sm mt-1">
+<span class="font-label-code text-label-code text-secondary bg-surface-container-low px-2 py-0.5 rounded">SHA256: 8fbc4e...991a</span>
+<span class="font-label-badge text-label-badge bg-surface-container text-secondary px-1.5 py-0.5 rounded uppercase">Zero Downtime</span>
+</div>
+</div>
+</div>
+<!-- Activity 3: Architecture Spec Uploaded -->
+<div class="flex items-start gap-space-md p-space-sm rounded hover:bg-surface-container-low transition-colors">
+<div class="w-8 h-8 rounded-full bg-primary-fixed text-on-primary-fixed-variant flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[16px]">upload_file</span>
+</div>
+<div class="flex flex-col flex-1 min-w-0">
+<div class="flex flex-wrap items-center gap-space-xs">
+<span class="font-body-md-medium text-body-md-medium text-on-surface">Sarah Lin</span>
+<span class="font-body-sm text-body-sm text-secondary">published RFC specification</span>
+<span class="font-body-md-medium text-body-md-medium text-primary hover:underline cursor-pointer">Stripe Subscriptions v3 High-Throughput Migration Plan</span>
+<span class="font-caption text-caption text-secondary ml-auto">1h 12m ago</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Attached 2 architectural diagrams • Requested reviews from @neel and @elena</p>
+</div>
+</div>
+<!-- Activity 4: Announcement Pinned -->
+<div class="flex items-start gap-space-md p-space-sm rounded bg-surface-container-low">
+<div class="w-8 h-8 rounded-full bg-surface-variant text-on-surface flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[16px]">push_pin</span>
+</div>
+<div class="flex flex-col flex-1 min-w-0">
+<div class="flex flex-wrap items-center gap-space-xs">
+<span class="font-body-md-medium text-body-md-medium text-on-surface">Platform Infrastructure Notice</span>
+<span class="font-label-badge text-label-badge bg-primary-fixed text-on-primary-fixed-variant px-1.5 py-0.5 rounded uppercase">Pinned</span>
+<span class="font-caption text-caption text-secondary ml-auto">Yesterday</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface mt-0.5">
+            Scheduled maintenance window for internal staging clusters this Thursday at 22:00 UTC. Production traffic will remain completely unaffected.
+          </p>
+</div>
+</div>
+</div>
+</section>
+<!-- Toast Notification Primitive (Floating) -->
+<div class="fixed bottom-6 right-6 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none z-50 flex items-center gap-space-xs px-space-md py-space-sm bg-inverse-surface text-inverse-on-surface rounded shadow-xl font-body-sm-medium text-body-sm-medium" id="toast">
+<span class="material-symbols-outlined text-[18px] text-primary-fixed" id="toast-icon">check_circle</span>
+<span id="toast-message">Action completed successfully</span>
+</div>
+</div>
+<script>
+  function triggerToast(message, icon = 'check_circle') {
+    const toast = document.getElementById('toast');
+    const toastMsg = document.getElementById('toast-message');
+    const toastIcon = document.getElementById('toast-icon');
+    
+    toastMsg.textContent = message;
+    toastIcon.textContent = icon;
+    
+    toast.classList.remove('translate-y-24', 'opacity-0', 'pointer-events-none');
+    toast.classList.add('translate-y-0', 'opacity-100');
+    
+    setTimeout(() => {
+      toast.classList.add('translate-y-24', 'opacity-0', 'pointer-events-none');
+      toast.classList.remove('translate-y-0', 'opacity-100');
+    }, 3200);
+  }
+
+  function toggleTaskState(checkbox, labelId) {
+    const label = document.getElementById(labelId);
+    if (checkbox.checked) {
+      label.classList.add('line-through', 'opacity-50');
+      triggerToast('Task marked complete');
+    } else {
+      label.classList.remove('line-through', 'opacity-50');
+    }
+  }
+
+  function copyEodSummary() {
+    const text = document.getElementById('eod-text').innerText;
+    navigator.clipboard.writeText(text).then(() => {
+      const copyIcon = document.getElementById('copy-icon');
+      const copyLabel = document.getElementById('copy-label');
+      copyIcon.textContent = 'done';
+      copyLabel.textContent = 'Copied';
+      triggerToast('AI EOD Summary copied to clipboard');
+      setTimeout(() => {
+        copyIcon.textContent = 'content_copy';
+        copyLabel.textContent = 'Copy';
+      }, 2000);
+    });
+  }
+
+  function shareToSlack() {
+    triggerToast('EOD briefing broadcasted to #engineering-leads on Slack');
+  }
+
+  function regenerateEod() {
+    const eodText = document.getElementById('eod-text');
+    eodText.classList.add('opacity-40');
+    setTimeout(() => {
+      eodText.innerHTML = '“Refreshed summary: Closed 2 major gateway schema tickets and validated retry idempotency on PAY-142. KMS key rotation sign-off escalated to DevOps lead Elena Rostova for final deployment block unblock.”';
+      eodText.classList.remove('opacity-40');
+      triggerToast('Generated fresh EOD summary from real-time Git telemetry');
+    }, 450);
+  }
+
+  function toggleConfigModal() {
+    triggerToast('Dashboard customizer layout saved');
+  }
+
+  function addTaskInline() {
+    const container = document.getElementById('task-container');
+    const id = Date.now();
+    const taskHtml = `
+      <div class="p-space-sm rounded bg-surface-container-low hover:bg-surface-container transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
+        <div class="flex items-start sm:items-center gap-space-sm min-w-0">
+          <input type="checkbox" id="task-${id}" class="mt-0.5 sm:mt-0 w-4 h-4 rounded text-primary accent-primary cursor-pointer" onchange="toggleTaskState(this, 'task-label-${id}')">
+          <div class="flex flex-col min-w-0">
+            <div class="flex items-center gap-space-xs flex-wrap">
+              <span class="font-label-code text-label-code text-secondary">NEW-ADHOC</span>
+              <span class="font-label-badge text-label-badge px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface uppercase">Normal</span>
+              <span class="font-caption text-caption text-secondary">Today</span>
+            </div>
+            <span id="task-label-${id}" class="font-body-md-medium text-body-md-medium text-on-surface truncate">New ad-hoc engineering milestone</span>
+          </div>
+        </div>
+      </div>
+    `;
+    container.insertAdjacentHTML('afterbegin', taskHtml);
+    triggerToast('New task item initialized');
+  }
+</script></main></div></body></html>

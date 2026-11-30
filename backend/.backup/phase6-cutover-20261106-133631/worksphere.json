@@ -1,0 +1,2068 @@
+{
+  "schemaVersion": 4,
+  "seededAt": "2026-11-03T08:32:57.236Z",
+  "users": [
+    {
+      "id": "user-bc7322e0e590",
+      "name": "Neel",
+      "email": "neel@mailinator.com",
+      "initials": "N",
+      "orgRole": "admin",
+      "department": "Operations",
+      "status": "active",
+      "lastActive": "2026-11-06T07:20:52.115Z",
+      "projectIds": []
+    }
+  ],
+  "credentials": {
+    "user-bc7322e0e590": {
+      "passwordHash": "scrypt$c403f6b4c01cdc7bff408426c0d7131b$8c6a54c7211c46e3c94c2c66969907bc77826397428fc3c0eea20000d36d1fbe5c9dfb635d7a2a0afb6041c0e3fb4a83f95e235dc8fe51d2ddc537a0ca812cc8",
+      "updatedAt": "2026-11-03T08:32:57.235Z"
+    }
+  },
+  "authSessions": [
+    {
+      "id": "auth-2e5adb31e38f",
+      "userId": "user-bc7322e0e590",
+      "tokenHash": "83d3f1443f8aaf9ddc083512e63bf84ab88a70444ba49ba7406ceefe018be962",
+      "createdAt": "2026-11-06T06:58:06.583Z",
+      "lastSeenAt": "2026-11-06T06:58:06.583Z",
+      "expiresAt": "2026-11-06T16:58:06.583Z",
+      "userAgent": "node",
+      "ipMasked": "::1::",
+      "devIssued": true
+    },
+    {
+      "id": "auth-c70482391543",
+      "userId": "user-bc7322e0e590",
+      "tokenHash": "c315536938f461c1767d5d35baa4684ea8999ac04e600358bbea1ec8a1b1069c",
+      "createdAt": "2026-11-06T06:58:08.397Z",
+      "lastSeenAt": "2026-11-06T07:20:52.631Z",
+      "expiresAt": "2026-11-06T16:58:08.397Z",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+      "ipMasked": "::1::",
+      "devIssued": true
+    },
+    {
+      "id": "auth-0f5d15b175ff",
+      "userId": "user-bc7322e0e590",
+      "tokenHash": "62f94519c2524bbab0859ca0b552f1289a30962a935d6d245cd7d884af6ca43e",
+      "createdAt": "2026-11-06T07:07:31.346Z",
+      "lastSeenAt": "2026-11-06T07:20:52.114Z",
+      "expiresAt": "2026-11-06T17:07:31.346Z",
+      "userAgent": "node",
+      "ipMasked": "::1::",
+      "devIssued": true
+    }
+  ],
+  "mfa": {},
+  "projects": [
+    {
+      "id": "proj-e42770070da1",
+      "key": "PDM",
+      "name": "Parking Device Management",
+      "description": "",
+      "status": "planning",
+      "progress": 100,
+      "iconColor": "#4F46E5",
+      "managerId": "user-bc7322e0e590",
+      "memberIds": [
+        "user-bc7322e0e590"
+      ],
+      "startDate": "2026-10-29",
+      "targetDate": "2026-10-29",
+      "openTasks": 0,
+      "blockedTasks": 0,
+      "lastActivity": "2026-11-05T09:02:59.057Z"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task-6a03e39894e5",
+      "key": "PDM-1",
+      "title": "Migrate Tickets from WhatsApp into the Website",
+      "description": "",
+      "projectId": "proj-e42770070da1",
+      "status": "done",
+      "priority": "high",
+      "reporterId": "user-bc7322e0e590",
+      "dueDate": "2026-11-04",
+      "labels": [],
+      "commentCount": 0,
+      "hasAttachment": false,
+      "hasPr": false,
+      "checklist": [],
+      "comments": [],
+      "attachments": [],
+      "updatedAt": "2026-11-04T10:05:56.348Z"
+    }
+  ],
+  "activity": [],
+  "announcements": [],
+  "notifications": [],
+  "documents": [],
+  "setupGuides": {},
+  "vaultItems": [],
+  "commonVaultItems": [],
+  "dailySummaryPreview": {
+    "completed": 0,
+    "inProgress": 0,
+    "blocked": 0,
+    "projectsWorkedOn": [],
+    "items": [],
+    "draftSummary": ""
+  },
+  "dailySummaries": {
+    "user-bc7322e0e590:2026-11-04": {
+      "date": "2026-11-04",
+      "completedTaskIds": [],
+      "inProgressTaskIds": [],
+      "blockedTaskIds": [],
+      "projectIds": [],
+      "notes": "smoke notes",
+      "activity": [
+        {
+          "id": "act-sum-1",
+          "label": "Deep work",
+          "detail": "Implementation and review cycles",
+          "minutes": 210
+        },
+        {
+          "id": "act-sum-2",
+          "label": "Collaboration",
+          "detail": "Standup, PR comments, unblock sync",
+          "minutes": 75
+        },
+        {
+          "id": "act-sum-3",
+          "label": "Admin",
+          "detail": "Planning updates and documentation",
+          "minutes": 45
+        }
+      ],
+      "aiSummary": "Today I focused on in-progress delivery work. Notes: smoke notes",
+      "aiGeneratedAt": "2026-11-04T08:57:09.354Z",
+      "aiIsMock": true
+    }
+  },
+  "integrationCatalog": [
+    {
+      "provider": "github",
+      "name": "GitHub",
+      "category": "development",
+      "description": "Link repositories, sync pull requests, branches, commits, and CI status.",
+      "supportsGlobal": true,
+      "supportsProject": true,
+      "phaseReady": true
+    },
+    {
+      "provider": "gitlab",
+      "name": "GitLab",
+      "category": "development",
+      "description": "Connect GitLab projects for merge requests, pipelines, and issues.",
+      "supportsGlobal": true,
+      "supportsProject": true,
+      "phaseReady": true
+    },
+    {
+      "provider": "jira",
+      "name": "Jira",
+      "category": "project_management",
+      "description": "Sync issues and statuses with Jira Cloud projects.",
+      "supportsGlobal": true,
+      "supportsProject": true,
+      "phaseReady": true
+    },
+    {
+      "provider": "miro",
+      "name": "Miro",
+      "category": "design",
+      "description": "Attach design boards to projects for workshops and journeys.",
+      "supportsGlobal": true,
+      "supportsProject": true,
+      "phaseReady": true
+    },
+    {
+      "provider": "slack",
+      "name": "Slack",
+      "category": "communication",
+      "description": "Channel notifications for announcements and task events.",
+      "supportsGlobal": true,
+      "supportsProject": false,
+      "phaseReady": false
+    },
+    {
+      "provider": "google_drive",
+      "name": "Google Drive",
+      "category": "storage",
+      "description": "Link Drive folders for document collaboration.",
+      "supportsGlobal": true,
+      "supportsProject": true,
+      "phaseReady": false
+    }
+  ],
+  "globalConnections": [],
+  "projectGit": {},
+  "jiraRemoteProjects": [],
+  "projectJira": {
+    "proj-e42770070da1": {
+      "link": null,
+      "issues": []
+    }
+  },
+  "miroAvailableBoards": [],
+  "projectMiro": {},
+  "permissionMatrix": {
+    "admin": {
+      "project.view": "allow",
+      "project.create": "allow",
+      "project.edit": "allow",
+      "project.delete": "allow",
+      "task.view": "allow",
+      "task.create": "allow",
+      "task.assign": "allow",
+      "task.edit": "allow",
+      "task.move": "allow",
+      "task.delete": "allow",
+      "vault.view": "allow",
+      "vault.reveal": "allow",
+      "vault.create": "allow",
+      "vault.edit": "allow",
+      "vault.delete": "allow",
+      "document.view": "allow",
+      "document.upload": "allow",
+      "document.edit": "allow",
+      "document.delete": "allow",
+      "announcement.create": "allow",
+      "announcement.edit": "allow",
+      "announcement.delete": "allow",
+      "integration.view": "allow",
+      "integration.configure": "allow",
+      "integration.manage": "allow",
+      "team.manage": "allow",
+      "role.manage": "allow",
+      "audit.view": "allow",
+      "security.manage": "allow"
+    },
+    "project_manager": {
+      "project.view": "allow",
+      "project.create": "allow",
+      "project.edit": "allow",
+      "project.delete": "allow",
+      "task.view": "allow",
+      "task.create": "allow",
+      "task.assign": "allow",
+      "task.edit": "allow",
+      "task.move": "allow",
+      "task.delete": "allow",
+      "vault.view": "allow",
+      "vault.reveal": "allow",
+      "vault.create": "allow",
+      "vault.edit": "allow",
+      "vault.delete": "allow",
+      "document.view": "allow",
+      "document.upload": "allow",
+      "document.edit": "allow",
+      "document.delete": "allow",
+      "announcement.create": "allow",
+      "announcement.edit": "allow",
+      "announcement.delete": "allow",
+      "integration.view": "allow",
+      "integration.configure": "allow",
+      "integration.manage": "allow",
+      "team.manage": "allow",
+      "role.manage": "deny",
+      "audit.view": "allow",
+      "security.manage": "deny"
+    },
+    "team_lead": {
+      "project.view": "allow",
+      "project.create": "deny",
+      "project.edit": "allow",
+      "project.delete": "deny",
+      "task.view": "allow",
+      "task.create": "allow",
+      "task.assign": "allow",
+      "task.edit": "allow",
+      "task.move": "allow",
+      "task.delete": "allow",
+      "vault.view": "allow",
+      "vault.reveal": "allow",
+      "vault.create": "deny",
+      "vault.edit": "deny",
+      "vault.delete": "deny",
+      "document.view": "allow",
+      "document.upload": "allow",
+      "document.edit": "allow",
+      "document.delete": "deny",
+      "announcement.create": "allow",
+      "announcement.edit": "allow",
+      "announcement.delete": "deny",
+      "integration.view": "allow",
+      "integration.configure": "allow",
+      "integration.manage": "deny",
+      "team.manage": "deny",
+      "role.manage": "deny",
+      "audit.view": "deny",
+      "security.manage": "deny"
+    },
+    "developer": {
+      "project.view": "allow",
+      "project.create": "deny",
+      "project.edit": "deny",
+      "project.delete": "deny",
+      "task.view": "allow",
+      "task.create": "allow",
+      "task.assign": "deny",
+      "task.edit": "allow",
+      "task.move": "allow",
+      "task.delete": "deny",
+      "vault.view": "allow",
+      "vault.reveal": "deny",
+      "vault.create": "deny",
+      "vault.edit": "deny",
+      "vault.delete": "deny",
+      "document.view": "allow",
+      "document.upload": "allow",
+      "document.edit": "deny",
+      "document.delete": "deny",
+      "announcement.create": "deny",
+      "announcement.edit": "deny",
+      "announcement.delete": "deny",
+      "integration.view": "allow",
+      "integration.configure": "deny",
+      "integration.manage": "deny",
+      "team.manage": "deny",
+      "role.manage": "deny",
+      "audit.view": "deny",
+      "security.manage": "deny"
+    },
+    "designer": {
+      "project.view": "allow",
+      "project.create": "deny",
+      "project.edit": "deny",
+      "project.delete": "deny",
+      "task.view": "allow",
+      "task.create": "allow",
+      "task.assign": "deny",
+      "task.edit": "allow",
+      "task.move": "allow",
+      "task.delete": "deny",
+      "vault.view": "deny",
+      "vault.reveal": "deny",
+      "vault.create": "deny",
+      "vault.edit": "deny",
+      "vault.delete": "deny",
+      "document.view": "allow",
+      "document.upload": "allow",
+      "document.edit": "allow",
+      "document.delete": "deny",
+      "announcement.create": "deny",
+      "announcement.edit": "deny",
+      "announcement.delete": "deny",
+      "integration.view": "allow",
+      "integration.configure": "deny",
+      "integration.manage": "deny",
+      "team.manage": "deny",
+      "role.manage": "deny",
+      "audit.view": "deny",
+      "security.manage": "deny"
+    },
+    "qa": {
+      "project.view": "allow",
+      "project.create": "deny",
+      "project.edit": "deny",
+      "project.delete": "deny",
+      "task.view": "allow",
+      "task.create": "allow",
+      "task.assign": "deny",
+      "task.edit": "allow",
+      "task.move": "allow",
+      "task.delete": "deny",
+      "vault.view": "deny",
+      "vault.reveal": "deny",
+      "vault.create": "deny",
+      "vault.edit": "deny",
+      "vault.delete": "deny",
+      "document.view": "allow",
+      "document.upload": "deny",
+      "document.edit": "deny",
+      "document.delete": "deny",
+      "announcement.create": "deny",
+      "announcement.edit": "deny",
+      "announcement.delete": "deny",
+      "integration.view": "allow",
+      "integration.configure": "deny",
+      "integration.manage": "deny",
+      "team.manage": "deny",
+      "role.manage": "deny",
+      "audit.view": "deny",
+      "security.manage": "deny"
+    },
+    "viewer": {
+      "project.view": "allow",
+      "project.create": "deny",
+      "project.edit": "deny",
+      "project.delete": "deny",
+      "task.view": "allow",
+      "task.create": "deny",
+      "task.assign": "deny",
+      "task.edit": "deny",
+      "task.move": "deny",
+      "task.delete": "deny",
+      "vault.view": "deny",
+      "vault.reveal": "deny",
+      "vault.create": "deny",
+      "vault.edit": "deny",
+      "vault.delete": "deny",
+      "document.view": "allow",
+      "document.upload": "deny",
+      "document.edit": "deny",
+      "document.delete": "deny",
+      "announcement.create": "deny",
+      "announcement.edit": "deny",
+      "announcement.delete": "deny",
+      "integration.view": "allow",
+      "integration.configure": "deny",
+      "integration.manage": "deny",
+      "team.manage": "deny",
+      "role.manage": "deny",
+      "audit.view": "deny",
+      "security.manage": "deny"
+    },
+    "custom_security_auditor": {
+      "project.view": "allow",
+      "project.create": "deny",
+      "project.edit": "deny",
+      "project.delete": "deny",
+      "task.view": "allow",
+      "task.create": "deny",
+      "task.assign": "deny",
+      "task.edit": "deny",
+      "task.move": "deny",
+      "task.delete": "deny",
+      "vault.view": "allow",
+      "vault.reveal": "allow",
+      "vault.create": "deny",
+      "vault.edit": "deny",
+      "vault.delete": "deny",
+      "document.view": "allow",
+      "document.upload": "deny",
+      "document.edit": "deny",
+      "document.delete": "deny",
+      "announcement.create": "deny",
+      "announcement.edit": "deny",
+      "announcement.delete": "deny",
+      "integration.view": "allow",
+      "integration.configure": "deny",
+      "integration.manage": "deny",
+      "team.manage": "deny",
+      "role.manage": "deny",
+      "audit.view": "allow",
+      "security.manage": "deny"
+    }
+  },
+  "projectRoleAssignments": [],
+  "auditLogs": [
+    {
+      "id": "aud-29ac68f836e9",
+      "timestamp": "2026-11-06T06:58:33.323Z",
+      "userId": "user-bc7322e0e590",
+      "action": "task.updated",
+      "summary": "Neel deleted PDM-2 · AWS Root Account",
+      "resourceType": "task",
+      "resourceId": "task-f25ecba728a3",
+      "resourceLabel": "PDM-2",
+      "projectId": "proj-e42770070da1"
+    },
+    {
+      "id": "aud-72700f743b2c",
+      "timestamp": "2026-11-05T09:02:59.057Z",
+      "userId": "user-bc7322e0e590",
+      "action": "task.created",
+      "summary": "Neel created PDM-2 · AWS Root Account",
+      "resourceType": "task",
+      "resourceId": "task-f25ecba728a3",
+      "resourceLabel": "PDM-2",
+      "projectId": "proj-e42770070da1"
+    },
+    {
+      "id": "aud-101ee0501e04",
+      "timestamp": "2026-11-04T10:05:56.348Z",
+      "userId": "user-bc7322e0e590",
+      "action": "task.updated",
+      "summary": "Neel updated PDM-1 · Migrate Tickets from WhatsApp into the Website",
+      "resourceType": "task",
+      "resourceId": "task-6a03e39894e5",
+      "resourceLabel": "PDM-1",
+      "projectId": "proj-e42770070da1",
+      "metadata": {
+        "fields": "title, description, priority, status, dueDate, labels"
+      }
+    },
+    {
+      "id": "aud-350b4c3465a0",
+      "timestamp": "2026-11-04T10:02:42.307Z",
+      "userId": "user-bc7322e0e590",
+      "action": "task.updated",
+      "summary": "Neel updated PDM-1 · Migrate Tickets from WhatsApp into the Website",
+      "resourceType": "task",
+      "resourceId": "task-6a03e39894e5",
+      "resourceLabel": "PDM-1",
+      "projectId": "proj-e42770070da1",
+      "metadata": {
+        "fields": "title, description, priority, status, dueDate, labels"
+      }
+    },
+    {
+      "id": "aud-53a91df3bc0d",
+      "timestamp": "2026-11-04T10:02:41.728Z",
+      "userId": "user-bc7322e0e590",
+      "action": "task.updated",
+      "summary": "Neel updated PDM-1 · Migrate Tickets from WhatsApp into the Website",
+      "resourceType": "task",
+      "resourceId": "task-6a03e39894e5",
+      "resourceLabel": "PDM-1",
+      "projectId": "proj-e42770070da1",
+      "metadata": {
+        "fields": "title, description, priority, status, dueDate, labels"
+      }
+    },
+    {
+      "id": "aud-8c57cac4d032",
+      "timestamp": "2026-11-04T10:02:41.541Z",
+      "userId": "user-bc7322e0e590",
+      "action": "task.updated",
+      "summary": "Neel updated PDM-1 · Migrate Tickets from WhatsApp into the Website",
+      "resourceType": "task",
+      "resourceId": "task-6a03e39894e5",
+      "resourceLabel": "PDM-1",
+      "projectId": "proj-e42770070da1",
+      "metadata": {
+        "fields": "title, description, priority, status, dueDate, labels"
+      }
+    },
+    {
+      "id": "aud-3b6c60059780",
+      "timestamp": "2026-11-04T10:02:41.316Z",
+      "userId": "user-bc7322e0e590",
+      "action": "task.updated",
+      "summary": "Neel updated PDM-1 · Migrate Tickets from WhatsApp into the Website",
+      "resourceType": "task",
+      "resourceId": "task-6a03e39894e5",
+      "resourceLabel": "PDM-1",
+      "projectId": "proj-e42770070da1",
+      "metadata": {
+        "fields": "title, description, priority, status, dueDate, labels"
+      }
+    },
+    {
+      "id": "aud-4d7befcb766b",
+      "timestamp": "2026-11-04T10:01:49.458Z",
+      "userId": "user-bc7322e0e590",
+      "action": "task.updated",
+      "summary": "Neel updated PDM-1 · Migrate Tickets from WhatsApp into the Website",
+      "resourceType": "task",
+      "resourceId": "task-6a03e39894e5",
+      "resourceLabel": "PDM-1",
+      "projectId": "proj-e42770070da1",
+      "metadata": {
+        "fields": "title, description, priority, status, dueDate, labels"
+      }
+    },
+    {
+      "id": "aud-69027722b0e3",
+      "timestamp": "2026-11-04T10:00:22.416Z",
+      "userId": "user-bc7322e0e590",
+      "action": "task.updated",
+      "summary": "Neel updated PDM-1 · Migrate Tickets from WhatsApp into the Website",
+      "resourceType": "task",
+      "resourceId": "task-6a03e39894e5",
+      "resourceLabel": "PDM-1",
+      "projectId": "proj-e42770070da1",
+      "metadata": {
+        "fields": "title, description, priority, status, dueDate, labels"
+      }
+    },
+    {
+      "id": "aud-c87389a35fe9",
+      "timestamp": "2026-11-04T09:51:12.730Z",
+      "userId": "user-bc7322e0e590",
+      "action": "task.updated",
+      "summary": "Neel updated PDM-1 · Migrate Tickets from WhatsApp into the Website",
+      "resourceType": "task",
+      "resourceId": "task-6a03e39894e5",
+      "resourceLabel": "PDM-1",
+      "projectId": "proj-e42770070da1",
+      "metadata": {
+        "fields": "title, description, priority, status, dueDate, labels"
+      }
+    },
+    {
+      "id": "aud-0e36e809f349",
+      "timestamp": "2026-11-04T09:51:12.598Z",
+      "userId": "user-bc7322e0e590",
+      "action": "task.updated",
+      "summary": "Neel updated PDM-1 · Migrate Tickets from WhatsApp into the Website",
+      "resourceType": "task",
+      "resourceId": "task-6a03e39894e5",
+      "resourceLabel": "PDM-1",
+      "projectId": "proj-e42770070da1",
+      "metadata": {
+        "fields": "title, description, priority, status, dueDate, labels"
+      }
+    },
+    {
+      "id": "aud-4a8185911085",
+      "timestamp": "2026-11-04T09:51:12.416Z",
+      "userId": "user-bc7322e0e590",
+      "action": "task.updated",
+      "summary": "Neel updated PDM-1 · Migrate Tickets from WhatsApp into the Website",
+      "resourceType": "task",
+      "resourceId": "task-6a03e39894e5",
+      "resourceLabel": "PDM-1",
+      "projectId": "proj-e42770070da1",
+      "metadata": {
+        "fields": "title, description, priority, status, dueDate, labels"
+      }
+    },
+    {
+      "id": "aud-a1a9d753c455",
+      "timestamp": "2026-11-04T09:51:12.191Z",
+      "userId": "user-bc7322e0e590",
+      "action": "task.updated",
+      "summary": "Neel updated PDM-1 · Migrate Tickets from WhatsApp into the Website",
+      "resourceType": "task",
+      "resourceId": "task-6a03e39894e5",
+      "resourceLabel": "PDM-1",
+      "projectId": "proj-e42770070da1",
+      "metadata": {
+        "fields": "title, description, priority, status, dueDate, labels"
+      }
+    },
+    {
+      "id": "aud-ba5f98ef9ba7",
+      "timestamp": "2026-11-04T09:51:12.047Z",
+      "userId": "user-bc7322e0e590",
+      "action": "task.updated",
+      "summary": "Neel updated PDM-1 · Migrate Tickets from WhatsApp into the Website",
+      "resourceType": "task",
+      "resourceId": "task-6a03e39894e5",
+      "resourceLabel": "PDM-1",
+      "projectId": "proj-e42770070da1",
+      "metadata": {
+        "fields": "title, description, priority, status, dueDate, labels"
+      }
+    },
+    {
+      "id": "aud-c750a9172cac",
+      "timestamp": "2026-11-04T09:49:35.532Z",
+      "userId": "user-bc7322e0e590",
+      "action": "task.updated",
+      "summary": "Neel updated PDM-1 · Migrate Tickets from WhatsApp into the Website",
+      "resourceType": "task",
+      "resourceId": "task-6a03e39894e5",
+      "resourceLabel": "PDM-1",
+      "projectId": "proj-e42770070da1",
+      "metadata": {
+        "fields": "title, description, priority, status, dueDate, labels"
+      }
+    },
+    {
+      "id": "aud-c316cb67885e",
+      "timestamp": "2026-11-04T09:49:35.383Z",
+      "userId": "user-bc7322e0e590",
+      "action": "task.updated",
+      "summary": "Neel updated PDM-1 · Migrate Tickets from WhatsApp into the Website",
+      "resourceType": "task",
+      "resourceId": "task-6a03e39894e5",
+      "resourceLabel": "PDM-1",
+      "projectId": "proj-e42770070da1",
+      "metadata": {
+        "fields": "title, description, priority, status, dueDate, labels"
+      }
+    },
+    {
+      "id": "aud-107da23eb6cc",
+      "timestamp": "2026-11-04T09:49:35.234Z",
+      "userId": "user-bc7322e0e590",
+      "action": "task.updated",
+      "summary": "Neel updated PDM-1 · Migrate Tickets from WhatsApp into the Website",
+      "resourceType": "task",
+      "resourceId": "task-6a03e39894e5",
+      "resourceLabel": "PDM-1",
+      "projectId": "proj-e42770070da1",
+      "metadata": {
+        "fields": "title, description, priority, status, dueDate, labels"
+      }
+    },
+    {
+      "id": "aud-b4bec32dc81e",
+      "timestamp": "2026-11-04T09:49:35.104Z",
+      "userId": "user-bc7322e0e590",
+      "action": "task.updated",
+      "summary": "Neel updated PDM-1 · Migrate Tickets from WhatsApp into the Website",
+      "resourceType": "task",
+      "resourceId": "task-6a03e39894e5",
+      "resourceLabel": "PDM-1",
+      "projectId": "proj-e42770070da1",
+      "metadata": {
+        "fields": "title, description, priority, status, dueDate, labels"
+      }
+    },
+    {
+      "id": "aud-28f7bda37159",
+      "timestamp": "2026-11-04T09:49:34.080Z",
+      "userId": "user-bc7322e0e590",
+      "action": "task.updated",
+      "summary": "Neel updated PDM-1 · Migrate Tickets from WhatsApp into the Website",
+      "resourceType": "task",
+      "resourceId": "task-6a03e39894e5",
+      "resourceLabel": "PDM-1",
+      "projectId": "proj-e42770070da1",
+      "metadata": {
+        "fields": "title, description, priority, status, dueDate, labels"
+      }
+    },
+    {
+      "id": "aud-44bc61a352d4",
+      "timestamp": "2026-11-04T09:49:33.935Z",
+      "userId": "user-bc7322e0e590",
+      "action": "task.updated",
+      "summary": "Neel updated PDM-1 · Migrate Tickets from WhatsApp into the Website",
+      "resourceType": "task",
+      "resourceId": "task-6a03e39894e5",
+      "resourceLabel": "PDM-1",
+      "projectId": "proj-e42770070da1",
+      "metadata": {
+        "fields": "title, description, priority, status, dueDate, labels"
+      }
+    },
+    {
+      "id": "aud-c6931b792543",
+      "timestamp": "2026-11-04T09:49:33.770Z",
+      "userId": "user-bc7322e0e590",
+      "action": "task.updated",
+      "summary": "Neel updated PDM-1 · Migrate Tickets from WhatsApp into the Website",
+      "resourceType": "task",
+      "resourceId": "task-6a03e39894e5",
+      "resourceLabel": "PDM-1",
+      "projectId": "proj-e42770070da1",
+      "metadata": {
+        "fields": "title, description, priority, status, dueDate, labels"
+      }
+    },
+    {
+      "id": "aud-c36c2d9e6e84",
+      "timestamp": "2026-11-04T09:49:32.833Z",
+      "userId": "user-bc7322e0e590",
+      "action": "task.updated",
+      "summary": "Neel updated PDM-1 · Migrate Tickets from WhatsApp into the Website",
+      "resourceType": "task",
+      "resourceId": "task-6a03e39894e5",
+      "resourceLabel": "PDM-1",
+      "projectId": "proj-e42770070da1",
+      "metadata": {
+        "fields": "title, description, priority, status, dueDate, labels"
+      }
+    },
+    {
+      "id": "aud-9e1a7caedd68",
+      "timestamp": "2026-11-04T09:49:32.644Z",
+      "userId": "user-bc7322e0e590",
+      "action": "task.updated",
+      "summary": "Neel updated PDM-1 · Migrate Tickets from WhatsApp into the Website",
+      "resourceType": "task",
+      "resourceId": "task-6a03e39894e5",
+      "resourceLabel": "PDM-1",
+      "projectId": "proj-e42770070da1",
+      "metadata": {
+        "fields": "title, description, priority, status, dueDate, labels"
+      }
+    },
+    {
+      "id": "aud-704b1258ccad",
+      "timestamp": "2026-11-04T09:49:32.045Z",
+      "userId": "user-bc7322e0e590",
+      "action": "task.updated",
+      "summary": "Neel updated PDM-1 · Migrate Tickets from WhatsApp into the Website",
+      "resourceType": "task",
+      "resourceId": "task-6a03e39894e5",
+      "resourceLabel": "PDM-1",
+      "projectId": "proj-e42770070da1",
+      "metadata": {
+        "fields": "title, description, priority, status, dueDate, labels"
+      }
+    },
+    {
+      "id": "aud-a2f6bfaab454",
+      "timestamp": "2026-11-04T09:49:31.901Z",
+      "userId": "user-bc7322e0e590",
+      "action": "task.updated",
+      "summary": "Neel updated PDM-1 · Migrate Tickets from WhatsApp into the Website",
+      "resourceType": "task",
+      "resourceId": "task-6a03e39894e5",
+      "resourceLabel": "PDM-1",
+      "projectId": "proj-e42770070da1",
+      "metadata": {
+        "fields": "title, description, priority, status, dueDate, labels"
+      }
+    },
+    {
+      "id": "aud-128538070700",
+      "timestamp": "2026-11-04T08:57:11.448Z",
+      "userId": "user-bc7322e0e590",
+      "action": "settings.updated",
+      "summary": "Neel disabled multi-factor authentication",
+      "resourceType": "user",
+      "resourceId": "user-bc7322e0e590",
+      "resourceLabel": "neel@mailinator.com"
+    },
+    {
+      "id": "aud-202360b18a1e",
+      "timestamp": "2026-11-04T08:57:11.445Z",
+      "userId": "user-bc7322e0e590",
+      "action": "settings.updated",
+      "summary": "Neel updated organization security policy",
+      "resourceType": "security_settings",
+      "resourceId": "org",
+      "resourceLabel": "Okta (WorkSphere)",
+      "metadata": {
+        "fields": "passwordMinLength, passwordRequireUppercase, passwordRequireNumber, passwordRequireSymbol, passwordExpiryDays, mfaPolicy, sessionTimeoutMinutes, idleLockMinutes, maxSessionsPerUser, ssoProvider, ssoStatus, ipAllowlistEnabled, ipAllowlist, vaultRevealRequiresConfirm, vaultRevealAutoHideSeconds, loginAlertEmail"
+      }
+    },
+    {
+      "id": "aud-5874bdaccaba",
+      "timestamp": "2026-11-04T08:57:11.436Z",
+      "userId": "user-bc7322e0e590",
+      "action": "settings.updated",
+      "summary": "Neel updated organization security policy",
+      "resourceType": "security_settings",
+      "resourceId": "org",
+      "resourceLabel": "Okta (WorkSphere)",
+      "metadata": {
+        "fields": "passwordMinLength, passwordRequireUppercase, passwordRequireNumber, passwordRequireSymbol, passwordExpiryDays, mfaPolicy, sessionTimeoutMinutes, idleLockMinutes, maxSessionsPerUser, ssoProvider, ssoStatus, ipAllowlistEnabled, ipAllowlist, vaultRevealRequiresConfirm, vaultRevealAutoHideSeconds, loginAlertEmail"
+      }
+    },
+    {
+      "id": "aud-0abc68f54368",
+      "timestamp": "2026-11-04T08:57:11.432Z",
+      "userId": "user-bc7322e0e590",
+      "action": "settings.updated",
+      "summary": "Neel updated organization security policy",
+      "resourceType": "security_settings",
+      "resourceId": "org",
+      "resourceLabel": "Okta (WorkSphere)",
+      "metadata": {
+        "fields": "passwordMinLength, passwordRequireUppercase, passwordRequireNumber, passwordRequireSymbol, passwordExpiryDays, mfaPolicy, sessionTimeoutMinutes, idleLockMinutes, maxSessionsPerUser, ssoProvider, ssoStatus, ipAllowlistEnabled, ipAllowlist, vaultRevealRequiresConfirm, vaultRevealAutoHideSeconds, loginAlertEmail"
+      }
+    },
+    {
+      "id": "aud-7fc7d4e47050",
+      "timestamp": "2026-11-04T08:57:11.424Z",
+      "userId": "user-bc7322e0e590",
+      "action": "settings.updated",
+      "summary": "Neel updated organization security policy",
+      "resourceType": "security_settings",
+      "resourceId": "org",
+      "resourceLabel": "Okta (WorkSphere)",
+      "metadata": {
+        "fields": "passwordMinLength, passwordRequireUppercase, passwordRequireNumber, passwordRequireSymbol, passwordExpiryDays, mfaPolicy, sessionTimeoutMinutes, idleLockMinutes, maxSessionsPerUser, ssoProvider, ssoStatus, ipAllowlistEnabled, ipAllowlist, vaultRevealRequiresConfirm, vaultRevealAutoHideSeconds, loginAlertEmail"
+      }
+    },
+    {
+      "id": "aud-382f8fad991e",
+      "timestamp": "2026-11-04T08:57:11.397Z",
+      "userId": "user-bc7322e0e590",
+      "action": "settings.updated",
+      "summary": "Neel updated organization security policy",
+      "resourceType": "security_settings",
+      "resourceId": "org",
+      "resourceLabel": "Okta (WorkSphere)",
+      "metadata": {
+        "fields": "passwordMinLength, passwordRequireUppercase, passwordRequireNumber, passwordRequireSymbol, passwordExpiryDays, mfaPolicy, sessionTimeoutMinutes, idleLockMinutes, maxSessionsPerUser, ssoProvider, ssoStatus, ipAllowlistEnabled, ipAllowlist, vaultRevealRequiresConfirm, vaultRevealAutoHideSeconds, loginAlertEmail"
+      }
+    },
+    {
+      "id": "aud-59f6682397a1",
+      "timestamp": "2026-11-04T08:57:11.389Z",
+      "userId": "user-bc7322e0e590",
+      "action": "settings.updated",
+      "summary": "Neel enabled multi-factor authentication",
+      "resourceType": "user",
+      "resourceId": "user-bc7322e0e590",
+      "resourceLabel": "neel@mailinator.com"
+    },
+    {
+      "id": "aud-34c954c0fbd7",
+      "timestamp": "2026-11-04T08:57:09.371Z",
+      "userId": "user-bc7322e0e590",
+      "action": "project.deleted",
+      "summary": "Neel deleted project Smoke Test Project",
+      "resourceType": "project",
+      "resourceId": "proj-911135a85f5e",
+      "resourceLabel": "Smoke Test Project"
+    },
+    {
+      "id": "aud-ef3f85a5ed8f",
+      "timestamp": "2026-11-04T08:57:09.363Z",
+      "userId": "user-bc7322e0e590",
+      "action": "settings.updated",
+      "summary": "Neel updated organization security policy",
+      "resourceType": "security_settings",
+      "resourceId": "org",
+      "resourceLabel": "Okta (WorkSphere)",
+      "metadata": {
+        "fields": "passwordMinLength, passwordRequireUppercase, passwordRequireNumber, passwordRequireSymbol, passwordExpiryDays, mfaPolicy, sessionTimeoutMinutes, idleLockMinutes, maxSessionsPerUser, ssoProvider, ssoStatus, ipAllowlistEnabled, ipAllowlist, vaultRevealRequiresConfirm, vaultRevealAutoHideSeconds, loginAlertEmail"
+      }
+    },
+    {
+      "id": "aud-a0d31a955228",
+      "timestamp": "2026-11-04T08:57:09.348Z",
+      "userId": "user-bc7322e0e590",
+      "action": "integration.disconnected",
+      "summary": "Neel disconnected the gitlab repository",
+      "resourceType": "integration",
+      "resourceId": "gitlab",
+      "resourceLabel": "gitlab",
+      "projectId": "proj-911135a85f5e"
+    },
+    {
+      "id": "aud-e0bf5544e909",
+      "timestamp": "2026-11-04T08:57:09.337Z",
+      "userId": "user-bc7322e0e590",
+      "action": "integration.connected",
+      "summary": "Neel connected gitlab repository worksphere/smoke",
+      "resourceType": "integration",
+      "resourceId": "gitlab",
+      "resourceLabel": "worksphere/smoke",
+      "projectId": "proj-911135a85f5e"
+    },
+    {
+      "id": "aud-7583a943da12",
+      "timestamp": "2026-11-04T08:57:09.312Z",
+      "userId": "user-bc7322e0e590",
+      "action": "announcement.created",
+      "summary": "Neel deleted announcement Smoke notice",
+      "resourceType": "announcement",
+      "resourceId": "ann-517c88f3cf07",
+      "resourceLabel": "Smoke notice",
+      "projectId": "proj-911135a85f5e"
+    },
+    {
+      "id": "aud-49fcd9c22bb3",
+      "timestamp": "2026-11-04T08:57:09.311Z",
+      "userId": "user-bc7322e0e590",
+      "action": "announcement.created",
+      "summary": "Neel edited announcement Smoke notice",
+      "resourceType": "announcement",
+      "resourceId": "ann-517c88f3cf07",
+      "resourceLabel": "Smoke notice",
+      "projectId": "proj-911135a85f5e",
+      "metadata": {
+        "fields": "title, content, priority, pinned, archived"
+      }
+    },
+    {
+      "id": "aud-851578f73b09",
+      "timestamp": "2026-11-04T08:57:09.308Z",
+      "userId": "user-bc7322e0e590",
+      "action": "announcement.created",
+      "summary": "Neel published Smoke notice",
+      "resourceType": "announcement",
+      "resourceId": "ann-517c88f3cf07",
+      "resourceLabel": "Smoke notice",
+      "projectId": "proj-911135a85f5e"
+    },
+    {
+      "id": "aud-c5707620ad6f",
+      "timestamp": "2026-11-04T08:57:09.305Z",
+      "userId": "user-bc7322e0e590",
+      "action": "document.deleted",
+      "summary": "Neel deleted smoke-report.pdf",
+      "resourceType": "document",
+      "resourceId": "doc-d2045d234447",
+      "resourceLabel": "smoke-report.pdf",
+      "projectId": "proj-911135a85f5e"
+    },
+    {
+      "id": "aud-70f0985686d6",
+      "timestamp": "2026-11-04T08:57:09.303Z",
+      "userId": "user-bc7322e0e590",
+      "action": "document.uploaded",
+      "summary": "Neel updated smoke-report.pdf",
+      "resourceType": "document",
+      "resourceId": "doc-d2045d234447",
+      "resourceLabel": "smoke-report.pdf",
+      "projectId": "proj-911135a85f5e",
+      "metadata": {
+        "fields": "name, folder, access, pinned, version"
+      }
+    },
+    {
+      "id": "aud-bffcc3f16ac6",
+      "timestamp": "2026-11-04T08:57:09.301Z",
+      "userId": "user-bc7322e0e590",
+      "action": "document.uploaded",
+      "summary": "Neel uploaded smoke-report.pdf",
+      "resourceType": "document",
+      "resourceId": "doc-d2045d234447",
+      "resourceLabel": "smoke-report.pdf",
+      "projectId": "proj-911135a85f5e",
+      "metadata": {
+        "type": "pdf",
+        "size": "2 KB"
+      }
+    },
+    {
+      "id": "aud-01df344c68f4",
+      "timestamp": "2026-11-04T08:57:09.297Z",
+      "userId": "user-bc7322e0e590",
+      "action": "vault.revealed",
+      "summary": "Neel revealed Smoke Secret",
+      "resourceType": "vault",
+      "resourceId": "vault-ad646abb7c06",
+      "resourceLabel": "Smoke Secret",
+      "projectId": "proj-911135a85f5e"
+    },
+    {
+      "id": "aud-09052d1458ea",
+      "timestamp": "2026-11-04T08:57:09.296Z",
+      "userId": "user-bc7322e0e590",
+      "action": "vault.updated",
+      "summary": "Neel rotated vault item Smoke Secret",
+      "resourceType": "vault",
+      "resourceId": "vault-ad646abb7c06",
+      "resourceLabel": "Smoke Secret",
+      "projectId": "proj-911135a85f5e",
+      "metadata": {
+        "rotated": "true"
+      }
+    },
+    {
+      "id": "aud-6139bbda08b6",
+      "timestamp": "2026-11-04T08:57:09.291Z",
+      "userId": "user-bc7322e0e590",
+      "action": "vault.revealed",
+      "summary": "Neel revealed Smoke Secret",
+      "resourceType": "vault",
+      "resourceId": "vault-ad646abb7c06",
+      "resourceLabel": "Smoke Secret",
+      "projectId": "proj-911135a85f5e"
+    },
+    {
+      "id": "aud-11b0c7e7a6d9",
+      "timestamp": "2026-11-04T08:57:09.281Z",
+      "userId": "user-bc7322e0e590",
+      "action": "vault.updated",
+      "summary": "Neel created vault item Smoke Secret",
+      "resourceType": "vault",
+      "resourceId": "vault-ad646abb7c06",
+      "resourceLabel": "Smoke Secret",
+      "projectId": "proj-911135a85f5e",
+      "metadata": {
+        "environment": "staging"
+      }
+    },
+    {
+      "id": "aud-c5b26dae0670",
+      "timestamp": "2026-11-04T08:57:09.269Z",
+      "userId": "user-bc7322e0e590",
+      "action": "task.moved",
+      "summary": "Neel updated SMOKET-1 · Smoke task",
+      "resourceType": "task",
+      "resourceId": "task-fc0e3dfd261a",
+      "resourceLabel": "SMOKET-1",
+      "projectId": "proj-911135a85f5e",
+      "metadata": {
+        "fields": "status"
+      }
+    },
+    {
+      "id": "aud-93f65130e280",
+      "timestamp": "2026-11-04T08:57:09.258Z",
+      "userId": "user-bc7322e0e590",
+      "action": "task.moved",
+      "summary": "Neel updated SMOKET-1 · Smoke task",
+      "resourceType": "task",
+      "resourceId": "task-fc0e3dfd261a",
+      "resourceLabel": "SMOKET-1",
+      "projectId": "proj-911135a85f5e",
+      "metadata": {
+        "fields": "status"
+      }
+    },
+    {
+      "id": "aud-7d47e64b5da9",
+      "timestamp": "2026-11-04T08:57:09.255Z",
+      "userId": "user-bc7322e0e590",
+      "action": "task.created",
+      "summary": "Neel created SMOKET-1 · Smoke task",
+      "resourceType": "task",
+      "resourceId": "task-fc0e3dfd261a",
+      "resourceLabel": "SMOKET-1",
+      "projectId": "proj-911135a85f5e"
+    },
+    {
+      "id": "aud-d1d0c12c045b",
+      "timestamp": "2026-11-04T08:57:09.252Z",
+      "userId": "user-bc7322e0e590",
+      "action": "project.created",
+      "summary": "Neel created project Smoke Test Project",
+      "resourceType": "project",
+      "resourceId": "proj-911135a85f5e",
+      "resourceLabel": "Smoke Test Project",
+      "projectId": "proj-911135a85f5e"
+    },
+    {
+      "id": "aud-95025b2283fd",
+      "timestamp": "2026-11-04T08:17:27.307Z",
+      "userId": "user-bc7322e0e590",
+      "action": "task.updated",
+      "summary": "Neel updated PDM-1 · Migrate Tickets from WhatsApp into the Website",
+      "resourceType": "task",
+      "resourceId": "task-6a03e39894e5",
+      "resourceLabel": "PDM-1",
+      "projectId": "proj-e42770070da1",
+      "metadata": {
+        "fields": "status"
+      }
+    },
+    {
+      "id": "aud-c09d31dcaee4",
+      "timestamp": "2026-11-04T08:06:38.521Z",
+      "userId": "user-bc7322e0e590",
+      "action": "task.updated",
+      "summary": "Neel updated PDM-1 · Migrate Tickets from WhatsApp into the Website",
+      "resourceType": "task",
+      "resourceId": "task-6a03e39894e5",
+      "resourceLabel": "PDM-1",
+      "projectId": "proj-e42770070da1",
+      "metadata": {
+        "fields": "title, description, priority, status, dueDate, labels"
+      }
+    },
+    {
+      "id": "aud-591364aa935e",
+      "timestamp": "2026-11-04T08:06:32.474Z",
+      "userId": "user-bc7322e0e590",
+      "action": "task.moved",
+      "summary": "Neel updated PDM-1 · Migrate Tickets from WhatsApp into the Website",
+      "resourceType": "task",
+      "resourceId": "task-6a03e39894e5",
+      "resourceLabel": "PDM-1",
+      "projectId": "proj-e42770070da1",
+      "metadata": {
+        "fields": "title, description, priority, status, dueDate, labels"
+      }
+    },
+    {
+      "id": "aud-6d9a3035476a",
+      "timestamp": "2026-11-03T13:07:58.254Z",
+      "userId": "user-bc7322e0e590",
+      "action": "task.updated",
+      "summary": "Neel updated PDM-1 · Migrate Tickets from WhatsApp into the Website",
+      "resourceType": "task",
+      "resourceId": "task-6a03e39894e5",
+      "resourceLabel": "PDM-1",
+      "projectId": "proj-e42770070da1",
+      "metadata": {
+        "fields": "title, description, priority, status, dueDate, labels"
+      }
+    },
+    {
+      "id": "aud-5dadf11a6360",
+      "timestamp": "2026-11-03T13:07:51.938Z",
+      "userId": "user-bc7322e0e590",
+      "action": "task.updated",
+      "summary": "Neel updated PDM-1 · Migrate Tickets from WhatsApp into the Website",
+      "resourceType": "task",
+      "resourceId": "task-6a03e39894e5",
+      "resourceLabel": "PDM-1",
+      "projectId": "proj-e42770070da1",
+      "metadata": {
+        "fields": "title, description, priority, status, dueDate, labels"
+      }
+    },
+    {
+      "id": "aud-8ba4df8ed01f",
+      "timestamp": "2026-11-03T13:07:45.837Z",
+      "userId": "user-bc7322e0e590",
+      "action": "task.updated",
+      "summary": "Neel updated PDM-1 · Migrate Tickets from WhatsApp into the Website",
+      "resourceType": "task",
+      "resourceId": "task-6a03e39894e5",
+      "resourceLabel": "PDM-1",
+      "projectId": "proj-e42770070da1",
+      "metadata": {
+        "fields": "title, description, priority, status, dueDate, labels"
+      }
+    },
+    {
+      "id": "aud-1f2b16e65b60",
+      "timestamp": "2026-11-03T13:07:42.896Z",
+      "userId": "user-bc7322e0e590",
+      "action": "task.updated",
+      "summary": "Neel updated PDM-1 · Migrate Tickets from WhatsApp into the Website",
+      "resourceType": "task",
+      "resourceId": "task-6a03e39894e5",
+      "resourceLabel": "PDM-1",
+      "projectId": "proj-e42770070da1",
+      "metadata": {
+        "fields": "title, description, priority, status, dueDate, labels"
+      }
+    },
+    {
+      "id": "aud-a6c859497de4",
+      "timestamp": "2026-11-03T13:07:42.094Z",
+      "userId": "user-bc7322e0e590",
+      "action": "task.updated",
+      "summary": "Neel updated PDM-1 · Migrate Tickets from WhatsApp into the Website",
+      "resourceType": "task",
+      "resourceId": "task-6a03e39894e5",
+      "resourceLabel": "PDM-1",
+      "projectId": "proj-e42770070da1",
+      "metadata": {
+        "fields": "title, description, priority, status, dueDate, labels"
+      }
+    },
+    {
+      "id": "aud-c34ae2662cfa",
+      "timestamp": "2026-11-03T13:07:41.394Z",
+      "userId": "user-bc7322e0e590",
+      "action": "task.updated",
+      "summary": "Neel updated PDM-1 · Migrate Tickets from WhatsApp into the Website",
+      "resourceType": "task",
+      "resourceId": "task-6a03e39894e5",
+      "resourceLabel": "PDM-1",
+      "projectId": "proj-e42770070da1",
+      "metadata": {
+        "fields": "title, description, priority, status, dueDate, labels"
+      }
+    },
+    {
+      "id": "aud-a09bdc9b00f3",
+      "timestamp": "2026-11-03T13:07:38.052Z",
+      "userId": "user-bc7322e0e590",
+      "action": "task.updated",
+      "summary": "Neel updated PDM-1 · Migrate Tickets from WhatsApp into the Website",
+      "resourceType": "task",
+      "resourceId": "task-6a03e39894e5",
+      "resourceLabel": "PDM-1",
+      "projectId": "proj-e42770070da1",
+      "metadata": {
+        "fields": "title, description, priority, status, dueDate, labels"
+      }
+    },
+    {
+      "id": "aud-f02a1da7a897",
+      "timestamp": "2026-11-03T13:07:37.213Z",
+      "userId": "user-bc7322e0e590",
+      "action": "task.updated",
+      "summary": "Neel updated PDM-1 · Migrate Tickets from WhatsApp into the Website",
+      "resourceType": "task",
+      "resourceId": "task-6a03e39894e5",
+      "resourceLabel": "PDM-1",
+      "projectId": "proj-e42770070da1",
+      "metadata": {
+        "fields": "title, description, priority, status, dueDate, labels"
+      }
+    },
+    {
+      "id": "aud-396b6ca261ae",
+      "timestamp": "2026-11-03T13:07:36.963Z",
+      "userId": "user-bc7322e0e590",
+      "action": "task.updated",
+      "summary": "Neel updated PDM-1 · Migrate Tickets from WhatsApp into the Website",
+      "resourceType": "task",
+      "resourceId": "task-6a03e39894e5",
+      "resourceLabel": "PDM-1",
+      "projectId": "proj-e42770070da1",
+      "metadata": {
+        "fields": "title, description, priority, status, dueDate, labels"
+      }
+    },
+    {
+      "id": "aud-d2ea8bd48d2e",
+      "timestamp": "2026-11-03T13:07:36.511Z",
+      "userId": "user-bc7322e0e590",
+      "action": "task.updated",
+      "summary": "Neel updated PDM-1 · Migrate Tickets from WhatsApp into the Website",
+      "resourceType": "task",
+      "resourceId": "task-6a03e39894e5",
+      "resourceLabel": "PDM-1",
+      "projectId": "proj-e42770070da1",
+      "metadata": {
+        "fields": "title, description, priority, status, dueDate, labels"
+      }
+    },
+    {
+      "id": "aud-1bf07643c3c6",
+      "timestamp": "2026-11-03T13:07:36.056Z",
+      "userId": "user-bc7322e0e590",
+      "action": "task.updated",
+      "summary": "Neel updated PDM-1 · Migrate Tickets from WhatsApp into the Website",
+      "resourceType": "task",
+      "resourceId": "task-6a03e39894e5",
+      "resourceLabel": "PDM-1",
+      "projectId": "proj-e42770070da1",
+      "metadata": {
+        "fields": "title, description, priority, status, dueDate, labels"
+      }
+    },
+    {
+      "id": "aud-1d1fa26d2354",
+      "timestamp": "2026-11-03T13:07:34.850Z",
+      "userId": "user-bc7322e0e590",
+      "action": "task.updated",
+      "summary": "Neel updated PDM-1 · Migrate Tickets from WhatsApp into the Website",
+      "resourceType": "task",
+      "resourceId": "task-6a03e39894e5",
+      "resourceLabel": "PDM-1",
+      "projectId": "proj-e42770070da1",
+      "metadata": {
+        "fields": "title, description, priority, status, dueDate, labels"
+      }
+    },
+    {
+      "id": "aud-de82e1256dc6",
+      "timestamp": "2026-11-03T13:07:34.684Z",
+      "userId": "user-bc7322e0e590",
+      "action": "task.updated",
+      "summary": "Neel updated PDM-1 · Migrate Tickets from WhatsApp into the Website",
+      "resourceType": "task",
+      "resourceId": "task-6a03e39894e5",
+      "resourceLabel": "PDM-1",
+      "projectId": "proj-e42770070da1",
+      "metadata": {
+        "fields": "title, description, priority, status, dueDate, labels"
+      }
+    },
+    {
+      "id": "aud-40166c63d8fb",
+      "timestamp": "2026-11-03T13:07:21.119Z",
+      "userId": "user-bc7322e0e590",
+      "action": "task.updated",
+      "summary": "Neel updated PDM-1 · Migrate Tickets from WhatsApp into the Website",
+      "resourceType": "task",
+      "resourceId": "task-6a03e39894e5",
+      "resourceLabel": "PDM-1",
+      "projectId": "proj-e42770070da1",
+      "metadata": {
+        "fields": "title, description, priority, status, dueDate, labels"
+      }
+    },
+    {
+      "id": "aud-3f55e2731c27",
+      "timestamp": "2026-11-03T13:07:21.012Z",
+      "userId": "user-bc7322e0e590",
+      "action": "task.updated",
+      "summary": "Neel updated PDM-1 · Migrate Tickets from WhatsApp into the Website",
+      "resourceType": "task",
+      "resourceId": "task-6a03e39894e5",
+      "resourceLabel": "PDM-1",
+      "projectId": "proj-e42770070da1",
+      "metadata": {
+        "fields": "title, description, priority, status, dueDate, labels"
+      }
+    },
+    {
+      "id": "aud-5070d11eeab3",
+      "timestamp": "2026-11-03T13:07:20.844Z",
+      "userId": "user-bc7322e0e590",
+      "action": "task.updated",
+      "summary": "Neel updated PDM-1 · Migrate Tickets from WhatsApp into the Website",
+      "resourceType": "task",
+      "resourceId": "task-6a03e39894e5",
+      "resourceLabel": "PDM-1",
+      "projectId": "proj-e42770070da1",
+      "metadata": {
+        "fields": "title, description, priority, status, dueDate, labels"
+      }
+    },
+    {
+      "id": "aud-79120c30bd1a",
+      "timestamp": "2026-11-03T13:07:20.082Z",
+      "userId": "user-bc7322e0e590",
+      "action": "task.updated",
+      "summary": "Neel updated PDM-1 · Migrate Tickets from WhatsApp into the Website",
+      "resourceType": "task",
+      "resourceId": "task-6a03e39894e5",
+      "resourceLabel": "PDM-1",
+      "projectId": "proj-e42770070da1",
+      "metadata": {
+        "fields": "title, description, priority, status, dueDate, labels"
+      }
+    },
+    {
+      "id": "aud-ee8b49491dfa",
+      "timestamp": "2026-11-03T13:07:19.916Z",
+      "userId": "user-bc7322e0e590",
+      "action": "task.updated",
+      "summary": "Neel updated PDM-1 · Migrate Tickets from WhatsApp into the Website",
+      "resourceType": "task",
+      "resourceId": "task-6a03e39894e5",
+      "resourceLabel": "PDM-1",
+      "projectId": "proj-e42770070da1",
+      "metadata": {
+        "fields": "title, description, priority, status, dueDate, labels"
+      }
+    },
+    {
+      "id": "aud-c7460f287b92",
+      "timestamp": "2026-11-03T13:07:19.750Z",
+      "userId": "user-bc7322e0e590",
+      "action": "task.updated",
+      "summary": "Neel updated PDM-1 · Migrate Tickets from WhatsApp into the Website",
+      "resourceType": "task",
+      "resourceId": "task-6a03e39894e5",
+      "resourceLabel": "PDM-1",
+      "projectId": "proj-e42770070da1",
+      "metadata": {
+        "fields": "title, description, priority, status, dueDate, labels"
+      }
+    },
+    {
+      "id": "aud-6026977a21ec",
+      "timestamp": "2026-11-03T13:07:19.581Z",
+      "userId": "user-bc7322e0e590",
+      "action": "task.updated",
+      "summary": "Neel updated PDM-1 · Migrate Tickets from WhatsApp into the Website",
+      "resourceType": "task",
+      "resourceId": "task-6a03e39894e5",
+      "resourceLabel": "PDM-1",
+      "projectId": "proj-e42770070da1",
+      "metadata": {
+        "fields": "title, description, priority, status, dueDate, labels"
+      }
+    },
+    {
+      "id": "aud-4766e576e82d",
+      "timestamp": "2026-11-03T13:07:18.262Z",
+      "userId": "user-bc7322e0e590",
+      "action": "task.updated",
+      "summary": "Neel updated PDM-1 · Migrate Tickets from WhatsApp into the Website",
+      "resourceType": "task",
+      "resourceId": "task-6a03e39894e5",
+      "resourceLabel": "PDM-1",
+      "projectId": "proj-e42770070da1",
+      "metadata": {
+        "fields": "title, description, priority, status, dueDate, labels"
+      }
+    },
+    {
+      "id": "aud-7baee03d4fca",
+      "timestamp": "2026-11-03T13:07:18.232Z",
+      "userId": "user-bc7322e0e590",
+      "action": "task.updated",
+      "summary": "Neel updated PDM-1 · Migrate Tickets from WhatsApp into the Website",
+      "resourceType": "task",
+      "resourceId": "task-6a03e39894e5",
+      "resourceLabel": "PDM-1",
+      "projectId": "proj-e42770070da1",
+      "metadata": {
+        "fields": "title, description, priority, status, dueDate, labels"
+      }
+    },
+    {
+      "id": "aud-e884878cb1ce",
+      "timestamp": "2026-11-03T13:07:17.467Z",
+      "userId": "user-bc7322e0e590",
+      "action": "task.updated",
+      "summary": "Neel updated PDM-1 · Migrate Tickets from WhatsApp into the Website",
+      "resourceType": "task",
+      "resourceId": "task-6a03e39894e5",
+      "resourceLabel": "PDM-1",
+      "projectId": "proj-e42770070da1",
+      "metadata": {
+        "fields": "title, description, priority, status, dueDate, labels"
+      }
+    },
+    {
+      "id": "aud-597fa9c4fa85",
+      "timestamp": "2026-11-03T13:07:16.664Z",
+      "userId": "user-bc7322e0e590",
+      "action": "task.updated",
+      "summary": "Neel updated PDM-1 · Migrate Tickets from WhatsApp into the Website",
+      "resourceType": "task",
+      "resourceId": "task-6a03e39894e5",
+      "resourceLabel": "PDM-1",
+      "projectId": "proj-e42770070da1",
+      "metadata": {
+        "fields": "title, description, priority, status, dueDate, labels"
+      }
+    },
+    {
+      "id": "aud-cd506f2ff20b",
+      "timestamp": "2026-11-03T13:07:15.938Z",
+      "userId": "user-bc7322e0e590",
+      "action": "task.updated",
+      "summary": "Neel updated PDM-1 · Migrate Tickets from WhatsApp into the Website",
+      "resourceType": "task",
+      "resourceId": "task-6a03e39894e5",
+      "resourceLabel": "PDM-1",
+      "projectId": "proj-e42770070da1",
+      "metadata": {
+        "fields": "title, description, priority, status, dueDate, labels"
+      }
+    },
+    {
+      "id": "aud-29d81ee2ff50",
+      "timestamp": "2026-11-03T13:07:14.762Z",
+      "userId": "user-bc7322e0e590",
+      "action": "task.updated",
+      "summary": "Neel updated PDM-1 · Migrate Tickets from WhatsApp into the Website",
+      "resourceType": "task",
+      "resourceId": "task-6a03e39894e5",
+      "resourceLabel": "PDM-1",
+      "projectId": "proj-e42770070da1",
+      "metadata": {
+        "fields": "title, description, priority, status, dueDate, labels"
+      }
+    },
+    {
+      "id": "aud-00e9aeb76d67",
+      "timestamp": "2026-11-03T13:07:14.609Z",
+      "userId": "user-bc7322e0e590",
+      "action": "task.updated",
+      "summary": "Neel updated PDM-1 · Migrate Tickets from WhatsApp into the Website",
+      "resourceType": "task",
+      "resourceId": "task-6a03e39894e5",
+      "resourceLabel": "PDM-1",
+      "projectId": "proj-e42770070da1",
+      "metadata": {
+        "fields": "title, description, priority, status, dueDate, labels"
+      }
+    },
+    {
+      "id": "aud-0ad8ce93ff41",
+      "timestamp": "2026-11-03T13:07:14.457Z",
+      "userId": "user-bc7322e0e590",
+      "action": "task.updated",
+      "summary": "Neel updated PDM-1 · Migrate Tickets from WhatsApp into the Website",
+      "resourceType": "task",
+      "resourceId": "task-6a03e39894e5",
+      "resourceLabel": "PDM-1",
+      "projectId": "proj-e42770070da1",
+      "metadata": {
+        "fields": "title, description, priority, status, dueDate, labels"
+      }
+    },
+    {
+      "id": "aud-6868396befab",
+      "timestamp": "2026-11-03T13:07:14.304Z",
+      "userId": "user-bc7322e0e590",
+      "action": "task.updated",
+      "summary": "Neel updated PDM-1 · Migrate Tickets from WhatsApp into the Website",
+      "resourceType": "task",
+      "resourceId": "task-6a03e39894e5",
+      "resourceLabel": "PDM-1",
+      "projectId": "proj-e42770070da1",
+      "metadata": {
+        "fields": "title, description, priority, status, dueDate, labels"
+      }
+    },
+    {
+      "id": "aud-c86ee1522d56",
+      "timestamp": "2026-11-03T13:07:13.085Z",
+      "userId": "user-bc7322e0e590",
+      "action": "task.updated",
+      "summary": "Neel updated PDM-1 · Migrate Tickets from WhatsApp into the Website",
+      "resourceType": "task",
+      "resourceId": "task-6a03e39894e5",
+      "resourceLabel": "PDM-1",
+      "projectId": "proj-e42770070da1",
+      "metadata": {
+        "fields": "title, description, priority, status, dueDate, labels"
+      }
+    },
+    {
+      "id": "aud-ace6a69bf254",
+      "timestamp": "2026-11-03T13:07:12.691Z",
+      "userId": "user-bc7322e0e590",
+      "action": "task.updated",
+      "summary": "Neel updated PDM-1 · Migrate Tickets from WhatsApp into the Website",
+      "resourceType": "task",
+      "resourceId": "task-6a03e39894e5",
+      "resourceLabel": "PDM-1",
+      "projectId": "proj-e42770070da1",
+      "metadata": {
+        "fields": "title, description, priority, status, dueDate, labels"
+      }
+    },
+    {
+      "id": "aud-42bdc3c60f42",
+      "timestamp": "2026-11-03T13:07:12.525Z",
+      "userId": "user-bc7322e0e590",
+      "action": "task.updated",
+      "summary": "Neel updated PDM-1 · Migrate Tickets from WhatsApp into the Website",
+      "resourceType": "task",
+      "resourceId": "task-6a03e39894e5",
+      "resourceLabel": "PDM-1",
+      "projectId": "proj-e42770070da1",
+      "metadata": {
+        "fields": "title, description, priority, status, dueDate, labels"
+      }
+    },
+    {
+      "id": "aud-6c84bf6a5d53",
+      "timestamp": "2026-11-03T13:07:09.721Z",
+      "userId": "user-bc7322e0e590",
+      "action": "task.updated",
+      "summary": "Neel updated PDM-1 · Migrate Tickets from WhatsApp into the Website",
+      "resourceType": "task",
+      "resourceId": "task-6a03e39894e5",
+      "resourceLabel": "PDM-1",
+      "projectId": "proj-e42770070da1",
+      "metadata": {
+        "fields": "title, description, priority, status, dueDate, labels"
+      }
+    },
+    {
+      "id": "aud-9615c8044278",
+      "timestamp": "2026-11-03T13:07:07.668Z",
+      "userId": "user-bc7322e0e590",
+      "action": "task.updated",
+      "summary": "Neel updated PDM-1 · Migrate Tickets from WhatsApp into the Website",
+      "resourceType": "task",
+      "resourceId": "task-6a03e39894e5",
+      "resourceLabel": "PDM-1",
+      "projectId": "proj-e42770070da1",
+      "metadata": {
+        "fields": "title, description, priority, status, dueDate, labels"
+      }
+    },
+    {
+      "id": "aud-d22f07a08925",
+      "timestamp": "2026-11-03T13:07:05.342Z",
+      "userId": "user-bc7322e0e590",
+      "action": "task.updated",
+      "summary": "Neel updated PDM-1 · Migrate Tickets from WhatsApp into the Website",
+      "resourceType": "task",
+      "resourceId": "task-6a03e39894e5",
+      "resourceLabel": "PDM-1",
+      "projectId": "proj-e42770070da1",
+      "metadata": {
+        "fields": "title, description, priority, status, dueDate, labels"
+      }
+    },
+    {
+      "id": "aud-3a65e9cde4df",
+      "timestamp": "2026-11-03T13:07:03.732Z",
+      "userId": "user-bc7322e0e590",
+      "action": "task.updated",
+      "summary": "Neel updated PDM-1 · Migrate Tickets from WhatsApp into the Website",
+      "resourceType": "task",
+      "resourceId": "task-6a03e39894e5",
+      "resourceLabel": "PDM-1",
+      "projectId": "proj-e42770070da1",
+      "metadata": {
+        "fields": "title, description, priority, status, dueDate, labels"
+      }
+    },
+    {
+      "id": "aud-0a9287dd396e",
+      "timestamp": "2026-11-03T13:07:02.832Z",
+      "userId": "user-bc7322e0e590",
+      "action": "task.updated",
+      "summary": "Neel updated PDM-1 · Migrate Tickets from WhatsApp into the Website",
+      "resourceType": "task",
+      "resourceId": "task-6a03e39894e5",
+      "resourceLabel": "PDM-1",
+      "projectId": "proj-e42770070da1",
+      "metadata": {
+        "fields": "title, description, priority, status, dueDate, labels"
+      }
+    },
+    {
+      "id": "aud-b446819cae2b",
+      "timestamp": "2026-11-03T13:07:02.060Z",
+      "userId": "user-bc7322e0e590",
+      "action": "task.updated",
+      "summary": "Neel updated PDM-1 · Migrate Tickets from WhatsApp into the Website",
+      "resourceType": "task",
+      "resourceId": "task-6a03e39894e5",
+      "resourceLabel": "PDM-1",
+      "projectId": "proj-e42770070da1",
+      "metadata": {
+        "fields": "title, description, priority, status, dueDate, labels"
+      }
+    },
+    {
+      "id": "aud-52bd652abc0f",
+      "timestamp": "2026-11-03T13:07:01.864Z",
+      "userId": "user-bc7322e0e590",
+      "action": "task.updated",
+      "summary": "Neel updated PDM-1 · Migrate Tickets from WhatsApp into the Website",
+      "resourceType": "task",
+      "resourceId": "task-6a03e39894e5",
+      "resourceLabel": "PDM-1",
+      "projectId": "proj-e42770070da1",
+      "metadata": {
+        "fields": "title, description, priority, status, dueDate, labels"
+      }
+    },
+    {
+      "id": "aud-10211a9f9a3c",
+      "timestamp": "2026-11-03T13:07:00.838Z",
+      "userId": "user-bc7322e0e590",
+      "action": "task.updated",
+      "summary": "Neel updated PDM-1 · Migrate Tickets from WhatsApp into the Website",
+      "resourceType": "task",
+      "resourceId": "task-6a03e39894e5",
+      "resourceLabel": "PDM-1",
+      "projectId": "proj-e42770070da1",
+      "metadata": {
+        "fields": "title, description, priority, status, dueDate, labels"
+      }
+    },
+    {
+      "id": "aud-3372a51c825a",
+      "timestamp": "2026-11-03T13:07:00.646Z",
+      "userId": "user-bc7322e0e590",
+      "action": "task.updated",
+      "summary": "Neel updated PDM-1 · Migrate Tickets from WhatsApp into the Website",
+      "resourceType": "task",
+      "resourceId": "task-6a03e39894e5",
+      "resourceLabel": "PDM-1",
+      "projectId": "proj-e42770070da1",
+      "metadata": {
+        "fields": "title, description, priority, status, dueDate, labels"
+      }
+    },
+    {
+      "id": "aud-d33a813455d9",
+      "timestamp": "2026-11-03T13:07:00.472Z",
+      "userId": "user-bc7322e0e590",
+      "action": "task.updated",
+      "summary": "Neel updated PDM-1 · Migrate Tickets from WhatsApp into the Website",
+      "resourceType": "task",
+      "resourceId": "task-6a03e39894e5",
+      "resourceLabel": "PDM-1",
+      "projectId": "proj-e42770070da1",
+      "metadata": {
+        "fields": "title, description, priority, status, dueDate, labels"
+      }
+    },
+    {
+      "id": "aud-6f8bea4304ac",
+      "timestamp": "2026-11-03T13:07:00.292Z",
+      "userId": "user-bc7322e0e590",
+      "action": "task.updated",
+      "summary": "Neel updated PDM-1 · Migrate Tickets from WhatsApp into the Website",
+      "resourceType": "task",
+      "resourceId": "task-6a03e39894e5",
+      "resourceLabel": "PDM-1",
+      "projectId": "proj-e42770070da1",
+      "metadata": {
+        "fields": "title, description, priority, status, dueDate, labels"
+      }
+    },
+    {
+      "id": "aud-67eeb4a283db",
+      "timestamp": "2026-11-03T13:06:53.586Z",
+      "userId": "user-bc7322e0e590",
+      "action": "task.updated",
+      "summary": "Neel updated PDM-1 · Migrate Tickets from WhatsApp into the Website",
+      "resourceType": "task",
+      "resourceId": "task-6a03e39894e5",
+      "resourceLabel": "PDM-1",
+      "projectId": "proj-e42770070da1",
+      "metadata": {
+        "fields": "title, description, priority, status, dueDate, labels"
+      }
+    },
+    {
+      "id": "aud-3db52d961008",
+      "timestamp": "2026-11-03T13:06:53.203Z",
+      "userId": "user-bc7322e0e590",
+      "action": "task.updated",
+      "summary": "Neel updated PDM-1 · Migrate Tickets from WhatsApp into the Website",
+      "resourceType": "task",
+      "resourceId": "task-6a03e39894e5",
+      "resourceLabel": "PDM-1",
+      "projectId": "proj-e42770070da1",
+      "metadata": {
+        "fields": "title, description, priority, status, dueDate, labels"
+      }
+    },
+    {
+      "id": "aud-098d92e7c0f3",
+      "timestamp": "2026-11-03T13:06:52.767Z",
+      "userId": "user-bc7322e0e590",
+      "action": "task.updated",
+      "summary": "Neel updated PDM-1 · Migrate Tickets from WhatsApp into the Website",
+      "resourceType": "task",
+      "resourceId": "task-6a03e39894e5",
+      "resourceLabel": "PDM-1",
+      "projectId": "proj-e42770070da1",
+      "metadata": {
+        "fields": "title, description, priority, status, dueDate, labels"
+      }
+    },
+    {
+      "id": "aud-a044eb3bf575",
+      "timestamp": "2026-11-03T13:06:52.019Z",
+      "userId": "user-bc7322e0e590",
+      "action": "task.updated",
+      "summary": "Neel updated PDM-1 · Migrate Tickets from WhatsApp into the Website",
+      "resourceType": "task",
+      "resourceId": "task-6a03e39894e5",
+      "resourceLabel": "PDM-1",
+      "projectId": "proj-e42770070da1",
+      "metadata": {
+        "fields": "title, description, priority, status, dueDate, labels"
+      }
+    },
+    {
+      "id": "aud-874e0e4d651b",
+      "timestamp": "2026-11-03T13:06:51.845Z",
+      "userId": "user-bc7322e0e590",
+      "action": "task.updated",
+      "summary": "Neel updated PDM-1 · Migrate Tickets from WhatsApp into the Website",
+      "resourceType": "task",
+      "resourceId": "task-6a03e39894e5",
+      "resourceLabel": "PDM-1",
+      "projectId": "proj-e42770070da1",
+      "metadata": {
+        "fields": "title, description, priority, status, dueDate, labels"
+      }
+    },
+    {
+      "id": "aud-d401ccce4524",
+      "timestamp": "2026-11-03T13:06:50.872Z",
+      "userId": "user-bc7322e0e590",
+      "action": "task.updated",
+      "summary": "Neel updated PDM-1 · Migrate Tickets from WhatsApp into the Website",
+      "resourceType": "task",
+      "resourceId": "task-6a03e39894e5",
+      "resourceLabel": "PDM-1",
+      "projectId": "proj-e42770070da1",
+      "metadata": {
+        "fields": "title, description, priority, status, dueDate, labels"
+      }
+    },
+    {
+      "id": "aud-7a31f878055f",
+      "timestamp": "2026-11-03T13:06:50.659Z",
+      "userId": "user-bc7322e0e590",
+      "action": "task.updated",
+      "summary": "Neel updated PDM-1 · Migrate Tickets from WhatsApp into the Website",
+      "resourceType": "task",
+      "resourceId": "task-6a03e39894e5",
+      "resourceLabel": "PDM-1",
+      "projectId": "proj-e42770070da1",
+      "metadata": {
+        "fields": "title, description, priority, status, dueDate, labels"
+      }
+    },
+    {
+      "id": "aud-79af502abaff",
+      "timestamp": "2026-11-03T13:06:48.457Z",
+      "userId": "user-bc7322e0e590",
+      "action": "task.updated",
+      "summary": "Neel updated PDM-1 · Migrate Tickets from WhatsApp into the Website",
+      "resourceType": "task",
+      "resourceId": "task-6a03e39894e5",
+      "resourceLabel": "PDM-1",
+      "projectId": "proj-e42770070da1",
+      "metadata": {
+        "fields": "title, description, priority, status, dueDate, labels"
+      }
+    },
+    {
+      "id": "aud-f1efde5b74b3",
+      "timestamp": "2026-11-03T13:06:47.720Z",
+      "userId": "user-bc7322e0e590",
+      "action": "task.updated",
+      "summary": "Neel updated PDM-1 · Migrate Tickets from WhatsApp into the Website",
+      "resourceType": "task",
+      "resourceId": "task-6a03e39894e5",
+      "resourceLabel": "PDM-1",
+      "projectId": "proj-e42770070da1",
+      "metadata": {
+        "fields": "title, description, priority, status, dueDate, labels"
+      }
+    },
+    {
+      "id": "aud-ec03851043f9",
+      "timestamp": "2026-11-03T13:06:47.542Z",
+      "userId": "user-bc7322e0e590",
+      "action": "task.updated",
+      "summary": "Neel updated PDM-1 · Migrate Tickets from WhatsApp into the Website",
+      "resourceType": "task",
+      "resourceId": "task-6a03e39894e5",
+      "resourceLabel": "PDM-1",
+      "projectId": "proj-e42770070da1",
+      "metadata": {
+        "fields": "title, description, priority, status, dueDate, labels"
+      }
+    },
+    {
+      "id": "aud-67a49a337ba1",
+      "timestamp": "2026-11-03T13:06:47.405Z",
+      "userId": "user-bc7322e0e590",
+      "action": "task.updated",
+      "summary": "Neel updated PDM-1 · Migrate Tickets from WhatsApp into the Website",
+      "resourceType": "task",
+      "resourceId": "task-6a03e39894e5",
+      "resourceLabel": "PDM-1",
+      "projectId": "proj-e42770070da1",
+      "metadata": {
+        "fields": "title, description, priority, status, dueDate, labels"
+      }
+    },
+    {
+      "id": "aud-28442dd54fe8",
+      "timestamp": "2026-11-03T13:06:45.403Z",
+      "userId": "user-bc7322e0e590",
+      "action": "task.updated",
+      "summary": "Neel updated PDM-1 · Migrate Tickets from WhatsApp into the Website",
+      "resourceType": "task",
+      "resourceId": "task-6a03e39894e5",
+      "resourceLabel": "PDM-1",
+      "projectId": "proj-e42770070da1",
+      "metadata": {
+        "fields": "title, description, priority, status, dueDate, labels"
+      }
+    },
+    {
+      "id": "aud-03508a08892f",
+      "timestamp": "2026-11-03T13:06:45.096Z",
+      "userId": "user-bc7322e0e590",
+      "action": "task.updated",
+      "summary": "Neel updated PDM-1 · Migrate Tickets from WhatsApp into the Website",
+      "resourceType": "task",
+      "resourceId": "task-6a03e39894e5",
+      "resourceLabel": "PDM-1",
+      "projectId": "proj-e42770070da1",
+      "metadata": {
+        "fields": "title, description, priority, status, dueDate, labels"
+      }
+    },
+    {
+      "id": "aud-118fafa2401c",
+      "timestamp": "2026-11-03T13:06:44.931Z",
+      "userId": "user-bc7322e0e590",
+      "action": "task.updated",
+      "summary": "Neel updated PDM-1 · Migrate Tickets from WhatsApp into the Website",
+      "resourceType": "task",
+      "resourceId": "task-6a03e39894e5",
+      "resourceLabel": "PDM-1",
+      "projectId": "proj-e42770070da1",
+      "metadata": {
+        "fields": "title, description, priority, status, dueDate, labels"
+      }
+    },
+    {
+      "id": "aud-8b5cff8981fa",
+      "timestamp": "2026-11-03T13:06:39.517Z",
+      "userId": "user-bc7322e0e590",
+      "action": "task.updated",
+      "summary": "Neel updated PDM-1 · Migrate Tickets from WhatsApp into the Website",
+      "resourceType": "task",
+      "resourceId": "task-6a03e39894e5",
+      "resourceLabel": "PDM-1",
+      "projectId": "proj-e42770070da1",
+      "metadata": {
+        "fields": "title, description, priority, status, dueDate, labels"
+      }
+    },
+    {
+      "id": "aud-4003f2aa0856",
+      "timestamp": "2026-11-03T13:06:37.513Z",
+      "userId": "user-bc7322e0e590",
+      "action": "task.updated",
+      "summary": "Neel updated PDM-1 · Migrate Tickets from WhatsApp into the Website",
+      "resourceType": "task",
+      "resourceId": "task-6a03e39894e5",
+      "resourceLabel": "PDM-1",
+      "projectId": "proj-e42770070da1",
+      "metadata": {
+        "fields": "title, description, priority, status, dueDate, labels"
+      }
+    },
+    {
+      "id": "aud-2841301d6d74",
+      "timestamp": "2026-11-03T13:06:32.984Z",
+      "userId": "user-bc7322e0e590",
+      "action": "task.created",
+      "summary": "Neel created PDM-1 · Migrate Tickets from WhatsApp into the Website",
+      "resourceType": "task",
+      "resourceId": "task-6a03e39894e5",
+      "resourceLabel": "PDM-1",
+      "projectId": "proj-e42770070da1"
+    },
+    {
+      "id": "aud-c26795c33942",
+      "timestamp": "2026-11-03T08:34:48.209Z",
+      "userId": "user-bc7322e0e590",
+      "action": "login.success",
+      "summary": "Neel signed in",
+      "resourceType": "session",
+      "resourceId": "auth-c2f14aa2a6d4",
+      "resourceLabel": "neel@mailinator.com"
+    },
+    {
+      "id": "aud-8226abed3368",
+      "timestamp": "2026-11-03T08:34:14.419Z",
+      "userId": "user-bc7322e0e590",
+      "action": "login.success",
+      "summary": "Neel signed in",
+      "resourceType": "session",
+      "resourceId": "auth-1768960a4e8d",
+      "resourceLabel": "neel@mailinator.com"
+    }
+  ],
+  "orgSecuritySettings": {
+    "passwordMinLength": 12,
+    "passwordRequireUppercase": true,
+    "passwordRequireNumber": true,
+    "passwordRequireSymbol": true,
+    "passwordExpiryDays": 90,
+    "mfaPolicy": "optional",
+    "sessionTimeoutMinutes": 600,
+    "idleLockMinutes": 30,
+    "maxSessionsPerUser": 4,
+    "ssoProvider": "Okta (WorkSphere)",
+    "ssoStatus": "configured",
+    "ipAllowlistEnabled": false,
+    "ipAllowlist": [
+      "203.0.113.0/24",
+      "198.51.100.10"
+    ],
+    "vaultRevealRequiresConfirm": true,
+    "vaultRevealAutoHideSeconds": 10,
+    "loginAlertEmail": true,
+    "updatedAt": "2026-11-04T08:57:11.445Z",
+    "updatedById": "user-bc7322e0e590"
+  },
+  "userSessions": [],
+  "connectedAccounts": [],
+  "userSecurityProfiles": {
+    "user-bc7322e0e590": {
+      "userId": "user-bc7322e0e590",
+      "mfaEnabled": false,
+      "passwordLastChangedAt": "2026-11-03T08:32:57.236Z",
+      "recoveryCodesRemaining": 0
+    }
+  },
+  "enums": {
+    "documentAccess": [
+      "project",
+      "restricted",
+      "organization"
+    ],
+    "documentTypes": [
+      "pdf",
+      "docx",
+      "xlsx",
+      "image",
+      "text",
+      "config",
+      "other"
+    ]
+  },
+  "organizations": [],
+  "emailVerificationTokens": []
+}

@@ -1,0 +1,134 @@
+{
+  "proj-1::vault-1": {
+    "v": 1,
+    "alg": "aes-256-gcm",
+    "keyId": "kek-1",
+    "dekIv": "nUkjqSvT31LHG04d",
+    "dekTag": "APBQZnXTvLbmr53NRQoj3w==",
+    "wrappedDek": "dKjbGTWrjiURlhKvzbdbHDc3wbxOeOwjarPWWx5oup4=",
+    "iv": "n1jNoXEhHWlUaJFg",
+    "tag": "2OdVFXjtHzJ+9OSYWIsF4A==",
+    "ct": "Jvf+uMM0ncXvxAIfdAdmJlEfNUYHUTR4VLgWNw=="
+  },
+  "proj-1::vault-2": {
+    "v": 1,
+    "alg": "aes-256-gcm",
+    "keyId": "kek-1",
+    "dekIv": "I6O64xKOaslwMh9a",
+    "dekTag": "3HZqZbW2dJKVwaD4jcZClA==",
+    "wrappedDek": "5gTzD2YzUdijafKore4fdva1YmYz0l0uLmUllZfxnrY=",
+    "iv": "L641P7zUtE5kRbin",
+    "tag": "VCd/Qxsrq0Hl66pBZ0rz8Q==",
+    "ct": "bIrM1ABW/oIzy4qzfo3wtC6Hcf8tM4Qnqa5OFw=="
+  },
+  "proj-1::vault-3": {
+    "v": 1,
+    "alg": "aes-256-gcm",
+    "keyId": "kek-1",
+    "dekIv": "D/pDgyPe8JME//Es",
+    "dekTag": "xj2kcjXbvMoqSBIT36B0ew==",
+    "wrappedDek": "64R5/I8qZEwMqhEMY0GyP2Sp5Zv22n/9XJEfoZxAJKU=",
+    "iv": "iDGFTrHiekW86JbA",
+    "tag": "OwvV1ka4Lt1FgsUsmp55Gw==",
+    "ct": "27T2YE3EW+YyBCbR76z4vCd964SWf4lTM1156n9DIjwfqfE="
+  },
+  "proj-1::vault-4": {
+    "v": 1,
+    "alg": "aes-256-gcm",
+    "keyId": "kek-1",
+    "dekIv": "wgI9uejVbUEpE1IU",
+    "dekTag": "FVJ5Goc1m8W4ccDtfQxfCQ==",
+    "wrappedDek": "euHxnzancAAFSvdsYtHW2gltI/QVKKF9oXOO2mcki8I=",
+    "iv": "EWAr/5mYqb4PQfum",
+    "tag": "0FBsqKNXatooJ9GOJ4W0pw==",
+    "ct": "xZWoPSGWfQzXeMMEKbxyXhR3RdgnrpArtjfCNUZFuTMRXznmZGRtiT3zHTf1NZRt2z7ZGsZkEn4SIw4WkWWGxg=="
+  },
+  "proj-1::vault-5": {
+    "v": 1,
+    "alg": "aes-256-gcm",
+    "keyId": "kek-1",
+    "dekIv": "i8OfR2vl4H5lfjDd",
+    "dekTag": "7rtiKXt3EljuRYDvhpS2Xw==",
+    "wrappedDek": "vxMl4DoZx6d+MBo1HcVLR+0qel93IIJI2xKZUCtgi20=",
+    "iv": "EnplndrV6O7wIFbG",
+    "tag": "kIbWtdN/cjXApWo0VZ4Bkw==",
+    "ct": "SIdFCkPeUzs0MsXqam78pFa3dFsfQWD5dJdmfFSrK9X2x6qxFxVbB07MlEPrxo44IXp9"
+  },
+  "proj-1::vault-6": {
+    "v": 1,
+    "alg": "aes-256-gcm",
+    "keyId": "kek-1",
+    "dekIv": "LDBPYhitmpj/M/Xo",
+    "dekTag": "4Kd/V80VQRNPv7Wl1ShYcg==",
+    "wrappedDek": "pfLjZSEDxz7zqxPsgxzyXZT9xBPf0Cb+mkvSvz8eeb0=",
+    "iv": "FbT6v1bDHLjz4SZ1",
+    "tag": "LWQCBpvy3RLjZvqPc6iMNg==",
+    "ct": "EIJWaJCTHaQmujMODIV3Onkh7RnzhfGoYvFUhOdDzlBIh79FaV9yN24="
+  },
+  "proj-1::vault-7": {
+    "v": 1,
+    "alg": "aes-256-gcm",
+    "keyId": "kek-1",
+    "dekIv": "DHNTVvfbBjbTTLYu",
+    "dekTag": "9xTjmLNTTS89SbiE8o8lpg==",
+    "wrappedDek": "pjQ/45U0w4UiTN//id9g781xKNlAqYTFdgfnSZ2LDfI=",
+    "iv": "tQVFaDDYZbPpt+5v",
+    "tag": "g1Bnb2EDjw7NutQAFTTq+w==",
+    "ct": "efo8sSmv0FHjX9rW6/3vfIeUu4pSEgio4KqZQg+QsOZmvOoaRgIiPko="
+  },
+  "proj-1::vault-8": {
+    "v": 1,
+    "alg": "aes-256-gcm",
+    "keyId": "kek-1",
+    "dekIv": "C7NMfgKPrFO8bD4n",
+    "dekTag": "3U+iMPw7fJr6J9IfVox3iQ==",
+    "wrappedDek": "vsk4eMHPzxYVWZF3MTS8xxYA9mMU8i0MY4a9V+4j4GI=",
+    "iv": "4TO8llzxSzsTsX8Q",
+    "tag": "kiq+bScKLPOjQn3BLr3/1w==",
+    "ct": "XVSVBS3Ztt8QaN+URTHV5nvH/3MPEEp/v9VIWpBdxYlJm6HZ31I9S9VkiXUFvAf+eElFozIvL6bN8jwyRJN1TQ=="
+  },
+  "proj-2::vault-9": {
+    "v": 1,
+    "alg": "aes-256-gcm",
+    "keyId": "kek-1",
+    "dekIv": "ILMSnhqF5zxPIQ8A",
+    "dekTag": "WZCV6YSaO2/HVdpJaKz+CQ==",
+    "wrappedDek": "S//xhRjGahzZrlbxDB/hSwk+3yA3j1hCGPbD/yYzdKc=",
+    "iv": "+/ubbM1qv/oaFXGk",
+    "tag": "oxHKLsKG/4IcvicUoRaUpg==",
+    "ct": "baIpbwJxySFw+9OYzqk6C/ibqF3VK5Pqglql4RkB4CjrDRs="
+  },
+  "common::cvault-1": {
+    "v": 1,
+    "alg": "aes-256-gcm",
+    "keyId": "kek-1",
+    "dekIv": "F2DR7rglJAokZ0Ze",
+    "dekTag": "OJjQGWCXL0L2ACZ44Uq/gg==",
+    "wrappedDek": "xRMFhE5SoQtsN2DvQe0rXKLZ4GTyGoHghTfsgKE864o=",
+    "iv": "ZKFYQAV8KLeIm3iO",
+    "tag": "A5V1hWtM3Y6qj7eR7fF6oA==",
+    "ct": "pMoSa+3ZEP+NBM7sMUzNzh0e3DAZaB8x"
+  },
+  "common::cvault-2": {
+    "v": 1,
+    "alg": "aes-256-gcm",
+    "keyId": "kek-1",
+    "dekIv": "RSCPwntubFvXDCDh",
+    "dekTag": "ZfmPn0RWBkfEUxIWzzcimg==",
+    "wrappedDek": "NGMdDTWyhCSE/XY5WLi8iWM8RYIMVIlAc5Q6ncRlEeo=",
+    "iv": "1Ui4onbN10awUAWS",
+    "tag": "aQkdIwaXVPUr/alSBCkQrA==",
+    "ct": "2lRi4H7rDY+25iMhBVFhNse0l+qkO+zL9jRBFBalnjg="
+  },
+  "common::cvault-3": {
+    "v": 1,
+    "alg": "aes-256-gcm",
+    "keyId": "kek-1",
+    "dekIv": "xYupBLkT3hjK2gyI",
+    "dekTag": "PhoULUgNJZkjXseg5WtO4g==",
+    "wrappedDek": "OXUKxqVJMi8GWiL0AzQuOAM5jmvA3aYzN0zZdA0BKjg=",
+    "iv": "xs8lybLG1XiNx5RE",
+    "tag": "lY0ErKKifQgHlG+a99LIag==",
+    "ct": "Yxp1Pe/oUDSQM+SkxvdHLEvbYrSe0itCEQpoNKFavCjg"
+  }
+}
