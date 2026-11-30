@@ -1,20 +1,75 @@
 import { config } from "../config";
-import { flush, resetStore } from "../store/store";
+import { closeMongo, connectMongo, mongoDbName } from "../config/mongo";
+import { ensureIndexes } from "../database/bootstrap";
+import { COLLECTIONS } from "../database/collections";
+import { countWhere } from "../database/repositories/repo";
+import { resetDatabase } from "../database/seeds/mongo-seed";
+import { assertManualResetAllowed } from "../database/seeds/seed-policy";
 
 /**
- * `npm run data:reset` — drops the JSON datastore and re-seeds it from the
- * Phase 1–20 fixtures.
+ * Destructive development-only fixture reset. Never run against user data.
  *
- * Useful after pulling fixture changes or when experimenting with role and
- * policy edits. Destructive by design: all sessions, tasks and vault items
- * created since the last seed are discarded.
+ * Usage:
+ * npm run data:reset -- --confirm-db worksphere_local --allow-fixture-reset
+ *
+ * The flags are deliberately verbose. A typo, missing database name,
+ * or NODE_ENV=production fails before any collections are modified.
  */
+async function main(): Promise<void> {
+  assertManualResetAllowed(config.nodeEnv);
 
-const db = resetStore();
-flush();
+  if (!config.mongo.uri) {
+    throw new Error("MONGODB_URI is required; the JSON datastore was removed.");
+  }
 
-console.info(`[reset] data directory: ${config.dataDir}`);
-console.info(
-  `[reset] seeded ${db.users.length} users · ${db.projects.length} projects · ${db.tasks.length} tasks`,
-);
-console.info("[reset] auth sessions cleared — everyone must sign in again");
+  const args = process.argv.slice(2);
+  if (
+    args.length !== 3 ||
+    args[0] !== "--confirm-db" ||
+    args[2] !== "--allow-fixture-reset" ||
+    !args[1]
+  ) {
+    throw new Error(
+      "Destructive reset refused. Run with --confirm-db <database-name> " +
+      "--allow-fixture-reset, on an isolated development database only.",
+    );
+  }
+
+  // A separate, non-default name reduces accidental production-data wipes
+  // from a copy/pasted command or misconfigured environment.
+  await connectMongo();
+  try {
+    const actualName = mongoDbName();
+    if (!actualName || args[1] !== actualName) {
+      throw new Error(
+        `Reset refused: --confirm-db must exactly match connected database name (${actualName ?? "unknown"}).`,
+      );
+    }
+    if (
+      !/^(worksphere_test_|worksphere_dev|worksphere_local|worksphere_staging_test)/.test(actualName)
+    ) {
+      throw new Error(
+        "Reset refused: database name must be explicitly designated for test or development.",
+      );
+    }
+
+    await ensureIndexes();
+    await resetDatabase();
+    const [users, projects, tasks] = await Promise.all([
+      countWhere(COLLECTIONS.users),
+      countWhere(COLLECTIONS.projects),
+      countWhere(COLLECTIONS.tasks),
+    ]);
+    console.info(
+      `[reset] fixtures restored to ${actualName}: ${users} users, ${projects} projects, ${tasks} tasks.`,
+    );
+    console.info("[reset] all previous sessions and workspace content were deleted.");
+  } finally {
+    await closeMongo();
+  }
+}
+
+main().catch((error: unknown) => {
+  console.error("[reset]", error instanceof Error ? error.message : "Unknown failure");
+  process.exitCode = 1;
+});
