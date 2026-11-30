@@ -1,0 +1,49 @@
+name: Backend security unit tests
+
+on:
+  pull_request:
+    branches: [development, staging, production]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  backend-security-unit:
+    name: backend-security-unit
+    runs-on: ubuntu-latest
+    steps:
+      # The existing frontend gitlink has no .gitmodules entry. The normal
+      # checkout action calls git submodule foreach and exits 128. A plain Git
+      # fetch/checkout can read the backend while that issue is being repaired.
+      - name: Fetch repository without submodule processing
+        shell: bash
+        env:
+          REPOSITORY: ${{ github.repository }}
+          REF_NAME: ${{ github.ref }}
+          REF_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          git init -q
+          git remote add origin "https://github.com/${REPOSITORY}.git"
+          git -c protocol.version=2 fetch --no-tags --depth=1 origin "${REF_NAME}"
+          test "$(git rev-parse FETCH_HEAD)" = "${REF_SHA}"
+          git -c submodule.recurse=false checkout --force --detach FETCH_HEAD
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install backend dependencies
+        working-directory: backend
+        run: npm ci --ignore-scripts
+
+      - name: Run isolated security unit tests
+        working-directory: backend
+        run: node --import tsx --test src/database/seeds/seed-policy.test.ts src/email/mailer.test.ts
+
+      - name: Report full-suite prerequisite
+        run: |
+          echo "::notice::Only isolated security unit tests run in this workflow."
+          echo "::notice::The full backend TypeScript and API suite requires the missing frontend sources and a MongoDB replica set."
