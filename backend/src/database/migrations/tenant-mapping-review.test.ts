@@ -62,8 +62,8 @@ describe("explicit legacy ownership mapping review", () => {
     const projects = db.collection<{ _id: string; organizationId?: string }>(COLLECTIONS.projects);
     const first = await projects.findOne({}, { projection: { _id: 1 } });
     assert.ok(first);
-    await organizations.insertOne({ _id: "mapping-org-a" });
-    await organizations.insertOne({ _id: "mapping-org-b" });
+    await organizations.insertOne({ _id: "mapping-org-a", slug: "mapping-org-a" });
+    await organizations.insertOne({ _id: "mapping-org-b", slug: "mapping-org-b" });
     await projects.updateOne({ _id: first._id }, { $set: { organizationId: "mapping-org-a" } });
 
     const result = await reviewOwnershipMapping({
