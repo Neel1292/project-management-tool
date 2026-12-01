@@ -24,6 +24,7 @@ import * as usersRepo from "../database/repositories/users";
 import * as auth from "../services/auth";
 import * as mfa from "../services/mfa";
 import * as users from "../services/users";
+import { listSelectableOrganizations, selectActiveOrganization } from "../services/organizationSelection";
 
 /**
  * Authentication.
@@ -258,6 +259,32 @@ authRouter.post(
       permissions: await auth.permissionsFor(user),
       dev: true,
     });
+  }),
+);
+
+/**
+ * Explicit server-bound organization selection. A user can select only an
+ * ACTIVE membership; disabled migration-stage rows never grant tenant access.
+ * Only the authenticated session is updated; legacy routes stay unscoped.
+ */
+authRouter.get(
+  "/organizations",
+  requireAuth,
+  asyncHandler(async (req, res) => {
+    res.json(await listSelectableOrganizations(actorOf(req).user.id));
+  }),
+);
+
+authRouter.post(
+  "/active-organization",
+  requireAuth,
+  asyncHandler(async (req, res) => {
+    const organizationId = requireString(body(req.body), "organizationId", {
+      max: LIMITS.short,
+    });
+    res.json(await selectActiveOrganization(
+      actorOf(req).session, actorOf(req).user.id, organizationId,
+    ));
   }),
 );
 
