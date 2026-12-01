@@ -38,7 +38,7 @@ const LIMIT = 1000;
 
 function validIdentifier(value: unknown): value is string {
   return typeof value === "string" && value.length > 0 &&
-    value === value.trim() && value.length <= 256 && !value.includes("\0");
+    value === value.trim() && value.length <= 256 && !value.includes("\0") && !value.includes(":");
 }
 
 export function parseMembershipManifest(input: unknown): MembershipManifest {
