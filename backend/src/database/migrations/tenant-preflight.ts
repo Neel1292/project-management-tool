@@ -2,6 +2,7 @@ import type { Document } from "mongodb";
 
 import { requireMongoDb } from "../../config/mongo";
 import { COLLECTIONS } from "../collections";
+import { auditAllCollectionOwnership } from "./tenant-extended-audit";
 import {
   AUDITED_TENANT_COLLECTIONS,
   type CollectionOwnershipCounts,
@@ -113,8 +114,11 @@ export async function auditTenantOwnership(): Promise<MigrationPreflightReport> 
     crossReferences[collection] = await crossTenantProjectReferences(collection);
   }
 
+  const extendedCollections = await auditAllCollectionOwnership();
+
   return {
     mode: "read-only",
+    extendedCollections,
     schema: "tenant-ownership-v1",
     collections,
     orphanMemberships,
