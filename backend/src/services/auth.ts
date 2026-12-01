@@ -20,6 +20,7 @@ import { slugCandidate, slugifyOrganization } from "../domain/organizations";
 import { conflict, unauthenticated, badRequest } from "../http/errors";
 import { newId, newToken, nowIso } from "../domain/ids";
 import { config } from "../config";
+import { assertPublicSignupAllowed } from "../domain/publicSignupPolicy";
 import { mailer } from "../email/mailer";
 import {
   checkPasswordPolicy,
@@ -378,6 +379,7 @@ export function initialsFor(name: string): string {
  * run *before* `hashPassword`, which is scrypt and costs ~100ms on purpose.
  */
 export async function signup(input: SignupInput): Promise<SignupResult> {
+  assertPublicSignupAllowed(config.nodeEnv);
   const email = input.email.trim().toLowerCase();
 
   /* --- cheap checks first: hashing below is deliberately slow ----------- */
