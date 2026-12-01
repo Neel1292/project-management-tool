@@ -21,6 +21,16 @@ async function fixture() {
   const projects = db.collection<{ _id: string; organizationId?: string }>(COLLECTIONS.projects);
   const organizations = db.collection<{ _id: string; slug: string }>(COLLECTIONS.organizations);
 
+  // The existing demo seed contains unrelated dangling references. A clean
+  // migration fixture must have no dangling child rows, otherwise the
+  // fail-closed preflight correctly blocks even a valid project mapping.
+  for (const name of [
+    COLLECTIONS.tasks, COLLECTIONS.documents, COLLECTIONS.vaultItems,
+    COLLECTIONS.projectRoleAssignments, COLLECTIONS.activity,
+  ]) {
+    await db.collection(name).deleteMany({});
+  }
+
   await organizations.insertOne({ _id: "approved-org", slug: "approved-org" });
   const existing = await projects.find({}, { projection: { _id: 1 } }).toArray();
   assert.ok(existing.length > 1);
