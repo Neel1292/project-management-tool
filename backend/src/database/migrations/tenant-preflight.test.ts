@@ -16,7 +16,8 @@ beforeEach(async () => { await server.reset(); });
 describe("read-only tenant migration preflight", () => {
   it("reports legacy unowned records without changing or assigning ownership", async () => {
     const db = requireMongoDb();
-    const before = await db.collection(COLLECTIONS.projects).findOne({ _id: "proj-1" });
+    const projects = db.collection<{ _id: string; [key: string]: unknown }>(COLLECTIONS.projects);
+    const before = await projects.findOne({ _id: "proj-1" });
     assert.ok(before);
     assert.equal(before.organizationId, undefined);
 
@@ -26,7 +27,7 @@ describe("read-only tenant migration preflight", () => {
     assert.ok(projects.missingOwner > 0);
     assert.equal(report.mode, "read-only");
     assert.equal(report.safeToMigrateAutomatically, false);
-    assert.deepEqual(await db.collection(COLLECTIONS.projects).findOne({ _id: "proj-1" }), before);
+    assert.deepEqual(await projects.findOne({ _id: "proj-1" }), before);
   });
 
   it("counts unknown organizations, orphan memberships and inconsistent project references", async () => {
