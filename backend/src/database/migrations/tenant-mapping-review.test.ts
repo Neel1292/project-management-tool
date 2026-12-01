@@ -58,7 +58,7 @@ describe("explicit legacy ownership mapping review", () => {
 
   it("detects conflict with existing ownership without rewriting it", async () => {
     const db = requireMongoDb();
-    const organizations = db.collection<{ _id: string }>(COLLECTIONS.organizations);
+    const organizations = db.collection<{ _id: string; slug: string }>(COLLECTIONS.organizations);
     const projects = db.collection<{ _id: string; organizationId?: string }>(COLLECTIONS.projects);
     const first = await projects.findOne({}, { projection: { _id: 1 } });
     assert.ok(first);
