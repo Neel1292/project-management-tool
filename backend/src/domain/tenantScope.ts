@@ -5,7 +5,7 @@ import type { DocFilter } from "../database/repositories/repo";
  * membership from MongoDB and validate the active tenant against the session.
  * Never create memberships from client-controlled input.
  */
-declare const tenantScopeBrand: unique symbol;
+const tenantScopeBrand: unique symbol = Symbol("WorkSphere.TenantScope");
 
 export interface TenantScope {
   readonly organizationId: string;
