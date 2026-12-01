@@ -4,7 +4,8 @@ import { after, before, beforeEach, describe, it } from "node:test";
 
 import { requireMongoDb } from "../../config/mongo";
 import { startServer, type TestServer } from "../../test/harness";
-import { COLLECTIONS } from "../collections";
+import { ALL_COLLECTION_NAMES, COLLECTIONS } from "../collections";
+import { assertInventoryComplete, OWNERSHIP_INVENTORY } from "./tenant-ownership-inventory";
 import { auditTenantOwnership } from "./tenant-preflight";
 import { migrationPreflightSummary } from "./tenant-preflight-types";
 
@@ -72,4 +73,57 @@ describe("read-only tenant migration preflight", () => {
     assert.ok(!json.includes("proj-1"));
     assert.ok(!json.includes("passwordHash"));
   });
+  it("classifies every collection exactly once and fails on unreviewed additions", () => {
+    assert.doesNotThrow(() => assertInventoryComplete());
+    assert.equal(OWNERSHIP_INVENTORY.length, ALL_COLLECTION_NAMES.length);
+    assert.throws(
+      () => assertInventoryComplete([...ALL_COLLECTION_NAMES, "new_customer_collection"]),
+      /does not cover all collections/,
+    );
+    assert.throws(
+      () => assertInventoryComplete(ALL_COLLECTION_NAMES,
+        [...OWNERSHIP_INVENTORY, OWNERSHIP_INVENTORY[0]]),
+      /Duplicate or unrecognized/,
+    );
+  });
+
+  it("reports counts for ALL collections without reading or modifying sensitive records", async () => {
+    const db = requireMongoDb();
+    const vaultBefore = await db.collection(COLLECTIONS.vaultPayloads).countDocuments();
+    const membershipBefore = await db.collection(COLLECTIONS.organizationMemberships).countDocuments();
+    const report = await auditTenantOwnership();
+    assert.equal(report.extendedCollections.length, ALL_COLLECTION_NAMES.length);
+
+    const byName = new Map(report.extendedCollections.map((entry) => [entry.collection, entry]));
+    assert.equal(byName.size, ALL_COLLECTION_NAMES.length);
+    assert.equal(byName.get(COLLECTIONS.vaultPayloads)?.ownership, "manual");
+    assert.equal(byName.get(COLLECTIONS.vaultPayloads)?.total, vaultBefore);
+    assert.equal(byName.get(COLLECTIONS.integrationCatalog)?.ownership, "system");
+    assert.equal(byName.get(COLLECTIONS.organizationMemberships)?.ownership, "manual");
+    assert.ok((byName.get(COLLECTIONS.projects)?.missingOrInvalidTenantKey ?? 0) > 0);
+    assert.equal(await db.collection(COLLECTIONS.vaultPayloads).countDocuments(), vaultBefore);
+    assert.equal(await db.collection(COLLECTIONS.organizationMemberships).countDocuments(), membershipBefore);
+    const output = migrationPreflightSummary(report);
+    assert.ok(!output.includes("payload"));
+    assert.ok(!output.includes("riley.chen@worksphere.io"));
+  });
+
+  it("counts missing user/project references without exposing their values", async () => {
+    const db = requireMongoDb();
+    const notifications = db.collection<{ _id: string; [field: string]: unknown }>(COLLECTIONS.notifications);
+    const vault = db.collection<{ _id: string; [field: string]: unknown }>(COLLECTIONS.vaultItems);
+
+    await notifications.insertOne({ _id: "t2-notification-orphan", userId: "nonexistent-user" });
+    await vault.insertOne({ _id: "t2-vault-orphan", projectId: "nonexistent-project" });
+    const report = await auditTenantOwnership();
+    const notificationsCount = report.extendedCollections.find((x) => x.collection === COLLECTIONS.notifications);
+    const vaultCount = report.extendedCollections.find((x) => x.collection === COLLECTIONS.vaultItems);
+    assert.ok((notificationsCount?.danglingReference ?? 0) >= 1);
+    assert.ok((vaultCount?.danglingReference ?? 0) >= 1);
+    assert.ok((vaultCount?.missingOrInvalidTenantKey ?? 0) >= 1);
+    const summary = migrationPreflightSummary(report);
+    assert.ok(!summary.includes("t2-notification-orphan"));
+    assert.ok(!summary.includes("nonexistent-project"));
+  });
+
 });
