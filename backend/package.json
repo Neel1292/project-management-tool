@@ -20,6 +20,7 @@
     "audit:deps": "npm audit",
     "migrate:mongo": "tsx src/database/migrations/json-to-mongo.ts",
     "tenant:preflight": "tsx src/database/migrations/run-tenant-preflight.ts",
+    "tenant:mapping-review": "tsx src/database/migrations/run-tenant-mapping-review.ts",
     "data:reset": "tsx src/scripts/reset-data.ts"
   },
   "dependencies": {
