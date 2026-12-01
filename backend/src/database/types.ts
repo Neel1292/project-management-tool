@@ -86,6 +86,8 @@ export interface Credential {
 export interface AuthSession {
   id: string;
   userId: string;
+  /** Optional until tenant-scoped session issuance is introduced. Never trust client headers. */
+  organizationId?: string;
   /** SHA-256 of the bearer token; the token itself is never stored. */
   tokenHash: string;
   createdAt: string;
