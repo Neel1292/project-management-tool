@@ -1,4 +1,5 @@
 import { COLLECTIONS } from "../collections";
+import type { ExtendedCollectionAudit } from "./tenant-ownership-inventory";
 
 /**
  * Explicitly limited to the collections already opted into the tenant-aware
@@ -26,6 +27,8 @@ export interface MigrationPreflightReport {
   mode: "read-only";
   schema: "tenant-ownership-v1";
   collections: CollectionOwnershipCounts[];
+  /** Complete inventory: counts only, including manually mapped/sensitive collections. */
+  extendedCollections: ExtendedCollectionAudit[];
   orphanMemberships: number;
   nonActiveMemberships: number;
   crossTenantProjectReferences: Record<string, number>;
