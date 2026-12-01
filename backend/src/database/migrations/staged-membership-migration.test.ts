@@ -68,7 +68,7 @@ describe("T2 staged non-privileged organization memberships", () => {
 
   it("creates disabled memberships for two tenants and repeats without granting access", async () => {
     const { db, manifest, approval } = await setup();
-    const userBefore = await db.collection(COLLECTIONS.users).findOne({ _id: manifest.memberships[0].userId });
+    const userBefore = await db.collection<{ _id: string }>(COLLECTIONS.users).findOne({ _id: manifest.memberships[0].userId });
     const result = await stageApprovedMemberships(manifest, approval);
     assert.deepEqual(result, {
       mode: "disabled-memberships-only", staged: 2, alreadyStaged: 0, checked: 2,
@@ -81,7 +81,7 @@ describe("T2 staged non-privileged organization memberships", () => {
     const again = await stageApprovedMemberships(manifest, approval);
     assert.equal(again.staged, 0);
     assert.equal(again.alreadyStaged, 2);
-    assert.deepEqual(await db.collection(COLLECTIONS.users).findOne({ _id: manifest.memberships[0].userId }), userBefore);
+    assert.deepEqual(await db.collection<{ _id: string }>(COLLECTIONS.users).findOne({ _id: manifest.memberships[0].userId }), userBefore);
   });
 
   it("refuses a missing user or tenant and rolls back earlier inserts", async () => {
