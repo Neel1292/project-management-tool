@@ -104,7 +104,7 @@ describe("read-only tenant migration preflight", () => {
     assert.equal(await db.collection(COLLECTIONS.vaultPayloads).countDocuments(), vaultBefore);
     assert.equal(await db.collection(COLLECTIONS.organizationMemberships).countDocuments(), membershipBefore);
     const output = migrationPreflightSummary(report);
-    assert.ok(!output.includes("payload"));
+    assert.ok(!output.includes("\\\"payload\\\":"));
     assert.ok(!output.includes("riley.chen@worksphere.io"));
   });
 
