@@ -70,7 +70,7 @@ describe("T2 membership and scoped repository integration", () => {
     }), /ownership/);
     await assert.rejects(() => insertForTenant({ organizationId: a.organizationId, actorId: a.userId } as never,
       COLLECTIONS.projects, { id: "t2-unverified", key: "T2U" }), /Validated tenant scope/);
-    const projects = requireMongoDb().collection(COLLECTIONS.projects);
+    const projects = requireMongoDb().collection<{ _id: string; [key: string]: unknown }>(COLLECTIONS.projects);
     await projects.insertOne({ _id: "t2-legacy", id: "t2-legacy", key: "T2LEGACY" });
     assert.equal(await findOneForTenant(scopeA, COLLECTIONS.projects, { _id: "t2-legacy" }), null);
     assert.equal(await findOneForTenant(scopeB, COLLECTIONS.projects, { _id: "t2-legacy" }), null);
