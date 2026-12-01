@@ -22,9 +22,9 @@ describe("read-only tenant migration preflight", () => {
     assert.equal(before.organizationId, undefined);
 
     const report = await auditTenantOwnership();
-    const projects = report.collections.find((entry) => entry.collection === COLLECTIONS.projects);
-    assert.ok(projects);
-    assert.ok(projects.missingOwner > 0);
+    const projectCounts = report.collections.find((entry) => entry.collection === COLLECTIONS.projects);
+    assert.ok(projectCounts);
+    assert.ok(projectCounts.missingOwner > 0);
     assert.equal(report.mode, "read-only");
     assert.equal(report.safeToMigrateAutomatically, false);
     assert.deepEqual(await projects.findOne({ _id: "proj-1" }), before);
