@@ -155,6 +155,19 @@ export const INDEXES: readonly IndexDeclaration[] = [
   // Unique org slug — the de-duplicated, URL-safe handle derived from the name.
   { collection: COLLECTIONS.organizations, key: { slug: 1 }, name: "organizations_slug_unique", unique: true },
 
+  // --- tenant membership (future tenant-aware authorization) -----------------
+  {
+    collection: COLLECTIONS.organizationMemberships,
+    key: { organizationId: 1, userId: 1 },
+    name: "organization_memberships_organizationId_userId_unique",
+    unique: true,
+  },
+  {
+    collection: COLLECTIONS.organizationMemberships,
+    key: { userId: 1, status: 1 },
+    name: "organization_memberships_userId_status",
+  },
+
   // --- email verification tokens (signup) -----------------------------------
   // Token lookup by hash; unique so a replayed token cannot match two rows.
   {
