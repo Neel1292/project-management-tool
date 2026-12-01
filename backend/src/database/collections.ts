@@ -72,6 +72,8 @@ export const COLLECTIONS = {
   // --- Added by the secure-signup / onboarding work -------------------------
   /** Organizations created by "Organization" signup (lightweight, no tenancy). */
   organizations: "organizations",
+  /** Tenant memberships, independent of globally unique login identity. */
+  organizationMemberships: "organization_memberships",
   /** Single-use email-verification tokens, stored as SHA-256 hashes. */
   emailVerificationTokens: "email_verification_tokens",
 } as const;
