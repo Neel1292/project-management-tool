@@ -1,15 +1,17 @@
-import type { AccountType } from "@frontend/lib/types";
 import { forbidden } from "../http/errors";
 
 /**
- * Public organization signup cannot assign tenant-unscoped administrator roles
- * in production. Until organization-level isolation is implemented across
- * every repository and permission check, fail closed at the signup boundary.
+ * The current permission matrix and project repositories are not yet scoped
+ * by organization. Any publicly registered user (even with the "member" role)
+ * could be evaluated against global permissions and existing projects.
+ *
+ * Disable self-service signup only in production until complete tenant
+ * isolation and approved organization onboarding are in place.
  */
-export function assertPublicSignupAllowed(nodeEnv: string, accountType: AccountType): void {
-  if (nodeEnv === "production" && accountType === "organization") {
+export function assertPublicSignupAllowed(nodeEnv: string): void {
+  if (nodeEnv === "production") {
     throw forbidden(
-      "Public organization registration is temporarily unavailable. " +
+      "Public registration is temporarily unavailable. " +
       "Contact an administrator for onboarding.",
     );
   }
