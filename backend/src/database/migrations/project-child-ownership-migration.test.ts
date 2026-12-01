@@ -51,8 +51,8 @@ async function fixture() {
 describe("T2 project-child transactional ownership", () => {
   it("migrates project-linked rows atomically, preserving ownership across different tenants", async () => {
     const { db, manifest, approval, first, second } = await fixture();
-    await db.collection<{ _id: string; projectId: string }>(COLLECTIONS.tasks)
-      .insertMany([{ _id: "child-task-a", projectId: first }, { _id: "child-task-b", projectId: second }]);
+    await db.collection<{ _id: string; projectId: string; key: string }>(COLLECTIONS.tasks)
+      .insertMany([{ _id: "child-task-a", key: "T2-CHILD-A", projectId: first }, { _id: "child-task-b", key: "T2-CHILD-B", projectId: second }]);
     await db.collection<{ _id: string; projectId: string }>(COLLECTIONS.taskComments)
       .insertOne({ _id: "child-comment-a", projectId: first });
     await db.collection<{ _id: string; projectId: string }>(COLLECTIONS.vaultItems)
@@ -126,7 +126,7 @@ describe("T2 project-child transactional ownership", () => {
     const { db, manifest, approval, first } = await fixture();
     const collection = db.collection<{ _id: string; projectId: string }>(COLLECTIONS.tasks);
     await collection.insertMany(Array.from({ length: MAX_CHILD_ROWS_PER_TRANSACTION + 1 }, (_, i) =>
-      ({ _id: `bounded-${i}`, projectId: first })));
+      ({ _id: `bounded-${i}`, key: `T2-BOUNDED-${i}`, projectId: first })));
     await assert.rejects(
       () => applyApprovedProjectChildOwnership(manifest, approval),
       /transaction row limit exceeded/,
