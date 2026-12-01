@@ -64,12 +64,12 @@ describe("T2 project-child transactional ownership", () => {
     assert.equal(result.projectsVerified, manifest.projectAssignments.length);
     assert.equal(result.rowsAssigned, 5);
     assert.equal(result.rowsAlreadyOwned, 0);
-    const taskA = await db.collection(COLLECTIONS.tasks).findOne({ _id: "child-task-a" });
-    const taskB = await db.collection(COLLECTIONS.tasks).findOne({ _id: "child-task-b" });
+    const taskA = await db.collection<{ _id: string; organizationId?: string }>(COLLECTIONS.tasks).findOne({ _id: "child-task-a" });
+    const taskB = await db.collection<{ _id: string; organizationId?: string }>(COLLECTIONS.tasks).findOne({ _id: "child-task-b" });
     assert.equal(taskA?.organizationId, "t2-org-a");
     assert.equal(taskB?.organizationId, "t2-org-b");
-    assert.equal((await db.collection(COLLECTIONS.taskComments).findOne({ _id: "child-comment-a" }))?.organizationId, "t2-org-a");
-    assert.equal((await db.collection(COLLECTIONS.vaultItems).findOne({ _id: "child-vault-b" }))?.organizationId, "t2-org-b");
+    assert.equal((await db.collection<{ _id: string; organizationId?: string }>(COLLECTIONS.taskComments).findOne({ _id: "child-comment-a" }))?.organizationId, "t2-org-a");
+    assert.equal((await db.collection<{ _id: string; organizationId?: string }>(COLLECTIONS.vaultItems).findOne({ _id: "child-vault-b" }))?.organizationId, "t2-org-b");
 
     const repeat = await applyApprovedProjectChildOwnership(manifest, approval);
     assert.equal(repeat.rowsAssigned, 0);
@@ -114,7 +114,7 @@ describe("T2 project-child transactional ownership", () => {
       ),
       /incomplete or duplicated/,
     );
-    await db.collection(COLLECTIONS.projects).updateOne({ _id: first }, { $set: { organizationId: "foreign" } });
+    await db.collection<{ _id: string; organizationId?: string }>(COLLECTIONS.projects).updateOne({ _id: first }, { $set: { organizationId: "foreign" } });
     await assert.rejects(
       () => applyApprovedProjectChildOwnership(manifest, approval),
       /parent ownership is not verified/,
