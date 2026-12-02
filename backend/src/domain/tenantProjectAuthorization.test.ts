@@ -80,7 +80,7 @@ describe("T3 opt-in tenant project/task authorization", () => {
     await expectStatus(() => authorizeTenantProject(scopeA(), "p-a", "security.manage"), 403);
     await expectStatus(() => authorizeTenantProject(scopeA(), "p-a", "task.delete"), 403);
     await requireMongoDb().collection(COLLECTIONS.projectRoleAssignments)
-      .updateOne({ _id: "p-a:user-5" }, { $unset: { organizationId: "" } });
+      .updateOne({ projectId: "p-a", userId: actorId }, { $unset: { organizationId: "" } });
     await expectStatus(() => authorizeTenantProject(scopeA(), "p-a", "project.view"), 403);
   });
 
