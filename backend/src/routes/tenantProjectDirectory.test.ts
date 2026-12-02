@@ -99,7 +99,8 @@ describe("T4 tenant project directory", () => {
     await fixtures();
     const client = await server.clientFor(ADMIN.email);
     await client.post("/auth/active-organization", { organizationId: orgA });
-    assert.equal((await client.get<unknown[]>("/tenant/projects?limit=0")).length, 2);
+    // Existing listOptions clamps zero to one; never treat it as unbounded.
+    assert.equal((await client.get<unknown[]>("/tenant/projects?limit=0")).length, 1);
     assert.equal(await client.status("GET", "/tenant/projects?limit=-1"), 400);
     assert.equal(await client.status("GET", "/tenant/projects?offset=-1"), 400);
   });
