@@ -40,8 +40,12 @@ export async function listAuthorizedTenantProjects(
             $match: {
               organizationId: scope.organizationId,
               userId: scope.actorId,
-              "overrides.project.view": "allow",
-              $expr: { $eq: ["$projectId", "$$projectId"] },
+              $expr: {
+                $and: [
+                  { $eq: ["$projectId", "$projectId"] },
+                  { $eq: [{ $getField: { field: "project.view", input: "$overrides" } }, "allow"] },
+                ],
+              },
             },
           },
           { $limit: 1 },
