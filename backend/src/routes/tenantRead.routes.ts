@@ -7,10 +7,12 @@ import { pathParam } from "../http/validate";
 import { listOptions } from "../http/pagination";
 import { listAuthorizedTenantProjects } from "../services/tenantProjectDirectory";
 import { listAuthorizedTenantTasks } from "../services/tenantTaskDirectory";
-import { optionalString } from "../http/validate";
+import { createTenantTask } from "../services/tenantTaskCreate";
+import { TASK_PRIORITIES, TASK_STATUSES } from "../domain/enums";
+import { body, LIMITS, optionalEnum, optionalIsoDate, optionalString, optionalStringArray, requireString } from "../http/validate";
 
 /**
- * Phase T4 opt-in, read-only routes. Do not reuse legacy project/task services:
+ * Phase T4 opt-in tenant-aware routes. Do not reuse legacy project/task services:
  * their downstream operations are not tenant-scoped yet.
  *
  * A deliberately small response allowlist prevents leaking raw MongoDB project
@@ -46,6 +48,23 @@ tenantReadRouter.get(
   asyncHandler(async (req, res) => {
     const projectId = optionalString(req.query, "projectId", { max: 256 });
     res.json(await listAuthorizedTenantTasks(tenantOf(req), listOptions(req), projectId));
+  }),
+);
+
+tenantReadRouter.post(
+  "/projects/:projectId/tasks",
+  asyncHandler(async (req, res) => {
+    const payload = body(req.body);
+    const projectId = pathParam(req.params.projectId, "projectId");
+    const result = await createTenantTask(tenantOf(req), projectId, {
+      title: requireString(payload, "title", { max: LIMITS.short }),
+      description: optionalString(payload, "description", { max: LIMITS.long }),
+      priority: optionalEnum(payload, "priority", TASK_PRIORITIES),
+      status: optionalEnum(payload, "status", TASK_STATUSES),
+      dueDate: optionalIsoDate(payload, "dueDate"),
+      labels: optionalStringArray(payload, "labels"),
+    });
+    res.status(201).json(result);
   }),
 );
 
