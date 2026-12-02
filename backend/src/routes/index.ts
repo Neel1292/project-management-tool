@@ -10,6 +10,7 @@ import { documentsRouter } from "./documents.routes";
 import { integrationsRouter, projectIntegrationsRouter } from "./integrations.routes";
 import { notificationsRouter } from "./notifications.routes";
 import { projectsRouter } from "./projects.routes";
+import { tenantReadRouter } from "./tenantRead.routes";
 import { projectTasksRouter, tasksRouter } from "./tasks.routes";
 import { rolesRouter } from "./roles.routes";
 import { securityRouter } from "./security.routes";
@@ -40,6 +41,9 @@ apiRouter.use("/roles", rolesRouter);
 apiRouter.use("/audit", auditRouter);
 apiRouter.use("/security", securityRouter);
 apiRouter.use("/daily-summary", dailySummaryRouter);
+
+// Opt-in tenant-aware read endpoints, isolated from legacy service paths.
+apiRouter.use("/tenant", tenantReadRouter);
 
 // Tasks addressed by id live at the top level.
 apiRouter.use("/tasks", tasksRouter);
