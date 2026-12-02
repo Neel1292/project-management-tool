@@ -4,6 +4,8 @@ import { authorizeTenantProject, authorizeTenantTask } from "../domain/tenantPro
 import { asyncHandler, requireAuth } from "../http/middleware";
 import { requireTenantScope, tenantOf } from "../http/tenantMiddleware";
 import { pathParam } from "../http/validate";
+import { listOptions } from "../http/pagination";
+import { listAuthorizedTenantProjects } from "../services/tenantProjectDirectory";
 
 /**
  * Phase T4 opt-in, read-only routes. Do not reuse legacy project/task services:
@@ -14,6 +16,13 @@ import { pathParam } from "../http/validate";
  */
 export const tenantReadRouter = Router();
 tenantReadRouter.use(requireAuth, requireTenantScope);
+
+tenantReadRouter.get(
+  "/projects",
+  asyncHandler(async (req, res) => {
+    res.json(await listAuthorizedTenantProjects(tenantOf(req), listOptions(req)));
+  }),
+);
 
 tenantReadRouter.get(
   "/projects/:projectId",
