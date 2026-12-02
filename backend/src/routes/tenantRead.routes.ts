@@ -8,8 +8,9 @@ import { listOptions } from "../http/pagination";
 import { listAuthorizedTenantProjects } from "../services/tenantProjectDirectory";
 import { listAuthorizedTenantTasks } from "../services/tenantTaskDirectory";
 import { createTenantTask } from "../services/tenantTaskCreate";
+import { editTenantTask, moveTenantTask } from "../services/tenantTaskUpdate";
 import { TASK_PRIORITIES, TASK_STATUSES } from "../domain/enums";
-import { body, LIMITS, optionalEnum, optionalIsoDate, optionalString, optionalStringArray, requireString } from "../http/validate";
+import { body, LIMITS, nullableIsoDate, optionalEnum, optionalIsoDate, optionalString, optionalStringArray, requireEnum, requireString } from "../http/validate";
 
 /**
  * Phase T4 opt-in tenant-aware routes. Do not reuse legacy project/task services:
@@ -81,5 +82,38 @@ tenantReadRouter.get(
       title: task.title,
       status: task.status,
     });
+  }),
+);
+
+/**
+ * Content edits and status movements are separate authorization capabilities.
+ * The update service rechecks ownership and permissions inside its transaction.
+ */
+tenantReadRouter.patch(
+  "/tasks/:taskId",
+  asyncHandler(async (req, res) => {
+    const payload = body(req.body);
+    const changes = {
+      title: optionalString(payload, "title", { max: LIMITS.short }),
+      description: optionalString(payload, "description", { max: LIMITS.long }),
+      priority: optionalEnum(payload, "priority", TASK_PRIORITIES),
+      dueDate: nullableIsoDate(payload, "dueDate"),
+      labels: optionalStringArray(payload, "labels"),
+    };
+    // A partial edit must not silently succeed without changing a field.
+    const specified = Object.fromEntries(Object.entries(changes).filter(([, value]) => value !== undefined));
+    res.json(await editTenantTask(tenantOf(req), pathParam(req.params.taskId, "taskId"), specified));
+  }),
+);
+
+tenantReadRouter.patch(
+  "/tasks/:taskId/status",
+  asyncHandler(async (req, res) => {
+    const payload = body(req.body);
+    res.json(await moveTenantTask(
+      tenantOf(req),
+      pathParam(req.params.taskId, "taskId"),
+      requireEnum(payload, "status", TASK_STATUSES),
+    ));
   }),
 );
