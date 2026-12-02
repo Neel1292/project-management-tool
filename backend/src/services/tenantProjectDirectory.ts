@@ -42,7 +42,7 @@ export async function listAuthorizedTenantProjects(
               userId: scope.actorId,
               $expr: {
                 $and: [
-                  { $eq: ["$projectId", "$projectId"] },
+                  { $eq: ["$projectId", "$$projectId"] },
                   { $eq: [{ $getField: { field: "project.view", input: "$overrides" } }, "allow"] },
                 ],
               },
