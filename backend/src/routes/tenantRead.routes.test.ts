@@ -4,6 +4,7 @@ import { after, before, beforeEach, describe, it } from "node:test";
 
 import { requireMongoDb } from "../config/mongo";
 import { COLLECTIONS } from "../database/collections";
+import type { AnyDoc } from "../database/repositories/repo";
 import { insertMembership, setMembershipStatus } from "../database/repositories/memberships";
 import { ADMIN, startServer, type TestServer } from "../test/harness";
 
@@ -18,7 +19,7 @@ const actorId = ADMIN.userId;
 
 async function seedTenantRecords() {
   const db = requireMongoDb();
-  await db.collection(COLLECTIONS.organizations).insertMany([
+  await db.collection<AnyDoc>(COLLECTIONS.organizations).insertMany([
     { _id: orgA, id: orgA, slug: orgA },
     { _id: orgB, id: orgB, slug: orgB },
   ]);
@@ -28,17 +29,17 @@ async function seedTenantRecords() {
       userId: actorId, organizationId, role: "member", status: "active", createdAt,
     });
   }
-  await db.collection(COLLECTIONS.projects).insertMany([
+  await db.collection<AnyDoc>(COLLECTIONS.projects).insertMany([
     { _id: "t4-p-a", id: "t4-p-a", organizationId: orgA, key: "T4PROJA", name: "A project", status: "active" },
     { _id: "t4-p-b", id: "t4-p-b", organizationId: orgB, key: "T4PROJB", name: "B project", status: "active" },
     { _id: "t4-p-legacy", id: "t4-p-legacy", key: "T4LEGACY", name: "Legacy project" },
   ]);
-  await db.collection(COLLECTIONS.tasks).insertMany([
+  await db.collection<AnyDoc>(COLLECTIONS.tasks).insertMany([
     { _id: "t4-t-a", id: "t4-t-a", organizationId: orgA, projectId: "t4-p-a", key: "T4A-1", title: "A task", status: "todo" },
     { _id: "t4-t-b", id: "t4-t-b", organizationId: orgB, projectId: "t4-p-b", key: "T4B-1", title: "B task", status: "todo" },
     { _id: "t4-t-cross", id: "t4-t-cross", organizationId: orgA, projectId: "t4-p-b", key: "T4C-1", title: "Bad parent", status: "todo" },
   ]);
-  await db.collection(COLLECTIONS.projectRoleAssignments).insertMany([
+  await db.collection<AnyDoc>(COLLECTIONS.projectRoleAssignments).insertMany([
     { _id: "t4-p-a:user-5", organizationId: orgA, projectId: "t4-p-a", userId: actorId, roleId: "developer", overrides: { "project.view": "allow", "task.view": "allow" } },
     { _id: "t4-p-b:user-5", organizationId: orgB, projectId: "t4-p-b", userId: actorId, roleId: "developer", overrides: { "project.view": "allow", "task.view": "allow" } },
   ]);
@@ -101,7 +102,7 @@ describe("T4 opt-in tenant HTTP read surface", () => {
 
   it("denies without an explicit project permission, regardless of legacy global role", async () => {
     await seedTenantRecords();
-    await requireMongoDb().collection(COLLECTIONS.projectRoleAssignments)
+    await requireMongoDb().collection<AnyDoc>(COLLECTIONS.projectRoleAssignments)
       .updateOne({ projectId: "t4-p-a", userId: actorId }, { $set: { overrides: {} } });
     const client = await server.clientFor(ADMIN.email);
     await client.post("/auth/active-organization", { organizationId: orgA });
