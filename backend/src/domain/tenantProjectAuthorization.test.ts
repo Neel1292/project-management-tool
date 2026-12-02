@@ -26,15 +26,15 @@ async function insert(collection: string, records: Record<string, unknown>[]) {
 
 async function seed() {
   await insert(COLLECTIONS.projects, [
-    { _id: "p-a", id: "p-a", organizationId: orgA, key: "SHARED" },
-    { _id: "p-b", id: "p-b", organizationId: orgB, key: "SHARED" },
+    { _id: "p-a", id: "p-a", organizationId: orgA, key: "T3A" },
+    { _id: "p-b", id: "p-b", organizationId: orgB, key: "T3B" },
     { _id: "p-legacy", id: "p-legacy", key: "LEGACY" },
   ]);
   await insert(COLLECTIONS.tasks, [
-    { _id: "t-a", id: "t-a", projectId: "p-a", organizationId: orgA },
-    { _id: "t-b", id: "t-b", projectId: "p-b", organizationId: orgB },
-    { _id: "t-legacy", id: "t-legacy", projectId: "p-a" },
-    { _id: "t-cross", id: "t-cross", projectId: "p-b", organizationId: orgA },
+    { _id: "t-a", id: "t-a", projectId: "p-a", organizationId: orgA, key: "T3A-1" },
+    { _id: "t-b", id: "t-b", projectId: "p-b", organizationId: orgB, key: "T3B-1" },
+    { _id: "t-legacy", id: "t-legacy", projectId: "p-a", key: "T3A-2" },
+    { _id: "t-cross", id: "t-cross", projectId: "p-b", organizationId: orgA, key: "T3B-2" },
   ]);
   await insert(COLLECTIONS.projectRoleAssignments, [
     {
