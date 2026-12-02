@@ -61,7 +61,7 @@ describe("T3 opt-in tenant project/task authorization", () => {
     await seed();
     const result = await authorizeTenantProject(scopeA(), "p-a", "project.view");
     assert.equal(result.project.id, "p-a");
-    assert.equal(result.assignment.organizationId, orgA);
+    assert.equal((result.assignment as unknown as { organizationId: string }).organizationId, orgA);
     await expectStatus(() => authorizeTenantProject(scopeA(), "p-b", "project.view"), 404);
     await expectStatus(() => authorizeTenantProject(scopeA(), "p-legacy", "project.view"), 404);
   });
