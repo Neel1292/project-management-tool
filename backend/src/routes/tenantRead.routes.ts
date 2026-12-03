@@ -8,6 +8,7 @@ import { pathParam } from "../http/validate";
 import { listOptions } from "../http/pagination";
 import { listAuthorizedTenantProjects } from "../services/tenantProjectDirectory";
 import { editTenantProject } from "../services/tenantProjectUpdate";
+import { createTenantProject } from "../services/tenantProjectCreate";
 import { listAuthorizedTenantTasks } from "../services/tenantTaskDirectory";
 import { createTenantTask } from "../services/tenantTaskCreate";
 import { editTenantTask, moveTenantTask } from "../services/tenantTaskUpdate";
@@ -231,5 +232,25 @@ tenantReadRouter.patch(
         targetDate: optionalIsoDate(payload, "targetDate"),
       },
     ));
+  }),
+);
+
+/**
+ * Organization-level project provisioning; project grants do not exist yet.
+ * Bootstrap membership and project role assignment are committed atomically.
+ */
+tenantReadRouter.post(
+  "/projects",
+  asyncHandler(async (req, res) => {
+    const payload = body(req.body);
+    res.status(201).json(await createTenantProject(tenantOf(req), {
+      key: requireString(payload, "key", { max: LIMITS.short }),
+      name: requireString(payload, "name", { max: LIMITS.short }),
+      description: optionalString(payload, "description", { max: LIMITS.long }),
+      status: optionalEnum(payload, "status", PROJECT_STATUSES),
+      iconColor: optionalString(payload, "iconColor", { max: LIMITS.short }),
+      startDate: optionalIsoDate(payload, "startDate"),
+      targetDate: optionalIsoDate(payload, "targetDate"),
+    }));
   }),
 );
