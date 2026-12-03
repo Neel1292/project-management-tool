@@ -7,6 +7,7 @@ import { requireTenantScope, tenantOf } from "../http/tenantMiddleware";
 import { pathParam } from "../http/validate";
 import { listOptions } from "../http/pagination";
 import { listAuthorizedTenantProjects } from "../services/tenantProjectDirectory";
+import { editTenantProject } from "../services/tenantProjectUpdate";
 import { listAuthorizedTenantTasks } from "../services/tenantTaskDirectory";
 import { createTenantTask } from "../services/tenantTaskCreate";
 import { editTenantTask, moveTenantTask } from "../services/tenantTaskUpdate";
@@ -14,7 +15,7 @@ import { deleteTenantTask } from "../services/tenantTaskDelete";
 import { assignTenantTask } from "../services/tenantTaskAssignment";
 import { addTenantTaskChecklistItem, listTenantTaskChecklist, removeTenantTaskChecklistItem, toggleTenantTaskChecklistItem } from "../services/tenantTaskChecklist";
 import { addTenantTaskComment, listTenantTaskComments } from "../services/tenantTaskComments";
-import { TASK_PRIORITIES, TASK_STATUSES } from "../domain/enums";
+import { PROJECT_STATUSES, TASK_PRIORITIES, TASK_STATUSES } from "../domain/enums";
 import { body, LIMITS, nullableString, nullableIsoDate, optionalEnum, optionalIsoDate, optionalString, optionalStringArray, requireEnum, requireString, requiredQueryBoolean } from "../http/validate";
 
 /**
@@ -211,6 +212,24 @@ tenantReadRouter.delete(
     res.json(await removeTenantTaskChecklistItem(
       tenantOf(req), pathParam(req.params.taskId, "taskId"),
       pathParam(req.params.itemId, "itemId"),
+    ));
+  }),
+);
+
+/** Opt-in tenant-owned project fields only; no legacy project service fallback. */
+tenantReadRouter.patch(
+  "/projects/:projectId",
+  asyncHandler(async (req, res) => {
+    const payload = body(req.body);
+    res.json(await editTenantProject(
+      tenantOf(req), pathParam(req.params.projectId, "projectId"), {
+        name: optionalString(payload, "name", { max: LIMITS.short }),
+        description: optionalString(payload, "description", { max: LIMITS.long }),
+        status: optionalEnum(payload, "status", PROJECT_STATUSES),
+        iconColor: optionalString(payload, "iconColor", { max: LIMITS.short }),
+        startDate: optionalIsoDate(payload, "startDate"),
+        targetDate: optionalIsoDate(payload, "targetDate"),
+      },
     ));
   }),
 );
