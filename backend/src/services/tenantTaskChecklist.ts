@@ -3,7 +3,7 @@ import { requireMongoDb } from "../config/mongo";
 import { COLLECTIONS } from "../database/collections";
 import type { AnyDoc } from "../database/repositories/repo";
 import { withTransaction } from "../database/repositories/repo";
-import { nowIso } from "../domain/ids";
+import { newId, nowIso } from "../domain/ids";
 import { withTenantFilter, type TenantScope } from "../domain/tenantScope";
 import { badRequest, conflict, forbidden, notFound } from "../http/errors";
 
@@ -92,4 +92,61 @@ export async function toggleTenantTaskChecklistItem(
     if (projectWrite.matchedCount !== 1) throw notFound("Project not found.");
     return updated.map(({ id, label, done }) => ({ id, label, done }));
   });
+}
+
+/**
+ * Add or remove checklist items without exposing arbitrary task updates.
+ * The same task.edit authorization and tenant-owned transaction boundary
+ * used by checklist toggling applies to both operations.
+ */
+async function mutateChecklist(
+  scope: TenantScope, taskId: string,
+  operation: { kind: "add"; label: string } | { kind: "remove"; itemId: string },
+): Promise<TaskChecklistItem[]> {
+  const db = requireMongoDb();
+  return withTransaction(async session => {
+    const { task } = await validatedTask(scope, taskId, "task.edit", session);
+    const existing = checklistOf(task);
+    let updated: TaskChecklistItem[];
+
+    if (operation.kind === "add") {
+      if (existing.length >= 200) {
+        throw conflict("Task checklist already contains the maximum of 200 items.");
+      }
+      const id = newId("check");
+      if (existing.some(item => item.id === id)) throw conflict("Checklist item ID collision.");
+      updated = [...existing, { id, label: operation.label, done: false }];
+    } else {
+      if (!existing.some(item => item.id === operation.itemId)) {
+        throw notFound("Checklist item not found.");
+      }
+      updated = existing.filter(item => item.id !== operation.itemId);
+    }
+
+    const updatedAt = nowIso();
+    const taskWrite = await db.collection<AnyDoc>(COLLECTIONS.tasks).updateOne(
+      withTenantFilter(scope, { _id: taskId, projectId: task.projectId }),
+      { $set: { checklist: updated, updatedAt } }, { session },
+    );
+    if (taskWrite.matchedCount !== 1) throw notFound("Task not found.");
+    const projectWrite = await db.collection<AnyDoc>(COLLECTIONS.projects).updateOne(
+      withTenantFilter(scope, { _id: task.projectId }),
+      { $set: { lastActivity: updatedAt } }, { session },
+    );
+    if (projectWrite.matchedCount !== 1) throw notFound("Project not found.");
+    // No embedded metadata or raw task fields are returned.
+    return updated.map(({ id, label, done }) => ({ id, label, done }));
+  });
+}
+
+export async function addTenantTaskChecklistItem(
+  scope: TenantScope, taskId: string, label: string,
+): Promise<TaskChecklistItem[]> {
+  return mutateChecklist(scope, taskId, { kind: "add", label });
+}
+
+export async function removeTenantTaskChecklistItem(
+  scope: TenantScope, taskId: string, itemId: string,
+): Promise<TaskChecklistItem[]> {
+  return mutateChecklist(scope, taskId, { kind: "remove", itemId });
 }
