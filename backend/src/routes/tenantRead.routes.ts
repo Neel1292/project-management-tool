@@ -10,6 +10,7 @@ import { listAuthorizedTenantTasks } from "../services/tenantTaskDirectory";
 import { createTenantTask } from "../services/tenantTaskCreate";
 import { editTenantTask, moveTenantTask } from "../services/tenantTaskUpdate";
 import { deleteTenantTask } from "../services/tenantTaskDelete";
+import { addTenantTaskComment, listTenantTaskComments } from "../services/tenantTaskComments";
 import { TASK_PRIORITIES, TASK_STATUSES } from "../domain/enums";
 import { body, LIMITS, nullableIsoDate, optionalEnum, optionalIsoDate, optionalString, optionalStringArray, requireEnum, requireString } from "../http/validate";
 
@@ -125,5 +126,26 @@ tenantReadRouter.delete(
   asyncHandler(async (req, res) => {
     await deleteTenantTask(tenantOf(req), pathParam(req.params.taskId, "taskId"));
     res.status(204).end();
+  }),
+);
+
+/** Read only tenant-owned comments from an authorized task. */
+tenantReadRouter.get(
+  "/tasks/:taskId/comments",
+  asyncHandler(async (req, res) => {
+    res.json(await listTenantTaskComments(
+      tenantOf(req), pathParam(req.params.taskId, "taskId"), listOptions(req),
+    ));
+  }),
+);
+
+/** Write a comment without using legacy unscoped comment or notification services. */
+tenantReadRouter.post(
+  "/tasks/:taskId/comments",
+  asyncHandler(async (req, res) => {
+    const comment = requireString(body(req.body), "body", { max: LIMITS.text });
+    res.status(201).json(await addTenantTaskComment(
+      tenantOf(req), pathParam(req.params.taskId, "taskId"), comment,
+    ));
   }),
 );
