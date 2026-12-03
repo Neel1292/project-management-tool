@@ -157,4 +157,98 @@ describe("T4 tenant task checklist", () => {
     assert.equal(await b.status("PATCH", itemRoute + "&organizationId=" + orgA), 404);
     assert.deepEqual(await b.get("/tenant/tasks/t4-check-task-b/checklist"), [{ id: "check-item", label: "Completed work", done: false }]);
   });
+
+  it("creates and deletes a checklist item, preserving existing embedded metadata", async () => {
+    await fixtures();
+    const db = requireMongoDb();
+    await db.collection<AnyDoc>(COLLECTIONS.tasks).updateOne(
+      { _id: "t4-check-task-a" },
+      { $set: { checklist: [{ id: "check-item", label: "Completed work", done: false, secret: "preserve" }] } },
+    );
+    const client = await server.clientFor(ADMIN.email);
+    await client.post("/auth/active-organization", { organizationId: orgA });
+    const added = await client.raw("POST", route, { label: "  Verify result  ", id: "client-id", done: true, organizationId: orgB });
+    assert.equal(added.status, 201);
+    assert.equal(added.data.length, 2);
+    assert.deepEqual(added.data[0], { id: "check-item", label: "Completed work", done: false });
+    const addedItem = added.data[1];
+    assert.ok(addedItem.id.startsWith("check-"));
+    assert.deepEqual({ label: addedItem.label, done: addedItem.done }, { label: "Verify result", done: false });
+    const created = await task();
+    assert.equal(created?.organizationId, orgA);
+    assert.equal(created?.checklist[0].secret, "preserve");
+    assert.equal(created?.checklist[1].id, addedItem.id);
+    assert.ok(created?.updatedAt);
+    const parent = await db.collection<AnyDoc>(COLLECTIONS.projects).findOne({ _id: "t4-check-p-a" });
+    assert.ok(parent?.lastActivity);
+
+    const removed = await client.raw("DELETE", route + "/" + encodeURIComponent(addedItem.id));
+    assert.equal(removed.status, 200);
+    assert.deepEqual(removed.data, [{ id: "check-item", label: "Completed work", done: false }]);
+    assert.equal((await task())?.checklist[0].secret, "preserve");
+    assert.equal((await task())?.checklist.length, 1);
+  });
+
+  it("does not create or remove items on malformed, full, or invalid checklist data", async () => {
+    await fixtures();
+    const client = await server.clientFor(ADMIN.email);
+    await client.post("/auth/active-organization", { organizationId: orgA });
+    for (const payload of [{}, { label: "" }, { label: 12 }, { label: "x".repeat(201) }]) {
+      assert.equal(await client.status("POST", route, payload), 400);
+    }
+    assert.equal(await client.status("DELETE", route + "/missing"), 404);
+    assert.equal(await client.status("POST", "/tenant/tasks/t4-check-task-malformed/checklist", { label: "New" }), 409);
+    assert.equal(await client.status("DELETE", "/tenant/tasks/t4-check-task-malformed/checklist/dup"), 409);
+    const db = requireMongoDb();
+    await db.collection<AnyDoc>(COLLECTIONS.tasks).updateOne({ _id: "t4-check-task-a" }, {
+      $set: { checklist: Array.from({ length: 200 }, (_, i) => ({ id: "item-" + i, label: "Item " + i, done: false })) },
+    });
+    assert.equal(await client.status("POST", route, { label: "Over capacity" }), 409);
+    assert.equal((await task())?.checklist.length, 200);
+  });
+
+  it("enforces task.edit independently for checklist creation and deletion", async () => {
+    await fixtures();
+    const client = await server.clientFor(ADMIN.email);
+    await client.post("/auth/active-organization", { organizationId: orgA });
+    const assignments = requireMongoDb().collection<AnyDoc>(COLLECTIONS.projectRoleAssignments);
+    await assignments.updateOne({ projectId: "t4-check-p-a" }, { $set: { overrides: { "task.view": "allow" } } });
+    assert.equal(await client.status("POST", route, { label: "Denied" }), 403);
+    assert.equal(await client.status("DELETE", route + "/check-item"), 403);
+    await assignments.updateOne({ projectId: "t4-check-p-a" }, { $set: { overrides: { "task.edit": "allow" } } });
+    assert.equal(await client.status("POST", route, { label: "Permitted" }), 201);
+    assert.equal(await client.status("DELETE", route + "/check-item"), 200);
+  });
+
+  it("rejects foreign, legacy, denied, archived and inconsistent-parent checklist mutations", async () => {
+    await fixtures();
+    const client = await server.clientFor(ADMIN.email);
+    await client.post("/auth/active-organization", { organizationId: orgA });
+    for (const [id, status] of [
+      ["t4-check-task-b", 404], ["t4-check-task-legacy", 404],
+      ["t4-check-task-bad-parent", 404], ["t4-check-task-old-parent", 404],
+      ["missing", 404], ["t4-check-task-denied", 403],
+      ["t4-check-task-archived", 409],
+    ] as const) {
+      assert.equal(await client.status("POST", "/tenant/tasks/" + id + "/checklist", { label: "Not yours" }), status, id);
+      assert.equal(await client.status("DELETE", "/tenant/tasks/" + id + "/checklist/check-item"), status, id);
+    }
+    assert.equal((await task("t4-check-task-b"))?.checklist.length, 1);
+  });
+
+  it("enforces revoked membership and independent organization sessions for item management", async () => {
+    await fixtures();
+    const a = await server.clientFor(ADMIN.email);
+    const b = await server.clientFor(ADMIN.email);
+    await a.post("/auth/active-organization", { organizationId: orgA });
+    await b.post("/auth/active-organization", { organizationId: orgB });
+    assert.equal(await a.status("POST", "/tenant/tasks/t4-check-task-b/checklist", { label: "Cross-tenant" }), 404);
+    assert.equal(await b.status("DELETE", route + "/check-item"), 404);
+    assert.equal(await b.status("POST", "/tenant/tasks/t4-check-task-b/checklist", { label: "Own" }), 201);
+    await setMembershipStatus(orgA, actorId, "disabled");
+    assert.equal(await a.status("POST", route, { label: "Revoked" }), 403);
+    assert.equal(await a.status("DELETE", route + "/check-item"), 403);
+    assert.equal((await task())?.checklist.length, 1);
+  });
+
 });
