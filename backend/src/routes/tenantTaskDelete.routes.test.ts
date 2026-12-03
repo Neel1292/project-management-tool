@@ -76,7 +76,8 @@ describe("T4 tenant task deletion", () => {
     assert.equal(await client.status("DELETE", route), 204);
     assert.equal(await exists("t4-delete-task-a"), 0);
     assert.equal(await exists("t4-delete-task-a2"), 1);
-    const comments = await db.collection<AnyDoc>(COLLECTIONS.taskComments).find({}).toArray();
+    const comments = await db.collection<AnyDoc>(COLLECTIONS.taskComments)
+      .find({ taskId: { $in: ["t4-delete-task-a", "t4-delete-task-a2"] } }).toArray();
     assert.deepEqual(comments.map(row => row._id), ["t4-delete-comment-other"]);
     const project = await db.collection<AnyDoc>(COLLECTIONS.projects).findOne({ _id: "t4-delete-p-a" });
     assert.equal(project?.openTasks, 1);
