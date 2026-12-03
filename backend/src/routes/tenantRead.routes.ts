@@ -12,9 +12,10 @@ import { createTenantTask } from "../services/tenantTaskCreate";
 import { editTenantTask, moveTenantTask } from "../services/tenantTaskUpdate";
 import { deleteTenantTask } from "../services/tenantTaskDelete";
 import { assignTenantTask } from "../services/tenantTaskAssignment";
+import { listTenantTaskChecklist, toggleTenantTaskChecklistItem } from "../services/tenantTaskChecklist";
 import { addTenantTaskComment, listTenantTaskComments } from "../services/tenantTaskComments";
 import { TASK_PRIORITIES, TASK_STATUSES } from "../domain/enums";
-import { body, LIMITS, nullableString, nullableIsoDate, optionalEnum, optionalIsoDate, optionalString, optionalStringArray, requireEnum, requireString } from "../http/validate";
+import { body, LIMITS, nullableString, nullableIsoDate, optionalEnum, optionalIsoDate, optionalString, optionalStringArray, requireEnum, requireString, requiredQueryBoolean } from "../http/validate";
 
 /**
  * Phase T4 opt-in tenant-aware routes. Do not reuse legacy project/task services:
@@ -167,6 +168,27 @@ tenantReadRouter.patch(
     if (assigneeId === undefined) throw badRequest('"assigneeId" is required.');
     res.json(await assignTenantTask(
       tenantOf(req), pathParam(req.params.taskId, "taskId"), assigneeId,
+    ));
+  }),
+);
+
+/** Tenant-safe checklist read; content is embedded in the scoped task. */
+tenantReadRouter.get(
+  "/tasks/:taskId/checklist",
+  asyncHandler(async (req, res) => {
+    res.json(await listTenantTaskChecklist(tenantOf(req), pathParam(req.params.taskId, "taskId")));
+  }),
+);
+
+/** Only task.edit can toggle checklist items, never a legacy global role. */
+tenantReadRouter.patch(
+  "/tasks/:taskId/checklist/:itemId",
+  asyncHandler(async (req, res) => {
+    res.json(await toggleTenantTaskChecklistItem(
+      tenantOf(req),
+      pathParam(req.params.taskId, "taskId"),
+      pathParam(req.params.itemId, "itemId"),
+      requiredQueryBoolean(req.query.done, "done"),
     ));
   }),
 );
