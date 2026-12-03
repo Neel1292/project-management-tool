@@ -36,14 +36,14 @@ async function fixtures() {
   ]);
   const checklist = [{ id: "check-item", label: "Completed work", done: false }];
   await db.collection<AnyDoc>(COLLECTIONS.tasks).insertMany([
-    { _id: "t4-check-task-a", id: "t4-check-task-a", organizationId: orgA, projectId: "t4-check-p-a", checklist, updatedAt: "" },
-    { _id: "t4-check-task-denied", id: "t4-check-task-denied", organizationId: orgA, projectId: "t4-check-p-denied", checklist },
-    { _id: "t4-check-task-archived", id: "t4-check-task-archived", organizationId: orgA, projectId: "t4-check-p-archived", checklist },
-    { _id: "t4-check-task-b", id: "t4-check-task-b", organizationId: orgB, projectId: "t4-check-p-b", checklist },
-    { _id: "t4-check-task-legacy", id: "t4-check-task-legacy", projectId: "t4-check-p-a", checklist },
-    { _id: "t4-check-task-bad-parent", id: "t4-check-task-bad-parent", organizationId: orgA, projectId: "t4-check-p-b", checklist },
-    { _id: "t4-check-task-old-parent", id: "t4-check-task-old-parent", organizationId: orgA, projectId: "t4-check-p-old", checklist },
-    { _id: "t4-check-task-malformed", id: "t4-check-task-malformed", organizationId: orgA, projectId: "t4-check-p-a", checklist: [{ id: "dup", label: "one", done: false }, { id: "dup", label: "two", done: false }] },
+    { _id: "t4-check-task-a", id: "t4-check-task-a", key: "T4CK-1", organizationId: orgA, projectId: "t4-check-p-a", checklist, updatedAt: "" },
+    { _id: "t4-check-task-denied", id: "t4-check-task-denied", key: "T4CK-2", organizationId: orgA, projectId: "t4-check-p-denied", checklist },
+    { _id: "t4-check-task-archived", id: "t4-check-task-archived", key: "T4CK-3", organizationId: orgA, projectId: "t4-check-p-archived", checklist },
+    { _id: "t4-check-task-b", id: "t4-check-task-b", key: "T4CK-4", organizationId: orgB, projectId: "t4-check-p-b", checklist },
+    { _id: "t4-check-task-legacy", id: "t4-check-task-legacy", key: "T4CK-5", projectId: "t4-check-p-a", checklist },
+    { _id: "t4-check-task-bad-parent", id: "t4-check-task-bad-parent", key: "T4CK-6", organizationId: orgA, projectId: "t4-check-p-b", checklist },
+    { _id: "t4-check-task-old-parent", id: "t4-check-task-old-parent", key: "T4CK-7", organizationId: orgA, projectId: "t4-check-p-old", checklist },
+    { _id: "t4-check-task-malformed", id: "t4-check-task-malformed", key: "T4CK-8", organizationId: orgA, projectId: "t4-check-p-a", checklist: [{ id: "dup", label: "one", done: false }, { id: "dup", label: "two", done: false }] },
   ]);
   await db.collection<AnyDoc>(COLLECTIONS.projectRoleAssignments).insertMany([
     { _id: "t4-check-p-a:user-5", organizationId: orgA, projectId: "t4-check-p-a", userId: actorId, roleId: "developer", overrides: { "task.view": "allow", "task.edit": "allow" } },
