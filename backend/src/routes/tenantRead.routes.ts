@@ -9,6 +9,7 @@ import { listAuthorizedTenantProjects } from "../services/tenantProjectDirectory
 import { listAuthorizedTenantTasks } from "../services/tenantTaskDirectory";
 import { createTenantTask } from "../services/tenantTaskCreate";
 import { editTenantTask, moveTenantTask } from "../services/tenantTaskUpdate";
+import { deleteTenantTask } from "../services/tenantTaskDelete";
 import { TASK_PRIORITIES, TASK_STATUSES } from "../domain/enums";
 import { body, LIMITS, nullableIsoDate, optionalEnum, optionalIsoDate, optionalString, optionalStringArray, requireEnum, requireString } from "../http/validate";
 
@@ -115,5 +116,14 @@ tenantReadRouter.patch(
       pathParam(req.params.taskId, "taskId"),
       requireEnum(payload, "status", TASK_STATUSES),
     ));
+  }),
+);
+
+/** Delete only tenant-owned tasks after transaction-scoped authorization. */
+tenantReadRouter.delete(
+  "/tasks/:taskId",
+  asyncHandler(async (req, res) => {
+    await deleteTenantTask(tenantOf(req), pathParam(req.params.taskId, "taskId"));
+    res.status(204).end();
   }),
 );
