@@ -12,7 +12,7 @@ import { createTenantTask } from "../services/tenantTaskCreate";
 import { editTenantTask, moveTenantTask } from "../services/tenantTaskUpdate";
 import { deleteTenantTask } from "../services/tenantTaskDelete";
 import { assignTenantTask } from "../services/tenantTaskAssignment";
-import { listTenantTaskChecklist, toggleTenantTaskChecklistItem } from "../services/tenantTaskChecklist";
+import { addTenantTaskChecklistItem, listTenantTaskChecklist, removeTenantTaskChecklistItem, toggleTenantTaskChecklistItem } from "../services/tenantTaskChecklist";
 import { addTenantTaskComment, listTenantTaskComments } from "../services/tenantTaskComments";
 import { TASK_PRIORITIES, TASK_STATUSES } from "../domain/enums";
 import { body, LIMITS, nullableString, nullableIsoDate, optionalEnum, optionalIsoDate, optionalString, optionalStringArray, requireEnum, requireString, requiredQueryBoolean } from "../http/validate";
@@ -189,6 +189,28 @@ tenantReadRouter.patch(
       pathParam(req.params.taskId, "taskId"),
       pathParam(req.params.itemId, "itemId"),
       requiredQueryBoolean(req.query.done, "done"),
+    ));
+  }),
+);
+
+/** Task editing capability is required to append a new checklist item. */
+tenantReadRouter.post(
+  "/tasks/:taskId/checklist",
+  asyncHandler(async (req, res) => {
+    const label = requireString(body(req.body), "label", { max: LIMITS.short });
+    res.status(201).json(await addTenantTaskChecklistItem(
+      tenantOf(req), pathParam(req.params.taskId, "taskId"), label,
+    ));
+  }),
+);
+
+/** Remove an item only after transaction-scoped ownership and edit checks. */
+tenantReadRouter.delete(
+  "/tasks/:taskId/checklist/:itemId",
+  asyncHandler(async (req, res) => {
+    res.json(await removeTenantTaskChecklistItem(
+      tenantOf(req), pathParam(req.params.taskId, "taskId"),
+      pathParam(req.params.itemId, "itemId"),
     ));
   }),
 );
