@@ -28,11 +28,11 @@ async function fixtures() {
     await insertMembership({ organizationId, userId: actorId, role: "member", status: "active", createdAt: now });
   }
   await db.collection<AnyDoc>(COLLECTIONS.projects).insertMany([
-    { _id: "t4-check-p-a", id: "t4-check-p-a", organizationId: orgA, status: "active", lastActivity: "" },
-    { _id: "t4-check-p-denied", id: "t4-check-p-denied", organizationId: orgA, status: "active" },
-    { _id: "t4-check-p-archived", id: "t4-check-p-archived", organizationId: orgA, status: "archived" },
-    { _id: "t4-check-p-b", id: "t4-check-p-b", organizationId: orgB, status: "active" },
-    { _id: "t4-check-p-old", id: "t4-check-p-old", status: "active" },
+    { _id: "t4-check-p-a", id: "t4-check-p-a", key: "T4CKA", organizationId: orgA, status: "active", lastActivity: "" },
+    { _id: "t4-check-p-denied", id: "t4-check-p-denied", key: "T4CKD", organizationId: orgA, status: "active" },
+    { _id: "t4-check-p-archived", id: "t4-check-p-archived", key: "T4CKC", organizationId: orgA, status: "archived" },
+    { _id: "t4-check-p-b", id: "t4-check-p-b", key: "T4CKB", organizationId: orgB, status: "active" },
+    { _id: "t4-check-p-old", id: "t4-check-p-old", key: "T4CKO", status: "active" },
   ]);
   const checklist = [{ id: "check-item", label: "Completed work", done: false }];
   await db.collection<AnyDoc>(COLLECTIONS.tasks).insertMany([
