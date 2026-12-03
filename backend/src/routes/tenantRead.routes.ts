@@ -1,4 +1,5 @@
 import { Router } from "express";
+import { badRequest } from "../http/errors";
 
 import { authorizeTenantProject, authorizeTenantTask } from "../domain/tenantProjectAuthorization";
 import { asyncHandler, requireAuth } from "../http/middleware";
@@ -10,9 +11,10 @@ import { listAuthorizedTenantTasks } from "../services/tenantTaskDirectory";
 import { createTenantTask } from "../services/tenantTaskCreate";
 import { editTenantTask, moveTenantTask } from "../services/tenantTaskUpdate";
 import { deleteTenantTask } from "../services/tenantTaskDelete";
+import { assignTenantTask } from "../services/tenantTaskAssignment";
 import { addTenantTaskComment, listTenantTaskComments } from "../services/tenantTaskComments";
 import { TASK_PRIORITIES, TASK_STATUSES } from "../domain/enums";
-import { body, LIMITS, nullableIsoDate, optionalEnum, optionalIsoDate, optionalString, optionalStringArray, requireEnum, requireString } from "../http/validate";
+import { body, LIMITS, nullableString, nullableIsoDate, optionalEnum, optionalIsoDate, optionalString, optionalStringArray, requireEnum, requireString } from "../http/validate";
 
 /**
  * Phase T4 opt-in tenant-aware routes. Do not reuse legacy project/task services:
@@ -146,6 +148,25 @@ tenantReadRouter.post(
     const comment = requireString(body(req.body), "body", { max: LIMITS.text });
     res.status(201).json(await addTenantTaskComment(
       tenantOf(req), pathParam(req.params.taskId, "taskId"), comment,
+    ));
+  }),
+);
+
+/**
+ * Assignment has its own capability. Explicit null clears ownership; the
+ * service verifies target membership and project assignment transactionally.
+ */
+tenantReadRouter.patch(
+  "/tasks/:taskId/assignee",
+  asyncHandler(async (req, res) => {
+    const payload = body(req.body);
+    if (!Object.hasOwn(payload, "assigneeId")) {
+      throw badRequest('"assigneeId" is required (null to unassign).');
+    }
+    const assigneeId = nullableString(payload, "assigneeId", { max: LIMITS.short });
+    if (assigneeId === undefined) throw badRequest('"assigneeId" is required.');
+    res.json(await assignTenantTask(
+      tenantOf(req), pathParam(req.params.taskId, "taskId"), assigneeId,
     ));
   }),
 );
