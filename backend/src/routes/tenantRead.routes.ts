@@ -11,6 +11,7 @@ import { editTenantProject } from "../services/tenantProjectUpdate";
 import { createTenantProject } from "../services/tenantProjectCreate";
 import { addTenantProjectMember } from "../services/tenantProjectMemberAdd";
 import { removeTenantProjectMember } from "../services/tenantProjectMemberRemove";
+import { transferTenantProjectManager } from "../services/tenantProjectManagerTransfer";
 import { listAuthorizedTenantTasks } from "../services/tenantTaskDirectory";
 import { createTenantTask } from "../services/tenantTaskCreate";
 import { editTenantTask, moveTenantTask } from "../services/tenantTaskUpdate";
@@ -280,5 +281,16 @@ tenantReadRouter.delete(
       pathParam(req.params.userId, "userId"),
     );
     res.status(204).end();
+  }),
+);
+
+/** Transfer an existing project to an eligible member without global role changes. */
+tenantReadRouter.patch(
+  "/projects/:projectId/manager",
+  asyncHandler(async (req, res) => {
+    const managerId = requireString(body(req.body), "managerId", { max: LIMITS.short });
+    res.json(await transferTenantProjectManager(
+      tenantOf(req), pathParam(req.params.projectId, "projectId"), managerId,
+    ));
   }),
 );
