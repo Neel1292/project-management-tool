@@ -12,6 +12,7 @@ import { createTenantProject } from "../services/tenantProjectCreate";
 import { addTenantProjectMember } from "../services/tenantProjectMemberAdd";
 import { removeTenantProjectMember } from "../services/tenantProjectMemberRemove";
 import { transferTenantProjectManager } from "../services/tenantProjectManagerTransfer";
+import { changeTenantProjectMemberAccess, type TenantMemberAccess } from "../services/tenantProjectMemberAccess";
 import { listAuthorizedTenantTasks } from "../services/tenantTaskDirectory";
 import { createTenantTask } from "../services/tenantTaskCreate";
 import { editTenantTask, moveTenantTask } from "../services/tenantTaskUpdate";
@@ -291,6 +292,20 @@ tenantReadRouter.patch(
     const managerId = requireString(body(req.body), "managerId", { max: LIMITS.short });
     res.json(await transferTenantProjectManager(
       tenantOf(req), pathParam(req.params.projectId, "projectId"), managerId,
+    ));
+  }),
+);
+
+/** Fixed least-privilege access presets; manager transfer is a separate route. */
+tenantReadRouter.patch(
+  "/projects/:projectId/members/:userId/access",
+  asyncHandler(async (req, res) => {
+    const access = requireEnum(body(req.body), "access", ["viewer", "contributor"] as const);
+    res.json(await changeTenantProjectMemberAccess(
+      tenantOf(req),
+      pathParam(req.params.projectId, "projectId"),
+      pathParam(req.params.userId, "userId"),
+      access as TenantMemberAccess,
     ));
   }),
 );
