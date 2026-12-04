@@ -63,7 +63,7 @@ export async function removeTenantProjectMember(
     if (deleted.deletedCount !== 1) throw conflict("Project membership changed during removal.");
     const update = await db.collection<AnyDoc>(COLLECTIONS.projects).updateOne(
       projectFilter,
-      { $pull: { memberIds: userId }, $set: { lastActivity: nowIso() } },
+      { $set: { memberIds: project.memberIds.filter((member: string) => member !== userId), lastActivity: nowIso() } },
       { session },
     );
     if (update.matchedCount !== 1) throw notFound("Project not found.");
