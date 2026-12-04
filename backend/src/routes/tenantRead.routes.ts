@@ -9,6 +9,7 @@ import { listOptions } from "../http/pagination";
 import { listAuthorizedTenantProjects } from "../services/tenantProjectDirectory";
 import { editTenantProject } from "../services/tenantProjectUpdate";
 import { createTenantProject } from "../services/tenantProjectCreate";
+import { addTenantProjectMember } from "../services/tenantProjectMemberAdd";
 import { listAuthorizedTenantTasks } from "../services/tenantTaskDirectory";
 import { createTenantTask } from "../services/tenantTaskCreate";
 import { editTenantTask, moveTenantTask } from "../services/tenantTaskUpdate";
@@ -252,5 +253,19 @@ tenantReadRouter.post(
       startDate: optionalIsoDate(payload, "startDate"),
       targetDate: optionalIsoDate(payload, "targetDate"),
     }));
+  }),
+);
+
+/**
+ * Add a tenant-verified member with fixed read-only project permissions.
+ * This does not provision organization membership or change global user roles.
+ */
+tenantReadRouter.post(
+  "/projects/:projectId/members",
+  asyncHandler(async (req, res) => {
+    const userId = requireString(body(req.body), "userId", { max: LIMITS.short });
+    res.status(201).json(await addTenantProjectMember(
+      tenantOf(req), pathParam(req.params.projectId, "projectId"), userId,
+    ));
   }),
 );
