@@ -10,6 +10,7 @@ import { listAuthorizedTenantProjects } from "../services/tenantProjectDirectory
 import { editTenantProject } from "../services/tenantProjectUpdate";
 import { createTenantProject } from "../services/tenantProjectCreate";
 import { addTenantProjectMember } from "../services/tenantProjectMemberAdd";
+import { removeTenantProjectMember } from "../services/tenantProjectMemberRemove";
 import { listAuthorizedTenantTasks } from "../services/tenantTaskDirectory";
 import { createTenantTask } from "../services/tenantTaskCreate";
 import { editTenantTask, moveTenantTask } from "../services/tenantTaskUpdate";
@@ -267,5 +268,17 @@ tenantReadRouter.post(
     res.status(201).json(await addTenantProjectMember(
       tenantOf(req), pathParam(req.params.projectId, "projectId"), userId,
     ));
+  }),
+);
+
+/** Remove tenant-owned project membership, after checking task assignment and manager safety. */
+tenantReadRouter.delete(
+  "/projects/:projectId/members/:userId",
+  asyncHandler(async (req, res) => {
+    await removeTenantProjectMember(
+      tenantOf(req), pathParam(req.params.projectId, "projectId"),
+      pathParam(req.params.userId, "userId"),
+    );
+    res.status(204).end();
   }),
 );
