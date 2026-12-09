@@ -8,6 +8,7 @@ import { pathParam } from "../http/validate";
 import { listOptions } from "../http/pagination";
 import { listAuthorizedTenantProjects } from "../services/tenantProjectDirectory";
 import { editTenantProject } from "../services/tenantProjectUpdate";
+import { deleteTenantProject } from "../services/tenantProjectDelete";
 import { createTenantProject } from "../services/tenantProjectCreate";
 import { addTenantProjectMember } from "../services/tenantProjectMemberAdd";
 import { removeTenantProjectMember } from "../services/tenantProjectMemberRemove";
@@ -307,5 +308,14 @@ tenantReadRouter.patch(
       pathParam(req.params.userId, "userId"),
       access as TenantMemberAccess,
     ));
+  }),
+);
+
+/** Only empty, archived, tenant-owned projects can be permanently removed. */
+tenantReadRouter.delete(
+  "/projects/:projectId",
+  asyncHandler(async (req, res) => {
+    await deleteTenantProject(tenantOf(req), pathParam(req.params.projectId, "projectId"));
+    res.status(204).end();
   }),
 );
