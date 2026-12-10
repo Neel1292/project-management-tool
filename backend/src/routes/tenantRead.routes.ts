@@ -7,6 +7,7 @@ import { requireTenantScope, tenantOf } from "../http/tenantMiddleware";
 import { pathParam } from "../http/validate";
 import { listOptions } from "../http/pagination";
 import { listAuthorizedTenantProjects } from "../services/tenantProjectDirectory";
+import { listTenantProjectActivity } from "../services/tenantProjectActivity";
 import { editTenantProject } from "../services/tenantProjectUpdate";
 import { deleteTenantProject } from "../services/tenantProjectDelete";
 import { createTenantProject } from "../services/tenantProjectCreate";
@@ -356,6 +357,16 @@ tenantReadRouter.patch(
       pathParam(req.params.taskId, "taskId"),
       pathParam(req.params.commentId, "commentId"),
       commentBody,
+    ));
+  }),
+);
+
+/** Bounded, tenant-authorized project activity feed; legacy records excluded. */
+tenantReadRouter.get(
+  "/projects/:projectId/activity",
+  asyncHandler(async (req, res) => {
+    res.json(await listTenantProjectActivity(
+      tenantOf(req), pathParam(req.params.projectId, "projectId"), listOptions(req),
     ));
   }),
 );
