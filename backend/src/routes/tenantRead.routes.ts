@@ -22,6 +22,7 @@ import { deleteTenantTask } from "../services/tenantTaskDelete";
 import { assignTenantTask } from "../services/tenantTaskAssignment";
 import { addTenantTaskChecklistItem, listTenantTaskChecklist, removeTenantTaskChecklistItem, toggleTenantTaskChecklistItem } from "../services/tenantTaskChecklist";
 import { addTenantTaskComment, listTenantTaskComments } from "../services/tenantTaskComments";
+import { deleteTenantTaskComment } from "../services/tenantTaskCommentDelete";
 import { PROJECT_STATUSES, TASK_PRIORITIES, TASK_STATUSES } from "../domain/enums";
 import { body, LIMITS, nullableString, nullableIsoDate, optionalEnum, optionalIsoDate, optionalString, optionalStringArray, requireEnum, requireString, requiredQueryBoolean } from "../http/validate";
 
@@ -328,5 +329,18 @@ tenantReadRouter.get(
     res.json(await listTenantProjectMembers(
       tenantOf(req), pathParam(req.params.projectId, "projectId"), listOptions(req),
     ));
+  }),
+);
+
+/** Tenant-scoped task comment removal; only the author can delete. */
+tenantReadRouter.delete(
+  "/tasks/:taskId/comments/:commentId",
+  asyncHandler(async (req, res) => {
+    await deleteTenantTaskComment(
+      tenantOf(req),
+      pathParam(req.params.taskId, "taskId"),
+      pathParam(req.params.commentId, "commentId"),
+    );
+    res.status(204).end();
   }),
 );
