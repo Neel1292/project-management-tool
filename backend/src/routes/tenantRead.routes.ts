@@ -11,6 +11,7 @@ import { editTenantProject } from "../services/tenantProjectUpdate";
 import { deleteTenantProject } from "../services/tenantProjectDelete";
 import { createTenantProject } from "../services/tenantProjectCreate";
 import { addTenantProjectMember } from "../services/tenantProjectMemberAdd";
+import { listTenantProjectMembers } from "../services/tenantProjectMemberDirectory";
 import { removeTenantProjectMember } from "../services/tenantProjectMemberRemove";
 import { transferTenantProjectManager } from "../services/tenantProjectManagerTransfer";
 import { changeTenantProjectMemberAccess, type TenantMemberAccess } from "../services/tenantProjectMemberAccess";
@@ -317,5 +318,15 @@ tenantReadRouter.delete(
   asyncHandler(async (req, res) => {
     await deleteTenantProject(tenantOf(req), pathParam(req.params.projectId, "projectId"));
     res.status(204).end();
+  }),
+);
+
+/** Read a project member directory after live, explicit tenant authorization. */
+tenantReadRouter.get(
+  "/projects/:projectId/members",
+  asyncHandler(async (req, res) => {
+    res.json(await listTenantProjectMembers(
+      tenantOf(req), pathParam(req.params.projectId, "projectId"), listOptions(req),
+    ));
   }),
 );
