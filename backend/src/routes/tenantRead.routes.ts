@@ -8,6 +8,7 @@ import { pathParam } from "../http/validate";
 import { listOptions } from "../http/pagination";
 import { listAuthorizedTenantProjects } from "../services/tenantProjectDirectory";
 import { listTenantProjectActivity } from "../services/tenantProjectActivity";
+import { listTenantProjectDocuments } from "../services/tenantProjectDocumentDirectory";
 import { editTenantProject } from "../services/tenantProjectUpdate";
 import { deleteTenantProject } from "../services/tenantProjectDelete";
 import { createTenantProject } from "../services/tenantProjectCreate";
@@ -366,6 +367,16 @@ tenantReadRouter.get(
   "/projects/:projectId/activity",
   asyncHandler(async (req, res) => {
     res.json(await listTenantProjectActivity(
+      tenantOf(req), pathParam(req.params.projectId, "projectId"), listOptions(req),
+    ));
+  }),
+);
+
+/** Tenant-authorized project document metadata, without file contents or URLs. */
+tenantReadRouter.get(
+  "/projects/:projectId/documents",
+  asyncHandler(async (req, res) => {
+    res.json(await listTenantProjectDocuments(
       tenantOf(req), pathParam(req.params.projectId, "projectId"), listOptions(req),
     ));
   }),
