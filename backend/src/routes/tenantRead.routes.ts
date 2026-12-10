@@ -23,6 +23,7 @@ import { assignTenantTask } from "../services/tenantTaskAssignment";
 import { addTenantTaskChecklistItem, listTenantTaskChecklist, removeTenantTaskChecklistItem, toggleTenantTaskChecklistItem } from "../services/tenantTaskChecklist";
 import { addTenantTaskComment, listTenantTaskComments } from "../services/tenantTaskComments";
 import { deleteTenantTaskComment } from "../services/tenantTaskCommentDelete";
+import { editTenantTaskComment } from "../services/tenantTaskCommentEdit";
 import { PROJECT_STATUSES, TASK_PRIORITIES, TASK_STATUSES } from "../domain/enums";
 import { body, LIMITS, nullableString, nullableIsoDate, optionalEnum, optionalIsoDate, optionalString, optionalStringArray, requireEnum, requireString, requiredQueryBoolean } from "../http/validate";
 
@@ -342,5 +343,19 @@ tenantReadRouter.delete(
       pathParam(req.params.commentId, "commentId"),
     );
     res.status(204).end();
+  }),
+);
+
+/** Update only the author's tenant-owned comment body. */
+tenantReadRouter.patch(
+  "/tasks/:taskId/comments/:commentId",
+  asyncHandler(async (req, res) => {
+    const commentBody = requireString(body(req.body), "body", { max: LIMITS.text });
+    res.json(await editTenantTaskComment(
+      tenantOf(req),
+      pathParam(req.params.taskId, "taskId"),
+      pathParam(req.params.commentId, "commentId"),
+      commentBody,
+    ));
   }),
 );
